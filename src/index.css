@@ -117,15 +117,17 @@
   /* Hero Button Variants */
   .btn-hero {
     @apply px-8 py-4 rounded-xl font-semibold text-lg transition-all duration-300;
-    @apply bg-primary text-primary-foreground;
-    @apply hover:shadow-lg hover:shadow-glitch-glow hover:scale-105 hover:bg-secondary;
-    @apply active:scale-95;
+    background: linear-gradient(135deg, #fb923c, #f43f5e);
+    @apply text-white shadow-lg hover:shadow-xl hover:scale-105 active:scale-95;
   }
 
   .btn-outline-hero {
     @apply px-8 py-4 rounded-xl font-semibold text-lg transition-all duration-300;
-    @apply border-2 border-primary text-primary bg-transparent;
-    @apply hover:bg-primary hover:text-primary-foreground hover:shadow-lg;
+    @apply border-2 border-transparent bg-gradient-to-r from-orange-400 to-rose-500 bg-clip-border;
+    @apply text-transparent bg-clip-text;
+    background-image: linear-gradient(135deg, #fb923c, #f43f5e);
+    -webkit-background-clip: text;
+    @apply hover:text-white hover:bg-clip-border hover:shadow-lg;
   }
 
   /* Glitch Effect */
