@@ -6,67 +6,6 @@
 
 @layer base {
   :root {
-    /* Base colors - Dark sophisticated theme */
-    --background: 0 0% 6%;
-    --foreground: 0 0% 98%;
-
-    --card: 0 0% 8%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 0 0% 8%;
-    --popover-foreground: 0 0% 98%;
-
-    /* Primary - Light accent for contrast */
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 6%;
-
-    /* Secondary - Subtle gray */
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 0 0% 90%;
-
-    /* Accent - Medium gray for highlights */
-    --accent: 0 0% 25%;
-    --accent-foreground: 0 0% 98%;
-
-    /* Muted tones */
-    --muted: 0 0% 10%;
-    --muted-foreground: 0 0% 60%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 20%;
-    --input: 0 0% 15%;
-    --ring: 0 0% 60%;
-
-    --radius: 0.75rem;
-
-    /* Custom GlitchBox tokens */
-    --glitch-primary: 0 0% 98%;
-    --glitch-secondary: 0 0% 25%;
-    --glitch-accent: 0 0% 40%;
-    --glitch-glow: 0 0% 60%;
-    
-    /* Shadows */
-    --shadow-glow: 0 0 30px hsl(0 0% 60% / 0.3);
-    --shadow-card: 0 10px 30px -5px hsl(0 0% 0% / 0.4);
-    --shadow-premium: 0 25px 50px -12px hsl(0 0% 0% / 0.6);
-
-    /* Animations */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-spring: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-
-    --sidebar-background: 0 0% 8%;
-    --sidebar-foreground: 0 0% 90%;
-    --sidebar-primary: 0 0% 98%;
-    --sidebar-primary-foreground: 0 0% 6%;
-    --sidebar-accent: 0 0% 15%;
-    --sidebar-accent-foreground: 0 0% 90%;
-    --sidebar-border: 0 0% 20%;
-    --sidebar-ring: 0 0% 60%;
-  }
-
-  .dark {
     /* Light mode - Clean bright theme */
     --background: 0 0% 98%;
     --foreground: 0 0% 10%;
@@ -77,17 +16,21 @@
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 10%;
 
+    /* Primary - Dark accent for contrast */
     --primary: 0 0% 10%;
     --primary-foreground: 0 0% 98%;
 
+    /* Secondary - Light gray */
     --secondary: 0 0% 90%;
     --secondary-foreground: 0 0% 10%;
 
-    --muted: 0 0% 95%;
-    --muted-foreground: 0 0% 45%;
-
+    /* Accent - Medium gray for highlights */
     --accent: 0 0% 85%;
     --accent-foreground: 0 0% 10%;
+
+    /* Muted tones */
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 45%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
@@ -96,10 +39,67 @@
     --input: 0 0% 90%;
     --ring: 0 0% 40%;
 
-    /* Light mode shadows */
+    --radius: 0.75rem;
+
+    /* Custom GlitchBox tokens */
+    --glitch-primary: 0 0% 10%;
+    --glitch-secondary: 0 0% 85%;
+    --glitch-accent: 0 0% 70%;
+    --glitch-glow: 0 0% 40%;
+    
+    /* Shadows */
     --shadow-glow: 0 0 30px hsl(0 0% 40% / 0.2);
     --shadow-card: 0 10px 30px -5px hsl(0 0% 0% / 0.1);
     --shadow-premium: 0 25px 50px -12px hsl(0 0% 0% / 0.15);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 0 0% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 0 0% 90%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 0 0% 85%;
+    --sidebar-ring: 0 0% 40%;
+  }
+
+  .dark {
+    /* Dark mode - Sophisticated dark theme */
+    --background: 0 0% 6%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 6%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 90%;
+
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 0 0% 25%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 0 0% 60%;
+
+    /* Dark mode shadows */
+    --shadow-glow: 0 0 40px hsl(0 0% 60% / 0.4);
+    --shadow-card: 0 10px 30px -5px hsl(0 0% 0% / 0.4);
+    --shadow-premium: 0 25px 50px -12px hsl(0 0% 0% / 0.6);
   }
 }
 
