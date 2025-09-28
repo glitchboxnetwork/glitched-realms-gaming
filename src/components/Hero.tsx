@@ -1,5 +1,6 @@
 import { ArrowRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import GlitchText from "@/components/ui/glitch-text";
 import heroImage from "@/assets/hero-bg.jpg";
 
 const Hero = () => {
@@ -36,12 +37,14 @@ const Hero = () => {
               Creative Solutions
             </span>
             <br />
-            <span 
-              className="glitch-text" 
-              data-text="That Actually Work"
+            <GlitchText
+              speed={0.8}
+              enableShadows={true}
+              enableOnHover={false}
+              className="text-5xl md:text-7xl"
             >
               That Actually Work
-            </span>
+            </GlitchText>
           </h1>
 
           {/* Subtitle */}
