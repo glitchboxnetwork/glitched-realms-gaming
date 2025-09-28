@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Menu, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ToggleTheme } from "@/components/ui/toggle-theme";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -56,8 +57,9 @@ const Navigation = () => {
             </button>
           </div>
 
-          {/* CTA Button */}
-          <div className="hidden md:block">
+          {/* Theme Toggle & CTA Button */}
+          <div className="hidden md:flex items-center space-x-4">
+            <ToggleTheme />
             <Button
               onClick={() => scrollToSection("contact")}
               className="btn-hero"
@@ -103,12 +105,15 @@ const Navigation = () => {
               >
                 Contact
               </button>
-              <Button
-                onClick={() => scrollToSection("contact")}
-                className="btn-hero w-full mt-4"
-              >
-                Get Started
-              </Button>
+              <div className="flex items-center justify-between mt-4">
+                <ToggleTheme />
+                <Button
+                  onClick={() => scrollToSection("contact")}
+                  className="btn-hero flex-1 ml-4"
+                >
+                  Get Started
+                </Button>
+              </div>
             </div>
           </div>
         )}
