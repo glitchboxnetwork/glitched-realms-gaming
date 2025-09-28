@@ -78,7 +78,7 @@ const Projects = () => {
             >
               {/* Project Image */}
               <div className="w-full lg:w-1/2">
-                <div className="project-card">
+                <div className="project-card group">
                   <div className="relative overflow-hidden rounded-2xl">
                     <img
                       src={project.image}
