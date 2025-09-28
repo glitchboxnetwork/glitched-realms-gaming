@@ -1,109 +1,89 @@
-import { Code, Palette, Smartphone, Globe, Database, Zap } from "lucide-react";
+import { BentoItem } from "@/components/ui/bento-item";
+import { Code, Smartphone, Palette, Search, Target, Users } from "lucide-react";
 
 const Services = () => {
-  const services = [
-    {
-      icon: <Code className="h-8 w-8" />,
-      title: "Custom Development",
-      description: "Bespoke web applications built with cutting-edge technologies and scalable architecture.",
-      features: ["React & Next.js", "Node.js & Python", "Cloud Architecture", "API Development"]
-    },
-    {
-      icon: <Palette className="h-8 w-8" />,
-      title: "Creative Design",
-      description: "Stunning visual experiences that capture your brand essence and engage your audience.",
-      features: ["UI/UX Design", "Brand Identity", "Motion Graphics", "Digital Art"]
-    },
-    {
-      icon: <Smartphone className="h-8 w-8" />,
-      title: "Mobile Solutions",
-      description: "Native and cross-platform mobile apps that deliver exceptional user experiences.",
-      features: ["iOS & Android", "React Native", "Progressive Web Apps", "App Store Optimization"]
-    },
-    {
-      icon: <Globe className="h-8 w-8" />,
-      title: "Digital Strategy",
-      description: "Data-driven strategies that transform your digital presence and accelerate growth.",
-      features: ["Market Analysis", "User Research", "Growth Hacking", "Performance Optimization"]
-    },
-    {
-      icon: <Database className="h-8 w-8" />,
-      title: "Data & Analytics",
-      description: "Powerful insights from your data to drive intelligent business decisions.",
-      features: ["Business Intelligence", "Machine Learning", "Data Visualization", "Predictive Analytics"]
-    },
-    {
-      icon: <Zap className="h-8 w-8" />,
-      title: "Automation",
-      description: "Streamline operations with intelligent automation and workflow optimization.",
-      features: ["Process Automation", "AI Integration", "Workflow Design", "System Integration"]
-    }
-  ];
-
   return (
-    <section id="services" className="section-padding bg-muted/30">
-      <div className="container-custom">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            <span className="text-primary">
-              What We Do Best
-            </span>
+    <section id="services" className="aurora-container aurora-bento-scoped section-padding">
+      <div className="w-full max-w-6xl z-10">
+        <div className="text-center mb-12">
+          <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">
+            What We Do Best
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            We combine technical expertise with creative vision to deliver solutions 
-            that don't just meet expectations—they exceed them.
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Innovative solutions for the modern web, crafted with precision and creativity.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <div
-              key={index}
-              className="card-premium group hover:scale-105 transition-all duration-500"
-            >
-              <div className="flex items-center justify-center w-16 h-16 bg-secondary rounded-2xl mb-6 text-white group-hover:animate-pulse-glow">
-                {service.icon}
+        <div className="bento-grid">
+          <BentoItem className="col-span-2 row-span-2 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center mb-4">
+                <Palette className="h-8 w-8 text-accent mr-3" />
+                <h3 className="text-2xl font-bold text-foreground">Branding & Identity</h3>
               </div>
-              
-              <h3 className="text-2xl font-semibold mb-4 text-foreground">
-                {service.title}
-              </h3>
-              
-              <p className="text-muted-foreground mb-6 leading-relaxed">
-                {service.description}
+              <p className="text-muted-foreground mb-4">
+                We build memorable brands that connect with your audience and stand the test of time. 
+                From logo design to complete visual identity systems.
               </p>
-
-              <ul className="space-y-2">
-                {service.features.map((feature, featureIndex) => (
-                  <li 
-                    key={featureIndex}
-                    className="flex items-center text-sm text-muted-foreground"
-                  >
-                    <div className="w-2 h-2 bg-accent rounded-full mr-3 flex-shrink-0" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="absolute bottom-0 left-0 right-0 h-1 bg-accent rounded-b-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </div>
-          ))}
-        </div>
+            <div className="mt-4 h-48 bg-muted/20 rounded-lg flex items-center justify-center text-muted-foreground border border-border/30">
+              <div className="text-center">
+                <Palette className="h-12 w-12 mx-auto mb-2 opacity-50" />
+                <span className="text-sm">Visual Identity Showcase</span>
+              </div>
+            </div>
+          </BentoItem>
 
-        {/* Call to Action */}
-        <div className="text-center mt-16">
-          <p className="text-lg text-muted-foreground mb-6">
-            Ready to transform your digital presence?
-          </p>
-          <button 
-            onClick={() => {
-              const element = document.getElementById("contact");
-              if (element) element.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="btn-hero"
-          >
-            Start Your Project
-          </button>
+          <BentoItem>
+            <div className="flex items-center mb-3">
+              <Code className="h-6 w-6 text-accent mr-2" />
+              <h3 className="text-xl font-bold text-foreground">Web Development</h3>
+            </div>
+            <p className="text-muted-foreground text-sm">
+              Crafting intuitive and beautiful user experiences with cutting-edge technology and modern frameworks.
+            </p>
+          </BentoItem>
+
+          <BentoItem>
+            <div className="flex items-center mb-3">
+              <Smartphone className="h-6 w-6 text-accent mr-2" />
+              <h3 className="text-xl font-bold text-foreground">Mobile Apps</h3>
+            </div>
+            <p className="text-muted-foreground text-sm">
+              From concept to launch, we develop native and hybrid mobile applications that users love.
+            </p>
+          </BentoItem>
+
+          <BentoItem className="row-span-2 col-span-full-mobile">
+            <div className="flex items-center mb-3">
+              <Users className="h-6 w-6 text-accent mr-2" />
+              <h3 className="text-xl font-bold text-foreground">Our Philosophy</h3>
+            </div>
+            <p className="text-muted-foreground text-sm mb-4">
+              We believe in a collaborative process, where transparency and communication lead to outstanding results. 
+              Your success is our mission.
+            </p>
+            <div className="space-y-2">
+              <div className="flex items-center text-sm text-muted-foreground">
+                <Target className="h-4 w-4 mr-2 text-accent" />
+                <span>Goal-oriented approach</span>
+              </div>
+              <div className="flex items-center text-sm text-muted-foreground">
+                <Users className="h-4 w-4 mr-2 text-accent" />
+                <span>Collaborative partnership</span>
+              </div>
+            </div>
+          </BentoItem>
+
+          <BentoItem className="col-span-2">
+            <div className="flex items-center mb-3">
+              <Search className="h-6 w-6 text-accent mr-2" />
+              <h3 className="text-xl font-bold text-foreground">SEO & Digital Marketing</h3>
+            </div>
+            <p className="text-muted-foreground text-sm">
+              Drive organic traffic and grow your online presence with data-driven strategies and proven marketing techniques.
+            </p>
+          </BentoItem>
         </div>
       </div>
     </section>
