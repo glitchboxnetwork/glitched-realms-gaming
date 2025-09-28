@@ -47,6 +47,13 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        // GlitchBox custom colors
+        glitch: {
+          primary: "hsl(var(--glitch-primary))",
+          secondary: "hsl(var(--glitch-secondary))",
+          accent: "hsl(var(--glitch-accent))",
+          glow: "hsl(var(--glitch-glow))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
