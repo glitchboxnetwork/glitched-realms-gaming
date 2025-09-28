@@ -23,7 +23,7 @@ const Navigation = () => {
               <Zap className="h-8 w-8 text-accent animate-pulse-glow" />
               <div className="absolute inset-0 h-8 w-8 text-secondary opacity-50 animate-ping" />
             </div>
-            <span className="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+            <span className="text-2xl font-bold text-primary">
               GlitchBox
             </span>
           </div>

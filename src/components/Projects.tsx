@@ -58,7 +58,7 @@ const Projects = () => {
       <div className="container-custom">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            <span className="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">
+            <span className="text-secondary">
               Creative Showcase
             </span>
           </h2>
@@ -85,7 +85,7 @@ const Projects = () => {
                       alt={project.title}
                       className="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     <div className="absolute bottom-6 left-6 right-6 transform translate-y-8 group-hover:translate-y-0 transition-transform duration-500 opacity-0 group-hover:opacity-100">
                       <div className="flex items-center justify-between text-white">
                         <span className="font-semibold">{project.category}</span>
@@ -141,7 +141,7 @@ const Projects = () => {
         </div>
 
         {/* Call to Action */}
-        <div className="text-center mt-20 p-12 bg-gradient-to-r from-primary/5 via-secondary/5 to-accent/5 rounded-3xl border border-border/50">
+        <div className="text-center mt-20 p-12 bg-muted/30 rounded-3xl border border-border/50">
           <h3 className="text-2xl md:text-3xl font-bold mb-4">
             Ready to Create Something Amazing?
           </h3>

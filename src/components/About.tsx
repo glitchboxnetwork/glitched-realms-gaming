@@ -47,7 +47,7 @@ const About = () => {
       <div className="container-custom">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+            <span className="text-primary">
               Why Choose GlitchBox
             </span>
           </h2>
@@ -105,7 +105,7 @@ const About = () => {
                 key={index}
                 className="text-center group"
               >
-                <div className="flex items-center justify-center w-16 h-16 bg-gradient-to-br from-secondary to-accent rounded-2xl mb-6 mx-auto text-white group-hover:animate-pulse-glow transition-all duration-300">
+                <div className="flex items-center justify-center w-16 h-16 bg-secondary rounded-2xl mb-6 mx-auto text-white group-hover:animate-pulse-glow transition-all duration-300">
                   {value.icon}
                 </div>
                 <h4 className="text-xl font-semibold mb-4 text-foreground">
@@ -123,25 +123,25 @@ const About = () => {
         <div className="mt-20 pt-16 border-t border-border/50">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div>
-              <div className="text-4xl font-bold bg-gradient-to-r from-accent to-secondary bg-clip-text text-transparent mb-2">
+              <div className="text-4xl font-bold text-accent mb-2">
                 15+
               </div>
               <div className="text-muted-foreground">Years of Innovation</div>
             </div>
             <div>
-              <div className="text-4xl font-bold bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent mb-2">
+              <div className="text-4xl font-bold text-secondary mb-2">
                 500+
               </div>
               <div className="text-muted-foreground">Projects Delivered</div>
             </div>
             <div>
-              <div className="text-4xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent mb-2">
+              <div className="text-4xl font-bold text-primary mb-2">
                 50+
               </div>
               <div className="text-muted-foreground">Team Members</div>
             </div>
             <div>
-              <div className="text-4xl font-bold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent mb-2">
+              <div className="text-4xl font-bold text-accent mb-2">
                 25+
               </div>
               <div className="text-muted-foreground">Countries Served</div>

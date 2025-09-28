@@ -47,10 +47,7 @@
     --glitch-accent: 188 94% 43%;
     --glitch-glow: 262 83% 58%;
     
-    /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(225 47% 15%) 0%, hsl(262 83% 58%) 50%, hsl(188 94% 43%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(220 14% 98%) 100%);
-    --gradient-accent: linear-gradient(90deg, hsl(262 83% 58%) 0%, hsl(188 94% 43%) 100%);
+    /* Removed gradients - using solid colors */
     
     /* Shadows */
     --shadow-glow: 0 0 30px hsl(var(--glitch-glow) / 0.3);
@@ -108,9 +105,7 @@
     --input: 225 47% 15%;
     --ring: 262 83% 58%;
 
-    /* Dark gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(225 47% 8%) 0%, hsl(262 83% 58%) 50%, hsl(188 94% 43%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(225 47% 10%) 0%, hsl(225 47% 12%) 100%);
+    /* Removed gradients - using solid colors */
     
     /* Enhanced shadows for dark mode */
     --shadow-glow: 0 0 40px hsl(var(--glitch-glow) / 0.5);
@@ -133,8 +128,8 @@
   /* Hero Button Variants */
   .btn-hero {
     @apply px-8 py-4 rounded-xl font-semibold text-lg transition-all duration-300;
-    @apply bg-gradient-to-r from-primary to-secondary text-primary-foreground;
-    @apply hover:shadow-lg hover:shadow-glitch-glow hover:scale-105;
+    @apply bg-primary text-primary-foreground;
+    @apply hover:shadow-lg hover:shadow-glitch-glow hover:scale-105 hover:bg-secondary;
     @apply active:scale-95;
   }
 
@@ -169,7 +164,7 @@
 
   /* Card Styles */
   .card-premium {
-    @apply bg-gradient-to-br from-card to-muted/50 backdrop-blur-sm;
+    @apply bg-card backdrop-blur-sm;
     @apply border border-border/50 rounded-2xl p-8;
     box-shadow: var(--shadow-card);
     @apply transition-all duration-300 hover:shadow-premium;
@@ -177,7 +172,7 @@
 
   /* Project Card */
   .project-card {
-    @apply relative overflow-hidden rounded-2xl bg-gradient-to-br from-card to-muted/30;
+    @apply relative overflow-hidden rounded-2xl bg-card;
     @apply border border-border/50 transition-all duration-500;
     @apply hover:shadow-premium hover:border-accent/30 hover:-translate-y-2;
   }

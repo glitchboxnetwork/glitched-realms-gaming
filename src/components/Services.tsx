@@ -45,7 +45,7 @@ const Services = () => {
       <div className="container-custom">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            <span className="text-primary">
               What We Do Best
             </span>
           </h2>
@@ -61,7 +61,7 @@ const Services = () => {
               key={index}
               className="card-premium group hover:scale-105 transition-all duration-500"
             >
-              <div className="flex items-center justify-center w-16 h-16 bg-gradient-to-br from-secondary to-accent rounded-2xl mb-6 text-white group-hover:animate-pulse-glow">
+              <div className="flex items-center justify-center w-16 h-16 bg-secondary rounded-2xl mb-6 text-white group-hover:animate-pulse-glow">
                 {service.icon}
               </div>
               
@@ -85,7 +85,7 @@ const Services = () => {
                 ))}
               </ul>
 
-              <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-secondary to-accent rounded-b-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute bottom-0 left-0 right-0 h-1 bg-accent rounded-b-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </div>
           ))}
         </div>

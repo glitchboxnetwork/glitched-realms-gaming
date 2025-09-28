@@ -71,11 +71,11 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="section-padding bg-gradient-to-br from-primary/5 via-background to-secondary/5">
+    <section id="contact" className="section-padding bg-muted/20">
       <div className="container-custom">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            <span className="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">
+            <span className="text-secondary">
               Let's Build Something Amazing
             </span>
           </h2>
@@ -179,7 +179,7 @@ const Contact = () => {
             <div className="space-y-6">
               {contactInfo.map((info, index) => (
                 <div key={index} className="flex items-start space-x-4 p-6 bg-card/50 rounded-xl border border-border/50 hover:border-accent/30 transition-colors">
-                  <div className="flex items-center justify-center w-12 h-12 bg-gradient-to-br from-secondary to-accent rounded-xl text-white flex-shrink-0">
+                  <div className="flex items-center justify-center w-12 h-12 bg-secondary rounded-xl text-white flex-shrink-0">
                     {info.icon}
                   </div>
                   <div>
@@ -192,7 +192,7 @@ const Contact = () => {
             </div>
 
             {/* Quick Response Promise */}
-            <div className="bg-gradient-to-r from-accent/10 to-secondary/10 p-6 rounded-xl border border-accent/20">
+            <div className="bg-accent/10 p-6 rounded-xl border border-accent/20">
               <h4 className="font-semibold text-foreground mb-2">Quick Response Guarantee</h4>
               <p className="text-sm text-muted-foreground">
                 We respond to all inquiries within 4 hours during business days. 
