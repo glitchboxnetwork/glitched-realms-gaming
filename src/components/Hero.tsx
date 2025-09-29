@@ -31,12 +31,9 @@ const Hero = () => {
       <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-accent/10 rounded-full blur-3xl animate-float" />
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-3xl animate-float" style={{ animationDelay: "-3s" }} />
       
-      {/* Mascot Elements */}
-      <div className="absolute top-20 right-10 hidden lg:block animate-float" style={{ animationDelay: "-1s" }}>
-        <img src={mascotFront} alt="GlitchBox Mascot" className="w-24 h-24 drop-shadow-lg" />
-      </div>
-      <div className="absolute bottom-20 left-10 hidden lg:block animate-float" style={{ animationDelay: "-4s" }}>
-        <img src={mascotBack} alt="GlitchBox Mascot Back" className="w-20 h-20 drop-shadow-lg opacity-80" />
+      {/* Subtle Mascot Integration */}
+      <div className="absolute bottom-0 right-0 hidden xl:block opacity-30 hover:opacity-60 transition-opacity duration-300">
+        <img src={mascotFront} alt="GlitchBox Mascot" className="w-32 h-32" />
       </div>
 
       <div className="container-custom relative z-10 text-center section-padding">
