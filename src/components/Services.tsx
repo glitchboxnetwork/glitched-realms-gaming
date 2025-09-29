@@ -1,4 +1,4 @@
-import { BentoItem } from "@/components/ui/bento-item";
+import { StaticBentoItem as BentoItem } from "@/components/ui/static-bento-item";
 import { Code, Smartphone, Palette, Search, Target, Users } from "lucide-react";
 
 const Services = () => {
