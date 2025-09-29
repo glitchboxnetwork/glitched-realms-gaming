@@ -1,4 +1,4 @@
-import BentoItem from "@/components/ui/holographic-interface";
+import { BentoItem } from "@/components/ui/bento-item";
 import { Code, Smartphone, Palette, Search, Target, Users } from "lucide-react";
 
 const Services = () => {
