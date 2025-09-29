@@ -2,6 +2,8 @@ import { ArrowRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import GlitchText from "@/components/ui/glitch-text";
 import heroImage from "@/assets/hero-bg.jpg";
+import mascotFront from "@/assets/mascot-front.png";
+import mascotBack from "@/assets/mascot-back.png";
 
 const Hero = () => {
   const scrollToSection = (id: string) => {
@@ -28,6 +30,14 @@ const Hero = () => {
       {/* Floating Elements */}
       <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-accent/10 rounded-full blur-3xl animate-float" />
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-3xl animate-float" style={{ animationDelay: "-3s" }} />
+      
+      {/* Mascot Elements */}
+      <div className="absolute top-20 right-10 hidden lg:block animate-float" style={{ animationDelay: "-1s" }}>
+        <img src={mascotFront} alt="GlitchBox Mascot" className="w-24 h-24 drop-shadow-lg" />
+      </div>
+      <div className="absolute bottom-20 left-10 hidden lg:block animate-float" style={{ animationDelay: "-4s" }}>
+        <img src={mascotBack} alt="GlitchBox Mascot Back" className="w-20 h-20 drop-shadow-lg opacity-80" />
+      </div>
 
       <div className="container-custom relative z-10 text-center section-padding">
         <div className="max-w-4xl mx-auto">
