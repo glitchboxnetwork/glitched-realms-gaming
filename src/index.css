@@ -171,7 +171,29 @@
   /* Section Spacing */
   .section-padding {
     @apply py-20 px-6 sm:px-8 lg:px-12;
+    }
   }
+
+@keyframes move-aurora {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes trace-border {
+  0% {
+    stroke-dashoffset: 2000;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
 
   /* Container */
   .container-custom {
@@ -295,6 +317,26 @@
     .col-span-full-mobile {
       grid-column: span 1;
     }
+  }
+
+@keyframes move-aurora {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes trace-border {
+  0% {
+    stroke-dashoffset: 2000;
+  }
+  100% {
+    stroke-dashoffset: 0;
   }
 }
 

@@ -1,88 +1,54 @@
-import { StaticBentoItem as BentoItem } from "@/components/ui/static-bento-item";
-import { Code, Smartphone, Palette, Search, Target, Users } from "lucide-react";
+import { FiGlobe, FiLock } from 'react-icons/fi';
+import BentoItem from "@/components/ui/holographic-interface";
+import { Code, Database } from "lucide-react";
 
 const Services = () => {
   return (
     <section id="services" className="aurora-container aurora-bento-scoped section-padding">
+      <div className="aurora-bg"></div>
       <div className="w-full max-w-6xl z-10">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">
-            What We Do Best
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Innovative solutions for the modern web, crafted with precision and creativity.
-          </p>
-        </div>
-
+        <h1 className="text-4xl sm:text-5xl font-bold text-white text-center mb-8">What We Do Best</h1>
         <div className="bento-grid">
+          
           <BentoItem className="col-span-2 row-span-2 flex flex-col justify-between">
+            <svg className="animated-border"><rect width="100%" height="100%" rx="12"/></svg>
             <div>
-              <div className="flex items-center mb-4">
-                <Palette className="h-8 w-8 text-accent mr-3" />
-                <h3 className="text-2xl font-bold text-foreground">Branding & Identity</h3>
-              </div>
-              <p className="text-muted-foreground mb-4">
-                We build memorable brands that connect with your audience and stand the test of time. 
-                From logo design to complete visual identity systems.
-              </p>
+              <h2 className="text-2xl font-bold text-white">Quantum Analytics</h2>
+              <p className="mt-2 text-gray-400">Process complex data streams with our AI-powered visualization engine, providing predictive insights in real-time.</p>
             </div>
-            <div className="mt-4 h-48 bg-muted/20 rounded-lg flex items-center justify-center text-muted-foreground border border-border/30">
+            <div className="mt-4 h-48 bg-black/20 border border-white/10 rounded-lg flex items-center justify-center text-gray-500">
               <div className="text-center">
-                <Palette className="h-12 w-12 mx-auto mb-2 opacity-50" />
-                <span className="text-sm">Visual Identity Showcase</span>
+                <Database className="h-12 w-12 mx-auto mb-2 opacity-50" />
+                <span className="text-sm">[Live Data Feed Placeholder]</span>
               </div>
             </div>
           </BentoItem>
 
-          <BentoItem>
-            <div className="flex items-center mb-3">
-              <Code className="h-6 w-6 text-accent mr-2" />
-              <h3 className="text-xl font-bold text-foreground">Web Development</h3>
-            </div>
-            <p className="text-muted-foreground text-sm">
-              Crafting intuitive and beautiful user experiences with cutting-edge technology and modern frameworks.
-            </p>
-          </BentoItem>
-
-          <BentoItem>
-            <div className="flex items-center mb-3">
-              <Smartphone className="h-6 w-6 text-accent mr-2" />
-              <h3 className="text-xl font-bold text-foreground">Mobile Apps</h3>
-            </div>
-            <p className="text-muted-foreground text-sm">
-              From concept to launch, we develop native and hybrid mobile applications that users love.
-            </p>
-          </BentoItem>
-
-          <BentoItem className="row-span-2 col-span-full-mobile">
-            <div className="flex items-center mb-3">
-              <Users className="h-6 w-6 text-accent mr-2" />
-              <h3 className="text-xl font-bold text-foreground">Our Philosophy</h3>
-            </div>
-            <p className="text-muted-foreground text-sm mb-4">
-              We believe in a collaborative process, where transparency and communication lead to outstanding results. 
-              Your success is our mission.
-            </p>
-            <div className="space-y-2">
-              <div className="flex items-center text-sm text-muted-foreground">
-                <Target className="h-4 w-4 mr-2 text-accent" />
-                <span>Goal-oriented approach</span>
-              </div>
-              <div className="flex items-center text-sm text-muted-foreground">
-                <Users className="h-4 w-4 mr-2 text-accent" />
-                <span>Collaborative partnership</span>
-              </div>
+          <BentoItem className="flex flex-col items-start justify-between">
+            <svg className="animated-border"><rect width="100%" height="100%" rx="12"/></svg>
+            <div>
+              <FiGlobe className="h-8 w-8 text-white" />
+              <h2 className="text-xl font-bold text-white mt-4">Orbital CDN</h2>
+              <p className="mt-2 text-gray-400 text-sm">Deploy content through a decentralized, global network for unparalleled speed and resilience.</p>
             </div>
           </BentoItem>
 
-          <BentoItem className="col-span-2">
-            <div className="flex items-center mb-3">
-              <Search className="h-6 w-6 text-accent mr-2" />
-              <h3 className="text-xl font-bold text-foreground">SEO & Digital Marketing</h3>
+          <BentoItem className="flex flex-col items-start justify-between">
+            <svg className="animated-border"><rect width="100%" height="100%" rx="12"/></svg>
+            <div>
+              <FiLock className="h-8 w-8 text-white" />
+              <h2 className="text-xl font-bold text-white mt-4">Biometric Auth</h2>
+              <p className="mt-2 text-gray-400 text-sm">Secure your system with next-generation biometric authentication protocols.</p>
             </div>
-            <p className="text-muted-foreground text-sm">
-              Drive organic traffic and grow your online presence with data-driven strategies and proven marketing techniques.
-            </p>
+          </BentoItem>
+          
+          <BentoItem className="col-span-2 col-span-full-mobile">
+            <svg className="animated-border"><rect width="100%" height="100%" rx="12"/></svg>
+            <div>
+              <Code className="h-8 w-8 text-white mb-4" />
+              <h2 className="text-xl font-bold text-white">Neural Functions</h2>
+              <p className="mt-2 text-gray-400 text-sm">Execute complex backend logic on our adaptive neural network. Scale beyond serverless.</p>
+            </div>
           </BentoItem>
         </div>
       </div>
