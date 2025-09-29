@@ -5,7 +5,6 @@ import Projects from "@/components/Projects";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import MascotFloating from "@/components/MascotFloating";
 
 const Index = () => {
   return (
@@ -17,7 +16,6 @@ const Index = () => {
       <About />
       <Contact />
       <Footer />
-      <MascotFloating />
     </div>
   );
 };

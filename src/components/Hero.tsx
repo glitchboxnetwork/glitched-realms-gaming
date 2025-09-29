@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import GlitchText from "@/components/ui/glitch-text";
 import heroImage from "@/assets/hero-bg.jpg";
 import mascotFront from "@/assets/mascot-front.png";
-import mascotBack from "@/assets/mascot-back.png";
 
 const Hero = () => {
   const scrollToSection = (id: string) => {
@@ -30,11 +29,13 @@ const Hero = () => {
       {/* Floating Elements */}
       <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-accent/10 rounded-full blur-3xl animate-float" />
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-3xl animate-float" style={{ animationDelay: "-3s" }} />
-      
-      {/* Subtle Mascot Integration */}
-      <div className="absolute bottom-0 right-0 hidden xl:block opacity-30 hover:opacity-60 transition-opacity duration-300">
-        <img src={mascotFront} alt="GlitchBox Mascot" className="w-32 h-32" />
-      </div>
+
+      {/* Mascot watermark behind heading */}
+      <img
+        src={mascotFront}
+        alt="GlitchBox Mascot watermark"
+        className="absolute left-1/2 -translate-x-1/2 top-28 w-[420px] max-w-[70vw] opacity-10 blur-[1px] pointer-events-none select-none hidden md:block"
+      />
 
       <div className="container-custom relative z-10 text-center section-padding">
         <div className="max-w-4xl mx-auto">

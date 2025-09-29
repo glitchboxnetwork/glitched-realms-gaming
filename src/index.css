@@ -46,6 +46,11 @@
     --glitch-secondary: 0 0% 85%;
     --glitch-accent: 0 0% 70%;
     --glitch-glow: 0 0% 40%;
+
+    /* Brand palette (from mascot) - used only for CTAs and accents */
+    --brand-cyan: 193 100% 45%;
+    --brand-cyan-soft: 193 80% 70%;
+    --brand-orange: 32 95% 58%;
     
     /* Shadows */
     --shadow-glow: 0 0 30px hsl(0 0% 40% / 0.2);
@@ -77,16 +82,16 @@
     --popover: 0 0% 8%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 193 100% 45%;
-    --primary-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 6%;
 
-    --secondary: 32 95% 58%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 90%;
 
     --muted: 0 0% 10%;
     --muted-foreground: 0 0% 60%;
 
-    --accent: 193 30% 25%;
+    --accent: 0 0% 25%;
     --accent-foreground: 0 0% 98%;
 
     --destructive: 0 84% 60%;
@@ -117,15 +122,15 @@
   /* Hero Button Variants */
   .btn-hero {
     @apply px-8 py-4 rounded-xl font-semibold text-lg transition-all duration-300;
-    background: linear-gradient(135deg, #fb923c, #f43f5e);
+    background: linear-gradient(135deg, hsl(var(--brand-orange)), hsl(var(--brand-cyan)));
     @apply text-white shadow-lg hover:shadow-xl hover:scale-105 active:scale-95;
   }
 
   .btn-outline-hero {
     @apply px-8 py-4 rounded-xl font-semibold text-lg transition-all duration-300;
-    @apply border-2 border-transparent bg-gradient-to-r from-orange-400 to-rose-500 bg-clip-border;
+    @apply border-2 border-transparent bg-gradient-to-r from-[hsl(var(--brand-orange))] to-[hsl(var(--brand-cyan))] bg-clip-border;
     @apply text-transparent bg-clip-text;
-    background-image: linear-gradient(135deg, #fb923c, #f43f5e);
+    background-image: linear-gradient(135deg, hsl(var(--brand-orange)), hsl(var(--brand-cyan)));
     -webkit-background-clip: text;
     @apply hover:text-white hover:bg-clip-border hover:shadow-lg;
   }
