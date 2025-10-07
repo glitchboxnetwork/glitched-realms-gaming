@@ -776,67 +776,7 @@ const ClassyHero = () => {
                         </ButtonRipple>
                     </motion.div>
                 </motion.div>
-                {/* Email address input box*/}
-                <motion.div
-                    className="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-center z-30"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 1.7 }}
-                >
-                    <div className="relative flex items-center backdrop-blur-sm bg-white/5 p-1 rounded-full border border-white/10 shadow-[0_0_10px_rgba(255,255,255,0.05)] w-[17rem] mx-auto">
-                        <motion.div
-                            className="absolute inset-0 rounded-full bg-gradient-to-r from-white/5 to-white/10"
-                            animate={{
-                                opacity: [0.3, 0.5, 0.3],
-                                scale: [1, 1.01, 1],
-                            }}
-                            transition={{
-                                duration: 2,
-                                repeat: Infinity,
-                                ease: "easeInOut"
-                            }}
-                        />
-                        <div className="flex items-center relative z-10">
-                            <svg
-                                className="w-4 h-4 text-white/40 absolute left-3"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth={2}
-                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                                />
-                            </svg>
-                            <input
-                                type="email"
-                                placeholder="Enter email"
-                                className="pl-10 pr-4 py-2 text-sm rounded-full bg-transparent text-white placeholder:text-white/40 focus:outline-none focus:ring-1 focus:ring-white/20 transition-all duration-300 w-48"
-                            />
-                        </div>
-                        <motion.button
-                            className="ml-2 px-4 py-2 text-sm bg-white text-black rounded-full hover:bg-white/90 transition-all duration-300 relative z-10"
-                            whileHover={{ scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
-                        >
-                            <motion.span
-                                className="cursor-pointer"
-                                initial={{ opacity: 0.8 }}
-                                animate={{ opacity: 1 }}
-                                transition={{
-                                    duration: 1.5,
-                                    repeat: Infinity,
-                                    repeatType: "reverse"
-                                }}
-                            >
-                                Join
-                            </motion.span>
-                        </motion.button>
-                    </div>
-                    <p className="relative text-white/30 text-xs mt-2">Your data is secure and protected by industry-standard encryption</p>
-                </motion.div>
+
 
                 {/* Services Card - Left Side */}
                 <motion.div
