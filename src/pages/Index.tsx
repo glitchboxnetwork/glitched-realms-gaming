@@ -1,5 +1,4 @@
 import Hero from "@/components/Hero";
-import Services from "@/components/Services";
 import CoreValues from "@/components/CoreValues";
 import Projects from "@/components/Projects";
 import About from "@/components/About";
@@ -10,7 +9,6 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       <Hero />
-      <Services />
       <CoreValues />
       <Projects />
       <About />
