@@ -1,44 +1,49 @@
-import { Award, Users, Target, Lightbulb } from "lucide-react";
+import { Palette, Video, FileText, Globe, Zap } from "lucide-react";
 
 const About = () => {
   const values = [
     {
-      icon: <Lightbulb className="h-8 w-8" />,
-      title: "Innovation First",
-      description: "We stay ahead of the curve, embracing cutting-edge technologies and methodologies to deliver solutions that set new standards."
+      icon: <Palette className="h-8 w-8" />,
+      title: "Graphic Design",
+      description: "Stunning visuals that capture your brand essence and communicate your message with impact."
     },
     {
-      icon: <Users className="h-8 w-8" />,
-      title: "Client Partnership",
-      description: "Your success is our success. We work as an extension of your team, deeply understanding your goals and challenges."
+      icon: <Video className="h-8 w-8" />,
+      title: "Video Editing",
+      description: "Professional editing that transforms raw footage into compelling stories that engage your audience."
     },
     {
-      icon: <Award className="h-8 w-8" />,
-      title: "Excellence Driven",
-      description: "Quality isn't negotiable. Every project undergoes rigorous testing and refinement to ensure exceptional results."
+      icon: <FileText className="h-8 w-8" />,
+      title: "Storyboarding",
+      description: "Detailed visual planning that ensures every frame aligns perfectly with your creative vision."
     },
     {
-      icon: <Target className="h-8 w-8" />,
-      title: "Results Focused",
-      description: "We measure success by your metrics. Every solution is designed to deliver measurable business impact."
+      icon: <Globe className="h-8 w-8" />,
+      title: "Website Design",
+      description: "Beautiful, responsive websites that provide exceptional user experiences and drive conversions."
+    },
+    {
+      icon: <Zap className="h-8 w-8" />,
+      title: "Workflow Automation",
+      description: "Smart automation solutions that streamline operations and boost productivity across your organization."
     }
   ];
 
   const team = [
     {
-      name: "Technical Excellence",
-      description: "Senior developers and architects with deep expertise across modern tech stacks",
+      name: "Creative Excellence",
+      description: "Award-winning designers and storytellers who bring your vision to life",
+      percentage: "98%"
+    },
+    {
+      name: "Technical Mastery",
+      description: "Expert developers and automation specialists delivering cutting-edge solutions",
       percentage: "95%"
     },
     {
-      name: "Creative Vision",
-      description: "Award-winning designers who understand both aesthetics and user psychology",
-      percentage: "92%"
-    },
-    {
-      name: "Strategic Thinking", 
-      description: "Business analysts who translate complex requirements into actionable solutions",
-      percentage: "98%"
+      name: "Client Satisfaction", 
+      description: "Dedicated to exceeding expectations and building long-term partnerships",
+      percentage: "97%"
     }
   ];
 
@@ -52,8 +57,8 @@ const About = () => {
             </span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            We're not just another development agency. We're your strategic partner 
-            in digital transformation, combining technical mastery with creative brilliance.
+            We're a full-service creative studio specializing in design, video, and digital solutions 
+            that help businesses tell their story and streamline their operations.
           </p>
         </div>
 
@@ -62,24 +67,24 @@ const About = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h3 className="text-3xl font-bold mb-6 text-foreground">
-                Crafting Digital Excellence Since Day One
+                Creating Visual Stories That Connect
               </h3>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>
-                  Founded with a vision to bridge the gap between cutting-edge technology 
-                  and creative storytelling, GlitchBox has evolved into a premium digital 
-                  solutions partner trusted by industry leaders worldwide.
+                  We specialize in bringing brands to life through compelling visual content 
+                  and intelligent digital solutions. From eye-catching graphic designs to 
+                  engaging video content, we create experiences that resonate with your audience.
                 </p>
                 <p>
-                  Our multidisciplinary team combines technical expertise with creative 
-                  vision, delivering solutions that don't just function—they inspire. 
-                  From Fortune 500 enterprises to innovative startups, we've helped 
-                  transform ideas into market-leading digital experiences.
+                  Our team of creative professionals combines artistic vision with technical 
+                  expertise to deliver projects that exceed expectations. Whether it's designing 
+                  a stunning website, editing a promotional video, or automating your workflows, 
+                  we bring dedication and innovation to every project.
                 </p>
                 <p>
-                  What sets us apart? We think like entrepreneurs, design like artists, 
-                  and build like engineers. This unique approach ensures every project 
-                  delivers exceptional value and measurable results.
+                  What makes us different? We don't just execute—we collaborate. We take time 
+                  to understand your goals, your audience, and your vision, ensuring every 
+                  deliverable aligns perfectly with your brand identity and business objectives.
                 </p>
               </div>
             </div>
@@ -96,10 +101,10 @@ const About = () => {
           </div>
         </div>
 
-        {/* Values */}
+        {/* Services */}
         <div>
-          <h3 className="text-3xl font-bold text-center mb-12">Our Core Values</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <h3 className="text-3xl font-bold text-center mb-12">What We Offer</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
             {values.map((value, index) => (
               <div
                 key={index}
@@ -124,27 +129,27 @@ const About = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div>
               <div className="text-4xl font-bold text-accent mb-2">
-                15+
+                10+
               </div>
-              <div className="text-muted-foreground">Years of Innovation</div>
+              <div className="text-muted-foreground">Years Experience</div>
             </div>
             <div>
               <div className="text-4xl font-bold text-secondary mb-2">
-                500+
+                300+
               </div>
-              <div className="text-muted-foreground">Projects Delivered</div>
+              <div className="text-muted-foreground">Projects Completed</div>
             </div>
             <div>
               <div className="text-4xl font-bold text-primary mb-2">
-                50+
+                150+
               </div>
-              <div className="text-muted-foreground">Team Members</div>
+              <div className="text-muted-foreground">Happy Clients</div>
             </div>
             <div>
               <div className="text-4xl font-bold text-accent mb-2">
-                25+
+                5
               </div>
-              <div className="text-muted-foreground">Countries Served</div>
+              <div className="text-muted-foreground">Core Services</div>
             </div>
           </div>
         </div>
