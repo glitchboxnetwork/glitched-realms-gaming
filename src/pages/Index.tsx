@@ -9,8 +9,8 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       <Hero />
-      <CoreValues />
       <Projects />
+      <CoreValues />
       <About />
       <Contact />
       <Footer />
