@@ -5,6 +5,7 @@ import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import FeatureSection from "@/components/ui/stack-feature-section";
+import WorkflowAutomation from "@/components/WorkflowAutomation";
 
 const Index = () => {
   return (
@@ -13,6 +14,7 @@ const Index = () => {
       <Projects />
       <CoreValues />
       <FeatureSection />
+      <WorkflowAutomation />
       <About />
       <Contact />
       <Footer />
