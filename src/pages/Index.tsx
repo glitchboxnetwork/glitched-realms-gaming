@@ -4,6 +4,7 @@ import Projects from "@/components/Projects";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import FeatureSection from "@/components/ui/stack-feature-section";
 
 const Index = () => {
   return (
@@ -11,6 +12,7 @@ const Index = () => {
       <Hero />
       <Projects />
       <CoreValues />
+      <FeatureSection />
       <About />
       <Contact />
       <Footer />
