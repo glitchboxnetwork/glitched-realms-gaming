@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Border Beam Animation */
+@keyframes border-beam {
+  100% {
+    offset-distance: 100%;
+  }
+}
+
 /* GlitchBox Design System - Premium Tech Aesthetic */
 
 @layer base {
