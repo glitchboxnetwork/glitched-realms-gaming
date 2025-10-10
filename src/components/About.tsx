@@ -1,6 +1,8 @@
-import { Palette, Video, FileText, Globe, Zap } from "lucide-react";
+import { Palette, Video, FileText, Globe, Zap, ArrowUp, ArrowDown } from "lucide-react";
+import { useState } from "react";
 
 const About = () => {
+  const [hoveredStat, setHoveredStat] = useState<number | null>(null);
   const values = [
     {
       icon: <Palette className="h-8 w-8" />,
@@ -126,31 +128,52 @@ const About = () => {
 
         {/* Stats Section */}
         <div className="mt-20 pt-16 border-t border-border/50">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div>
-              <div className="text-4xl font-bold text-accent mb-2">
-                10+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 bg-card rounded-lg px-8 py-6 border border-border">
+            {[
+              { value: "10+", label: "Years Experience", logo: "N", isIncrease: true },
+              { value: "300+", label: "Projects Completed", logo: "V", isIncrease: true },
+              { value: "150+", label: "Happy Clients", logo: "A", isIncrease: true },
+              { value: "5", label: "Core Services", logo: "G", isIncrease: true }
+            ].map((stat, index) => (
+              <div
+                key={stat.label}
+                className="flex-1 relative"
+                onMouseEnter={() => setHoveredStat(index)}
+                onMouseLeave={() => setHoveredStat(null)}
+              >
+                {index !== 0 && (
+                  <div className="w-0.5 h-9 border-l border-dashed border-border absolute -left-4 top-1/2 -translate-y-1/2 hidden md:block" />
+                )}
+                <div className="w-full h-20 flex items-center justify-center group cursor-pointer">
+                  <div className={`
+                    w-full text-4xl font-bold text-center text-muted-foreground/30
+                    transition-all duration-300 ease-out
+                    ${hoveredStat === index ? 'opacity-0 -translate-y-12' : 'opacity-100 translate-y-0'}
+                  `}>
+                    {stat.logo}
+                  </div>
+                  <div className={`
+                    absolute inset-0 flex flex-col items-center justify-center
+                    transition-all duration-300 ease-out
+                    ${hoveredStat === index ? 'opacity-100 -translate-y-0' : 'opacity-0 translate-y-8'}
+                  `}>
+                    <div className="flex items-center justify-center gap-2">
+                      {stat.isIncrease ? (
+                        <ArrowUp className="w-4 h-4 md:w-6 md:h-6 text-primary" />
+                      ) : (
+                        <ArrowDown className="w-4 h-4 md:w-6 md:h-6 text-muted-foreground" />
+                      )}
+                      <span className="text-2xl md:text-4xl font-semibold text-foreground">
+                        {stat.value}
+                      </span>
+                    </div>
+                    <p className="text-muted-foreground text-xs md:text-sm text-center capitalize mt-1">
+                      {stat.label}
+                    </p>
+                  </div>
+                </div>
               </div>
-              <div className="text-muted-foreground">Years Experience</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-secondary mb-2">
-                300+
-              </div>
-              <div className="text-muted-foreground">Projects Completed</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-primary mb-2">
-                150+
-              </div>
-              <div className="text-muted-foreground">Happy Clients</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-accent mb-2">
-                5
-              </div>
-              <div className="text-muted-foreground">Core Services</div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
