@@ -1,5 +1,3 @@
-"use client"
-
 import { useEffect, useState } from "react"
 import { cva } from "class-variance-authority"
 import { AnimatePresence, motion } from "framer-motion"
