@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import FeatureSection from "@/components/ui/stack-feature-section";
 import WorkflowAutomation from "@/components/WorkflowAutomation";
 import PricingSection from "@/components/ui/pricing-section";
+import FAQ1 from "@/components/ui/faq-monochrome";
 
 const Index = () => {
   return (
@@ -18,6 +19,7 @@ const Index = () => {
       <WorkflowAutomation />
       <About />
       <PricingSection />
+      <FAQ1 />
       <Contact />
       <Footer />
     </div>
