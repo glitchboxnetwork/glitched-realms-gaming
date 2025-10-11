@@ -4,6 +4,7 @@ import logo1 from "@/assets/logo-1.png";
 import logo2 from "@/assets/logo-2.png";
 import logo3 from "@/assets/logo-3.png";
 import logo4 from "@/assets/logo-4.png";
+import AboutSection3 from "@/components/ui/about-section";
 
 const About = () => {
   const [hoveredStat, setHoveredStat] = useState<number | null>(null);
@@ -70,41 +71,7 @@ const About = () => {
 
         {/* Company Story */}
         <div className="mb-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h3 className="text-3xl font-bold mb-6 text-foreground">
-                Creating Visual Stories That Connect
-              </h3>
-              <div className="space-y-4 text-muted-foreground leading-relaxed">
-                <p>
-                  We specialize in bringing brands to life through compelling visual content 
-                  and intelligent digital solutions. From eye-catching graphic designs to 
-                  engaging video content, we create experiences that resonate with your audience.
-                </p>
-                <p>
-                  Our team of creative professionals combines artistic vision with technical 
-                  expertise to deliver projects that exceed expectations. Whether it's designing 
-                  a stunning website, editing a promotional video, or automating your workflows, 
-                  we bring dedication and innovation to every project.
-                </p>
-                <p>
-                  What makes us different? We don't just execute—we collaborate. We take time 
-                  to understand your goals, your audience, and your vision, ensuring every 
-                  deliverable aligns perfectly with your brand identity and business objectives.
-                </p>
-              </div>
-            </div>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {team.map((item, index) => (
-                <div key={index} className="card-premium">
-                  <div className="text-3xl font-bold text-accent mb-2">{item.percentage}</div>
-                  <div className="font-semibold text-foreground mb-2">{item.name}</div>
-                  <div className="text-sm text-muted-foreground">{item.description}</div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <AboutSection3 />
         </div>
 
         {/* Services */}
