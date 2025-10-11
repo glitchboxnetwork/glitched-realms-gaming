@@ -324,7 +324,7 @@ function FAQ1() {
           <span className="faq1-intro__tick" aria-hidden="true" />
         </div>
 
-        <header className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <header className="flex flex-col gap-8">
           <div className="space-y-4">
             <p className={`text-xs uppercase tracking-[0.35em] ${palette.muted}`}>Questions</p>
             <h1 className={`text-4xl font-semibold leading-tight md:text-5xl ${palette.heading}`}>
@@ -334,27 +334,6 @@ function FAQ1() {
               Everything you need to know about partnering with our team, condensed into calm monochrome clarity.
             </p>
           </div>
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className={`relative inline-flex h-11 items-center gap-3 rounded-full border px-5 text-sm font-medium transition-colors duration-500 ${palette.toggleSurface} ${palette.toggle}`}
-            aria-pressed={theme === "dark" ? "true" : "false"}
-          >
-            <span className="relative flex h-6 w-6 items-center justify-center">
-              <span
-                className={`pointer-events-none absolute inset-0 rounded-full border opacity-40 ${
-                  theme === "dark" ? "border-white/30 animate-pulse" : "border-neutral-400/50"
-                }`}
-              />
-              <span
-                className={`h-3 w-3 rounded-full transition-all duration-500 ${
-                  theme === "dark" ? "bg-white" : "bg-neutral-900"
-                }`}
-              />
-            </span>
-            {theme === "dark" ? "Night" : "Day"} mode
-          </button>
         </header>
 
         <ul className="space-y-4">
