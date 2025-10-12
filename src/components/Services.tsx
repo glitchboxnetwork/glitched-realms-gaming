@@ -1,58 +1,86 @@
-import { FiGlobe, FiLock } from 'react-icons/fi';
-import BentoItem from "@/components/ui/holographic-interface";
-import { Code, Database } from "lucide-react";
+import { Code, Database, Globe, Lock, Sparkles } from "lucide-react";
+import { GlowingEffect } from "@/components/ui/glowing-effect";
+import { cn } from "@/lib/utils";
 
 const Services = () => {
   return (
-    <section id="services" className="aurora-container aurora-bento-scoped section-padding">
-      <div className="aurora-bg"></div>
-      <div className="w-full max-w-6xl z-10">
-        <h1 className="text-4xl sm:text-5xl font-bold text-white text-center mb-8">What We Do Best</h1>
-        <div className="bento-grid">
-          
-          <BentoItem className="col-span-2 row-span-2 flex flex-col justify-between">
-            <svg className="animated-border"><rect width="100%" height="100%" rx="12"/></svg>
-            <div>
-              <h2 className="text-2xl font-bold text-white">Quantum Analytics</h2>
-              <p className="mt-2 text-gray-400">Process complex data streams with our AI-powered visualization engine, providing predictive insights in real-time.</p>
-            </div>
-            <div className="mt-4 h-48 bg-black/20 border border-white/10 rounded-lg flex items-center justify-center text-gray-500">
-              <div className="text-center">
-                <Database className="h-12 w-12 mx-auto mb-2 opacity-50" />
-                <span className="text-sm">[Live Data Feed Placeholder]</span>
-              </div>
-            </div>
-          </BentoItem>
-
-          <BentoItem className="flex flex-col items-start justify-between">
-            <svg className="animated-border"><rect width="100%" height="100%" rx="12"/></svg>
-            <div>
-              <FiGlobe className="h-8 w-8 text-white" />
-              <h2 className="text-xl font-bold text-white mt-4">Orbital CDN</h2>
-              <p className="mt-2 text-gray-400 text-sm">Deploy content through a decentralized, global network for unparalleled speed and resilience.</p>
-            </div>
-          </BentoItem>
-
-          <BentoItem className="flex flex-col items-start justify-between">
-            <svg className="animated-border"><rect width="100%" height="100%" rx="12"/></svg>
-            <div>
-              <FiLock className="h-8 w-8 text-white" />
-              <h2 className="text-xl font-bold text-white mt-4">Biometric Auth</h2>
-              <p className="mt-2 text-gray-400 text-sm">Secure your system with next-generation biometric authentication protocols.</p>
-            </div>
-          </BentoItem>
-          
-          <BentoItem className="col-span-2 col-span-full-mobile">
-            <svg className="animated-border"><rect width="100%" height="100%" rx="12"/></svg>
-            <div>
-              <Code className="h-8 w-8 text-white mb-4" />
-              <h2 className="text-xl font-bold text-white">Neural Functions</h2>
-              <p className="mt-2 text-gray-400 text-sm">Execute complex backend logic on our adaptive neural network. Scale beyond serverless.</p>
-            </div>
-          </BentoItem>
-        </div>
+    <section id="services" className="section-padding bg-background">
+      <div className="w-full max-w-6xl mx-auto px-4">
+        <h1 className="text-4xl sm:text-5xl font-bold text-foreground text-center mb-12">Our Services</h1>
+        
+        <ul className="grid grid-cols-1 grid-rows-none gap-4 md:grid-cols-12 md:grid-rows-3 lg:gap-4 xl:max-h-[34rem] xl:grid-rows-2">
+          <GridItem
+            area="md:[grid-area:1/1/2/7] xl:[grid-area:1/1/2/5]"
+            icon={<Database className="h-4 w-4" />}
+            title="Quantum Analytics"
+            description="Process complex data streams with our AI-powered visualization engine, providing predictive insights in real-time."
+          />
+          <GridItem
+            area="md:[grid-area:1/7/2/13] xl:[grid-area:2/1/3/5]"
+            icon={<Code className="h-4 w-4" />}
+            title="Neural Functions"
+            description="Execute complex backend logic on our adaptive neural network. Scale beyond serverless."
+          />
+          <GridItem
+            area="md:[grid-area:2/1/3/7] xl:[grid-area:1/5/3/8]"
+            icon={<Lock className="h-4 w-4" />}
+            title="Biometric Authentication"
+            description="Secure your system with next-generation biometric authentication protocols."
+          />
+          <GridItem
+            area="md:[grid-area:2/7/3/13] xl:[grid-area:1/8/2/13]"
+            icon={<Sparkles className="h-4 w-4" />}
+            title="AI-Powered Solutions"
+            description="Leverage cutting-edge artificial intelligence to automate and optimize your workflows."
+          />
+          <GridItem
+            area="md:[grid-area:3/1/4/13] xl:[grid-area:2/8/3/13]"
+            icon={<Globe className="h-4 w-4" />}
+            title="Orbital CDN"
+            description="Deploy content through a decentralized, global network for unparalleled speed and resilience."
+          />
+        </ul>
       </div>
     </section>
+  );
+};
+
+interface GridItemProps {
+  area: string;
+  icon: React.ReactNode;
+  title: string;
+  description: React.ReactNode;
+}
+
+const GridItem = ({ area, icon, title, description }: GridItemProps) => {
+  return (
+    <li className={cn("min-h-[14rem] list-none", area)}>
+      <div className="relative h-full rounded-[1.25rem] border-[0.75px] border-border p-2 md:rounded-[1.5rem] md:p-3">
+        <GlowingEffect
+          spread={40}
+          glow={true}
+          disabled={false}
+          proximity={64}
+          inactiveZone={0.01}
+          borderWidth={3}
+        />
+        <div className="relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-xl border-[0.75px] bg-background p-6 shadow-sm dark:shadow-[0px_0px_27px_0px_rgba(45,45,45,0.3)] md:p-6">
+          <div className="relative flex flex-1 flex-col justify-between gap-3">
+            <div className="w-fit rounded-lg border-[0.75px] border-border bg-muted p-2">
+              {icon}
+            </div>
+            <div className="space-y-3">
+              <h3 className="pt-0.5 text-xl leading-[1.375rem] font-semibold font-sans tracking-[-0.04em] md:text-2xl md:leading-[1.875rem] text-balance text-foreground">
+                {title}
+              </h3>
+              <h2 className="[&_b]:md:font-semibold [&_strong]:md:font-semibold font-sans text-sm leading-[1.125rem] md:text-base md:leading-[1.375rem] text-muted-foreground">
+                {description}
+              </h2>
+            </div>
+          </div>
+        </div>
+      </div>
+    </li>
   );
 };
 
