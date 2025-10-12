@@ -49,7 +49,7 @@ export default function AboutSection3() {
                 animationNum={0}
                 timelineRef={heroRef}
                 customVariants={revealVariants}
-                className="text-sm font-medium text-gray-600"
+                className="text-sm font-medium text-gray-300"
               >
                 WHO I AM
               </TimelineContent>
@@ -151,12 +151,12 @@ export default function AboutSection3() {
             >
               <div className="flex items-center gap-2 mb-2 sm:text-base text-xs">
                 <span className="text-red-500 font-bold">10+</span>
-                <span className="text-gray-600">years of experience</span>
-                <span className="text-gray-300">|</span>
+                <span className="text-gray-300">years of experience</span>
+                <span className="text-gray-600">|</span>
               </div>
               <div className="flex items-center gap-2 mb-2 sm:text-base text-xs">
                 <span className="text-red-500 font-bold">3 million</span>
-                <span className="text-gray-600">words</span>
+                <span className="text-gray-300">words</span>
               </div>
             </TimelineContent>
             <div className="lg:absolute right-0 bottom-16 flex lg:flex-col flex-row-reverse lg:gap-0 gap-4">
@@ -168,7 +168,7 @@ export default function AboutSection3() {
                 className="flex lg:text-4xl sm:text-3xl text-2xl items-center gap-2 mb-2"
               >
                 <span className="text-red-500 font-semibold">100+</span>
-                <span className="text-gray-600 uppercase">brands</span>
+                <span className="text-white uppercase">brands</span>
               </TimelineContent>
               <TimelineContent
                 as="div"
@@ -178,8 +178,8 @@ export default function AboutSection3() {
                 className="flex items-center gap-2 mb-2 sm:text-base text-xs"
               >
                 <span className="text-red-500 font-bold">30%</span>
-                <span className="text-gray-600">higher engagement</span>
-                <span className="text-gray-300 lg:hidden block">|</span>
+                <span className="text-gray-300">higher engagement</span>
+                <span className="text-gray-600 lg:hidden block">|</span>
               </TimelineContent>
             </div>
           </div>
@@ -187,7 +187,7 @@ export default function AboutSection3() {
         {/* Main Content */}
         <div className="grid md:grid-cols-3 gap-8">
           <div className="md:col-span-2">
-            <h1 className="sm:text-4xl md:text-5xl text-2xl !leading-[110%] font-semibold text-gray-900 mb-8">
+            <h1 className="sm:text-4xl md:text-5xl text-2xl !leading-[110%] font-semibold text-white mb-8">
               <VerticalCutReveal
                 splitBy="words"
                 staggerDuration={0.1}
@@ -209,7 +209,7 @@ export default function AboutSection3() {
               animationNum={9}
               timelineRef={heroRef}
               customVariants={revealVariants}
-              className="grid md:grid-cols-2 gap-8 text-gray-600"
+              className="grid md:grid-cols-2 gap-8 text-gray-300"
             >
               <TimelineContent
                 as="div"
@@ -256,7 +256,7 @@ export default function AboutSection3() {
                 animationNum={13}
                 timelineRef={heroRef}
                 customVariants={revealVariants}
-                className="text-gray-600 text-sm mb-8"
+                className="text-gray-300 text-sm mb-8"
               >
                 Copywriter | Content Strategist
               </TimelineContent>
@@ -268,7 +268,7 @@ export default function AboutSection3() {
                 customVariants={revealVariants}
                 className="mb-6"
               >
-                <p className="text-gray-900 font-medium mb-4">
+                <p className="text-white font-medium mb-4">
                   Ready to transform your brand's message into results?
                 </p>
               </TimelineContent>
