@@ -37,7 +37,7 @@ export default function AboutSection3() {
     },
   };
   return (
-    <section className="py-8 px-4 bg-white" ref={heroRef}>
+    <section className="py-8 px-4 bg-black" ref={heroRef}>
       <div className="max-w-6xl mx-auto">
         <div className="relative">
           {/* Header with social icons */}
