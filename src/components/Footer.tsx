@@ -82,24 +82,15 @@ const Footer = () => {
               <div>
                 <div className="font-medium">Email</div>
                 <a 
-                  href="mailto:hello@glitchbox.net" 
+                  href="mailto:sales@glitchbox.net" 
                   className="hover:text-accent transition-colors duration-300"
                 >
-                  hello@glitchbox.net
-                </a>
-              </div>
-              <div>
-                <div className="font-medium">Phone</div>
-                <a 
-                  href="tel:+15551234567" 
-                  className="hover:text-accent transition-colors duration-300"
-                >
-                  +1 (555) 123-4567
+                  sales@glitchbox.net
                 </a>
               </div>
               <div>
                 <div className="font-medium">Location</div>
-                <div>San Francisco, CA</div>
+                <div>Kolkata, IN</div>
               </div>
             </div>
           </div>
@@ -111,15 +102,22 @@ const Footer = () => {
             <div className="text-primary-foreground/60 text-sm mb-4 md:mb-0">
               © {currentYear} GlitchBox. All rights reserved.
             </div>
-            <div className="flex space-x-6 text-sm">
-              <a href="#" className="text-primary-foreground/60 hover:text-accent transition-colors duration-300">
-                Privacy Policy
-              </a>
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              <div className="flex items-center gap-2 text-primary-foreground/60">
+                <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+                <span>Network Status</span>
+              </div>
               <a href="#" className="text-primary-foreground/60 hover:text-accent transition-colors duration-300">
                 Terms of Service
               </a>
               <a href="#" className="text-primary-foreground/60 hover:text-accent transition-colors duration-300">
-                Cookie Policy
+                Privacy Policy
+              </a>
+              <a href="#" className="text-primary-foreground/60 hover:text-accent transition-colors duration-300">
+                Cancellation and Refund
+              </a>
+              <a href="#" className="text-primary-foreground/60 hover:text-accent transition-colors duration-300">
+                Shipping Policy
               </a>
             </div>
           </div>
