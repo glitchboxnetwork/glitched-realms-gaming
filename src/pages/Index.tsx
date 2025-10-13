@@ -9,10 +9,12 @@ import WorkflowAutomation from "@/components/WorkflowAutomation";
 import Reviews from "@/components/Reviews";
 import PricingSection from "@/components/ui/pricing-section";
 import FAQ1 from "@/components/ui/faq-monochrome";
+import FloatingDock from "@/components/FloatingDock";
 
 const Index = () => {
   return (
     <div className="min-h-screen">
+      <FloatingDock />
       <Hero />
       <Projects />
       <CoreValues />
