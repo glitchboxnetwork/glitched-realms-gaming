@@ -1,5 +1,5 @@
 import { GlassDock, GlassFilter, DockIcon } from "@/components/ui/liquid-glass";
-import glitchboxLogo from "@/assets/logo-1.png";
+import glitchboxLogo from "@/assets/glitchbox-logo.png";
 import glitchedRealmsLogo from "@/assets/glitched-realms-logo.png";
 
 const FloatingDock = () => {
@@ -22,7 +22,7 @@ const FloatingDock = () => {
   return (
     <>
       <GlassFilter />
-      <div className="fixed right-8 top-1/2 -translate-y-1/2 z-50">
+      <div className="fixed right-6 top-[45%] -translate-y-1/2 z-50">
         <GlassDock icons={dockIcons} />
       </div>
     </>

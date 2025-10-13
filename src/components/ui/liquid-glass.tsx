@@ -27,7 +27,9 @@ const GlassEffect: React.FC<GlassEffectProps> = ({
   target = "_blank",
 }) => {
   const glassStyle = {
-    boxShadow: "0 6px 6px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 0, 0, 0.1)",
+    boxShadow: "0 8px 32px 0 rgba(31, 38, 135, 0.37)",
+    backdropFilter: "blur(12px) saturate(180%)",
+    WebkitBackdropFilter: "blur(12px) saturate(180%)",
     transitionTimingFunction: "cubic-bezier(0.175, 0.885, 0.32, 2.2)",
     ...style,
   };
@@ -41,20 +43,24 @@ const GlassEffect: React.FC<GlassEffectProps> = ({
       <div
         className="absolute inset-0 z-0 overflow-hidden rounded-inherit rounded-3xl"
         style={{
-          backdropFilter: "blur(3px)",
+          backdropFilter: "blur(8px) saturate(180%)",
+          WebkitBackdropFilter: "blur(8px) saturate(180%)",
           filter: "url(#glass-distortion)",
           isolation: "isolate",
         }}
       />
       <div
         className="absolute inset-0 z-10 rounded-inherit"
-        style={{ background: "rgba(255, 255, 255, 0.25)" }}
+        style={{ 
+          background: "rgba(255, 255, 255, 0.15)",
+          border: "1px solid rgba(255, 255, 255, 0.18)",
+        }}
       />
       <div
         className="absolute inset-0 z-20 rounded-inherit rounded-3xl overflow-hidden"
         style={{
           boxShadow:
-            "inset 2px 2px 1px 0 rgba(255, 255, 255, 0.5), inset -1px -1px 1px 1px rgba(255, 255, 255, 0.5)",
+            "inset 2px 2px 4px 0 rgba(255, 255, 255, 0.4), inset -2px -2px 4px 0 rgba(255, 255, 255, 0.2)",
         }}
       />
 
@@ -74,23 +80,23 @@ const GlassEffect: React.FC<GlassEffectProps> = ({
 
 // Dock Component
 const GlassDock: React.FC<{ icons: DockIcon[] }> = ({ icons }) => (
-  <GlassEffect className="rounded-3xl p-3 hover:p-4 hover:rounded-4xl">
-    <div className="flex flex-col items-center justify-center gap-2 rounded-3xl p-3 py-0 px-0.5 overflow-hidden">
+  <GlassEffect className="rounded-2xl p-2 hover:p-2.5 hover:rounded-3xl">
+    <div className="flex flex-col items-center justify-center gap-2 rounded-2xl p-2 overflow-hidden">
       {icons.map((icon, index) => (
         <div key={index} className="relative">
           <img
             src={icon.src}
             alt={icon.alt}
-            className="w-16 h-16 transition-all duration-700 hover:scale-110 cursor-pointer"
+            className="w-12 h-12 transition-all duration-700 hover:scale-110 cursor-pointer rounded-lg"
             style={{
               transformOrigin: "center center",
               transitionTimingFunction: "cubic-bezier(0.175, 0.885, 0.32, 2.2)",
-              opacity: icon.isActive ? 1 : 0.6,
+              opacity: icon.isActive ? 1 : 0.7,
             }}
             onClick={icon.onClick}
           />
           {icon.isActive && (
-            <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-white rounded-full" />
+            <div className="absolute -bottom-0.5 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-white rounded-full shadow-lg" />
           )}
         </div>
       ))}
