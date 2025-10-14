@@ -39,8 +39,10 @@ const Navbar = ({ className }: NavbarProps) => {
             animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
             className={cn(
-                "fixed top-0 left-0 right-0 z-50 w-full py-3 md:py-4 px-4 sm:px-6 lg:px-10 h-20 transition-all duration-300",
-                isScrolled ? "bg-black/80 backdrop-blur-lg border-b border-white/10" : "bg-transparent",
+                "fixed top-0 left-0 right-0 z-50 w-full py-3 md:py-4 px-4 sm:px-6 lg:px-10 h-20 transition-all duration-500",
+                isScrolled 
+                    ? "bg-gradient-to-b from-black/95 to-black/90 backdrop-blur-xl border-b border-white/5 shadow-2xl shadow-black/50" 
+                    : "bg-transparent",
                 className
             )}
         >
