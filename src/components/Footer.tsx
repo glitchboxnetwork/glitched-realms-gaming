@@ -1,6 +1,7 @@
-import { Zap, Github, Linkedin, Twitter, Mail } from "lucide-react";
+import { Github, Linkedin, Twitter, Mail } from "lucide-react";
 import { useState } from "react";
 import BasicModal from "@/components/ui/modal";
+import footerLogo from "@/assets/footer-logo.png";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -134,14 +135,8 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div className="md:col-span-2">
-            <div className="flex items-center space-x-2 mb-6">
-              <div className="relative">
-                <Zap className="h-8 w-8 text-accent animate-pulse-glow" />
-                <div className="absolute inset-0 h-8 w-8 text-secondary opacity-50 animate-ping" />
-              </div>
-              <span className="text-2xl font-bold text-accent">
-                GlitchBox
-              </span>
+            <div className="mb-6">
+              <img src={footerLogo} alt="GlitchBox" className="h-12" />
             </div>
             <p className="text-primary-foreground/80 leading-relaxed mb-6 max-w-md">
               We're your strategic partner in digital transformation, combining 
