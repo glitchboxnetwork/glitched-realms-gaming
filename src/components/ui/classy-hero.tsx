@@ -41,7 +41,7 @@ const Navbar = ({ className }: NavbarProps) => {
                     transition={{ delay: 0.2, duration: 0.5 }}
                 >
                     <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center">
-                        <div className="relative w-16 h-16 sm:w-24 sm:h-24 md:w-32 md:h-32">
+                        <div className="relative w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20">
                             <img
                                 src={navbarLogo}
                                 alt="GlitchBox logo"
