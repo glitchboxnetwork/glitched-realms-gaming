@@ -1,9 +1,9 @@
 import { Palette, Video, FileText, Globe, Zap, ArrowUp, ArrowDown } from "lucide-react";
 import { useState } from "react";
-import logo1 from "@/assets/logo-1.png";
-import logo2 from "@/assets/logo-2.png";
-import logo3 from "@/assets/logo-3.png";
-import logo4 from "@/assets/logo-4.png";
+import logo1 from "@/assets/logo-1.svg";
+import logo2 from "@/assets/logo-2.svg";
+import logo3 from "@/assets/logo-3.svg";
+import logo4 from "@/assets/logo-4.svg";
 import AboutSection3 from "@/components/ui/about-section";
 
 const About = () => {
