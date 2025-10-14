@@ -1,5 +1,4 @@
 import Hero from "@/components/Hero";
-import CoreValues from "@/components/CoreValues";
 import Projects from "@/components/Projects";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
@@ -17,7 +16,6 @@ const Index = () => {
       <FloatingDock />
       <Hero />
       <Projects />
-      <CoreValues />
       <FeatureSection />
       <WorkflowAutomation />
       <About />
