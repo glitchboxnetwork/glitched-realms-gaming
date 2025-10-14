@@ -1,5 +1,5 @@
-import glitchboxLogo from "@/assets/glitchbox-logo.png";
-import glitchedRealmsLogo from "@/assets/glitched-realms-logo.png";
+import glitchboxLogo from "@/assets/dockgricon.webp";
+import glitchedRealmsLogo from "@/assets/maindockgricon.webp";
 
 const FloatingDock = () => {
   return (
