@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Zap } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ToggleTheme } from "@/components/ui/toggle-theme";
+import navbarLogo from "@/assets/navbar-logo.png";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -33,14 +34,8 @@ const Navigation = () => {
       <div className="container-custom">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="flex items-center space-x-2">
-            <div className="relative">
-              <Zap className="h-8 w-8 text-accent animate-pulse-glow" />
-              <div className="absolute inset-0 h-8 w-8 text-secondary opacity-50 animate-ping" />
-            </div>
-            <span className="text-2xl font-bold text-primary">
-              GlitchBox
-            </span>
+          <div className="flex items-center">
+            <img src={navbarLogo} alt="GlitchBox" className="h-8" />
           </div>
 
           {/* Desktop Navigation */}
