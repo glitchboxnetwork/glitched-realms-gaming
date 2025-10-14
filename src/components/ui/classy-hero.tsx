@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
+import navbarLogo from "@/assets/navbar-logo.png";
 
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -42,8 +43,8 @@ const Navbar = ({ className }: NavbarProps) => {
                     <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center">
                         <div className="relative w-8 h-8 sm:w-12 sm:h-12 md:w-16 md:h-16">
                             <img
-                                src="https://res.cloudinary.com/dpqhqrs7k/image/upload/v1746595081/ChatGPT_Image_May_7_2025_12_33_53_AM_ngtoat.png"
-                                alt="Logo"
+                                src={navbarLogo}
+                                alt="GlitchBox logo"
                                 className="w-full h-full object-contain"
                             />
                         </div>
