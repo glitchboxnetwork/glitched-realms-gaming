@@ -73,18 +73,6 @@ const Contact = () => {
   return (
     <section id="contact" className="section-padding bg-muted/20">
       <div className="container-custom">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            <span className="text-secondary">
-              Let's Build Something Amazing
-            </span>
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Ready to transform your digital presence? Get in touch and let's discuss 
-            how we can bring your vision to life.
-          </p>
-        </div>
-
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           {/* Contact Form */}
           <div className="card-premium">
