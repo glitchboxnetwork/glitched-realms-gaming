@@ -35,7 +35,7 @@ const Navigation = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center">
-            <img src={navbarLogo} alt="GlitchBox" className="h-8" />
+            <img src={navbarLogo} alt="GlitchBox" className="h-8" key="navbar-logo-updated" />
           </div>
 
           {/* Desktop Navigation */}
