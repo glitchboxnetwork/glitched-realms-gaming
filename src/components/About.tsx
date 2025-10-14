@@ -74,29 +74,6 @@ const About = () => {
           <AboutSection3 />
         </div>
 
-        {/* Services */}
-        <div>
-          <h3 className="text-3xl font-bold text-center mb-12">What We Offer</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-            {values.map((value, index) => (
-              <div
-                key={index}
-                className="text-center group"
-              >
-                <div className="flex items-center justify-center w-16 h-16 bg-secondary rounded-2xl mb-6 mx-auto text-white group-hover:animate-pulse-glow transition-all duration-300">
-                  {value.icon}
-                </div>
-                <h4 className="text-xl font-semibold mb-4 text-foreground">
-                  {value.title}
-                </h4>
-                <p className="text-muted-foreground leading-relaxed">
-                  {value.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* Stats Section */}
         <div className="mt-20 pt-16 border-t border-border/50">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 bg-card rounded-lg px-8 py-6 border border-border">
