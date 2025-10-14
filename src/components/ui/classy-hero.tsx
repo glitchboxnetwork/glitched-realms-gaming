@@ -14,6 +14,16 @@ interface NavbarProps {
 
 const Navbar = ({ className }: NavbarProps) => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false);
+    
+    useEffect(() => {
+        const handleScroll = () => {
+            setIsScrolled(window.scrollY > 50);
+        };
+        
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
     
     const scrollToSection = (id: string) => {
         const element = document.getElementById(id);
@@ -29,7 +39,8 @@ const Navbar = ({ className }: NavbarProps) => {
             animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
             className={cn(
-                "fixed top-0 left-0 right-0 z-50 w-full py-3 md:py-4 px-4 sm:px-6 lg:px-10 bg-transparent h-20",
+                "fixed top-0 left-0 right-0 z-50 w-full py-3 md:py-4 px-4 sm:px-6 lg:px-10 h-20 transition-all duration-300",
+                isScrolled ? "bg-black/80 backdrop-blur-lg border-b border-white/10" : "bg-transparent",
                 className
             )}
         >
