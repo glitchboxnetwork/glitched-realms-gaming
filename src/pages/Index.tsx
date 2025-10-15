@@ -10,14 +10,12 @@ import Reviews from "@/components/Reviews";
 import PricingSection from "@/components/ui/pricing-section";
 import FAQ1 from "@/components/ui/faq-monochrome";
 import FloatingDock from "@/components/FloatingDock";
-import { FloatingHeader } from "@/components/ui/floating-header";
+import GlitchBoxNav from "@/components/GlitchBoxNav";
 
 const Index = () => {
   return (
     <div className="min-h-screen">
-      <div className="relative w-full px-4">
-        <FloatingHeader />
-      </div>
+      <GlitchBoxNav />
       <FloatingDock />
       <Hero />
       <Projects />
