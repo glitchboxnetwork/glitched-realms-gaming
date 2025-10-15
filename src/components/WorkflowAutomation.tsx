@@ -4,7 +4,7 @@ const integrationsData: Integration[] = [
   {
     name: 'Notion',
     description: 'Send submissions to Notion.',
-    iconSrc: 'https://cdn.worldvectorlogo.com/logos/notion-2.svg',
+    iconSrc: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Notion_app_logo.png',
   },
   {
     name: 'Google Sheets',
