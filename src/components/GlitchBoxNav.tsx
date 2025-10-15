@@ -33,15 +33,15 @@ const GlitchBoxNav = () => {
               <NavigationMenuItem>
                 <button
                   onClick={() => scrollToSection("projects")}
-                  className={cn(navigationMenuTriggerStyle())}
+                  className={cn(navigationMenuTriggerStyle(), "cursor-pointer")}
                 >
                   Projects
                 </button>
               </NavigationMenuItem>
               <NavigationMenuItem>
                 <button
-                  onClick={() => scrollToSection("services")}
-                  className={cn(navigationMenuTriggerStyle())}
+                  onClick={() => scrollToSection("core-values")}
+                  className={cn(navigationMenuTriggerStyle(), "cursor-pointer")}
                 >
                   Services
                 </button>
@@ -49,7 +49,7 @@ const GlitchBoxNav = () => {
               <NavigationMenuItem>
                 <button
                   onClick={() => scrollToSection("about")}
-                  className={cn(navigationMenuTriggerStyle())}
+                  className={cn(navigationMenuTriggerStyle(), "cursor-pointer")}
                 >
                   About
                 </button>
@@ -57,7 +57,7 @@ const GlitchBoxNav = () => {
               <NavigationMenuItem>
                 <button
                   onClick={() => scrollToSection("faq")}
-                  className={cn(navigationMenuTriggerStyle())}
+                  className={cn(navigationMenuTriggerStyle(), "cursor-pointer")}
                 >
                   FAQ
                 </button>
