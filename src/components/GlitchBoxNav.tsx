@@ -16,30 +16,34 @@ const GlitchBoxNav = () => {
     }
   };
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg border-b bg-background/95 supports-[backdrop-filter]:bg-background/80">
       <div className="container-custom">
         <div className="flex items-center justify-between h-16">
-          <div className="flex items-center">
+          <button onClick={scrollToTop} className="flex items-center cursor-pointer">
             <img src={navbarLogo} alt="GlitchBox" className="h-6" />
-          </div>
+          </button>
 
           <NavigationMenu>
             <NavigationMenuList>
-              <NavigationMenuItem>
-                <button
-                  onClick={() => scrollToSection("services")}
-                  className={cn(navigationMenuTriggerStyle())}
-                >
-                  Services
-                </button>
-              </NavigationMenuItem>
               <NavigationMenuItem>
                 <button
                   onClick={() => scrollToSection("projects")}
                   className={cn(navigationMenuTriggerStyle())}
                 >
                   Projects
+                </button>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <button
+                  onClick={() => scrollToSection("services")}
+                  className={cn(navigationMenuTriggerStyle())}
+                >
+                  Services
                 </button>
               </NavigationMenuItem>
               <NavigationMenuItem>
@@ -52,10 +56,18 @@ const GlitchBoxNav = () => {
               </NavigationMenuItem>
               <NavigationMenuItem>
                 <button
-                  onClick={() => scrollToSection("contact")}
+                  onClick={() => scrollToSection("pricing")}
                   className={cn(navigationMenuTriggerStyle())}
                 >
-                  Contact
+                  Pricing
+                </button>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <button
+                  onClick={() => scrollToSection("faq")}
+                  className={cn(navigationMenuTriggerStyle())}
+                >
+                  FAQ
                 </button>
               </NavigationMenuItem>
             </NavigationMenuList>
