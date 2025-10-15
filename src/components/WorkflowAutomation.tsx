@@ -66,8 +66,8 @@ const integrationsData: Integration[] = [
 const WorkflowAutomation = () => {
   return (
     <IntegrationShowcase
-      title="Connect your ~favorite~ tools"
-      subtitle="Save time using popular integrations to sync your form submissions."
+      title="Workflow Automation"
+      subtitle="Streamline your business operations with powerful automation solutions. Connect your tools and eliminate repetitive tasks to focus on what matters most."
       illustrationSrc="https://tally.so/images/demo/v2/strategy.png"
       illustrationAlt="A person working on a checklist"
       integrations={integrationsData}
