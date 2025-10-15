@@ -21,7 +21,7 @@ const GlitchBoxNav = () => {
       <div className="container-custom">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
-            <img src={navbarLogo} alt="GlitchBox" className="h-8" />
+            <img src={navbarLogo} alt="GlitchBox" className="h-6" />
           </div>
 
           <NavigationMenu>
