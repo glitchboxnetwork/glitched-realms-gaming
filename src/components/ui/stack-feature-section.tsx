@@ -42,16 +42,34 @@ export default function FeatureSection() {
       {/* Left side: Heading and Text */}
       <div className="w-1/2 z-10">
         <h1 className="text-4xl sm:text-6xl font-bold mb-4 text-gray-900 dark:text-white">
-          Build your idea
+          Website Design
         </h1>
         <p className="text-gray-500 dark:text-gray-300 mb-6 max-w-lg">
-          RUIXEN is a modern and responsive UI kit for React, Next.js, and Tailwind CSS.
+          Transform your vision into stunning, responsive websites that captivate your audience and drive results. Built with modern technologies for optimal performance.
         </p>
         <div className="flex items-center gap-3">
-          <Button variant="default" asChild>
-            <a href="https://ruixen.com" target="_blank" rel="noopener noreferrer">Get Started</a>
+          <Button 
+            variant="default" 
+            onClick={() => {
+              const element = document.getElementById("pricing");
+              if (element) {
+                element.scrollIntoView({ behavior: "smooth" });
+              }
+            }}
+          >
+            Get Started
           </Button>
-          <Button variant="outline">Learn More</Button>
+          <Button 
+            variant="outline"
+            onClick={() => {
+              const element = document.getElementById("projects");
+              if (element) {
+                element.scrollIntoView({ behavior: "smooth" });
+              }
+            }}
+          >
+            View Projects
+          </Button>
         </div>
       </div>
 
