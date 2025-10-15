@@ -134,8 +134,7 @@
   /* Hero Button Variants */
   .btn-hero {
     @apply px-8 py-4 rounded-xl font-semibold text-lg transition-all duration-300;
-    background: linear-gradient(135deg, #fb923c, #f43f5e);
-    @apply text-white shadow-lg hover:shadow-xl hover:scale-105 active:scale-95;
+    @apply bg-white text-black shadow-lg hover:shadow-xl hover:scale-105 active:scale-95;
   }
 
   .btn-outline-hero {
