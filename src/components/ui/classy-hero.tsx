@@ -39,14 +39,14 @@ const Navbar = ({ className }: NavbarProps) => {
             animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
             className={cn(
-                "fixed top-0 left-0 right-0 z-50 w-full py-2 px-4 sm:px-6 lg:px-10 h-16 transition-all duration-500",
+                "fixed top-0 left-0 right-0 z-50 w-full py-3 md:py-4 px-4 sm:px-6 lg:px-10 h-20 transition-all duration-500",
                 isScrolled 
                     ? "bg-black/90 backdrop-blur-md border-b border-white/10" 
                     : "bg-transparent",
                 className
             )}
         >
-            <div className="w-full mx-auto flex items-center justify-between font-plus-jakarta gap-4">
+            <div className="max-w-7xl mx-auto flex items-center justify-between font-plus-jakarta">
                 {/* Logo on the left */}
                 <motion.div
                     initial={{ x: -20, opacity: 0 }}
@@ -54,7 +54,7 @@ const Navbar = ({ className }: NavbarProps) => {
                     transition={{ delay: 0.2, duration: 0.5 }}
                 >
                     <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center">
-                        <div className="relative w-16 h-16 sm:w-20 sm:h-20 md:w-20 md:h-20 -my-2">
+                        <div className="relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 -my-4">
                             <img
                                 src={navbarLogo}
                                 alt="GlitchBox logo"
@@ -100,7 +100,7 @@ const Navbar = ({ className }: NavbarProps) => {
 
                 {/* Desktop Menu items */}
                 <motion.div
-                    className="hidden md:flex items-center gap-4 lg:gap-6 flex-1 justify-end"
+                    className="hidden md:flex items-center gap-4 lg:gap-8"
                     initial={{ x: 20, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
                     transition={{ delay: 0.4, duration: 0.5 }}
