@@ -51,7 +51,7 @@ export default function AboutSection3() {
                 customVariants={revealVariants}
                 className="text-sm font-medium text-gray-300"
               >
-                WHO I AM
+                WHO WE ARE
               </TimelineContent>
             </div>
             <div className="flex gap-4">
@@ -155,8 +155,8 @@ export default function AboutSection3() {
                 <span className="text-gray-600">|</span>
               </div>
               <div className="flex items-center gap-2 mb-2 sm:text-base text-xs">
-                <span className="text-red-500 font-bold">3 million</span>
-                <span className="text-gray-300">words</span>
+                <span className="text-red-500 font-bold">300+</span>
+                <span className="text-gray-300">projects delivered</span>
               </div>
             </TimelineContent>
             <div className="lg:absolute right-0 bottom-16 flex lg:flex-col flex-row-reverse lg:gap-0 gap-4">
@@ -200,7 +200,7 @@ export default function AboutSection3() {
                   delay: 3,
                 }}
               >
-                Crafting Words That Make a Difference.
+                Creating Visual Stories That Inspire and Engage.
               </VerticalCutReveal>
             </h1>
 
@@ -219,9 +219,9 @@ export default function AboutSection3() {
                 className="sm:text-base text-xs"
               >
                 <p className="leading-relaxed text-justify">
-                  My journey began as a passionate writer and evolved into a
-                  strategic copywriting career. I specialize in transforming
-                  ideas into compelling content that helps brands grow.
+                  Our journey began with a passion for creative excellence and evolved into a 
+                  full-service creative studio. We specialize in transforming ideas into stunning 
+                  visuals, compelling videos, and efficient digital solutions that help brands thrive.
                 </p>
               </TimelineContent>
               <TimelineContent
@@ -232,9 +232,9 @@ export default function AboutSection3() {
                 className="sm:text-base text-xs"
               >
                 <p className="leading-relaxed text-justify">
-                  Every brand has a story, and I specialize in telling yours
-                  with clarity and impact. By blending creativity with strategy,
-                  I write content that resonates with audiences.
+                  Every brand has a story, and we specialize in bringing yours to life 
+                  with clarity and impact. By blending creativity with technical expertise,
+                  we create designs, videos, and digital experiences that resonate with audiences.
                 </p>
               </TimelineContent>
             </TimelineContent>
@@ -249,7 +249,7 @@ export default function AboutSection3() {
                 customVariants={revealVariants}
                 className="text-red-500 text-2xl font-bold mb-2"
               >
-                SANGVI
+                GLITCHBOX
               </TimelineContent>
               <TimelineContent
                 as="div"
@@ -258,7 +258,7 @@ export default function AboutSection3() {
                 customVariants={revealVariants}
                 className="text-gray-300 text-sm mb-8"
               >
-                Copywriter | Content Strategist
+                Graphics | Video | Automation | Web Development
               </TimelineContent>
 
               <TimelineContent
@@ -269,7 +269,7 @@ export default function AboutSection3() {
                 className="mb-6"
               >
                 <p className="text-white font-medium mb-4">
-                  Ready to transform your brand's message into results?
+                  Ready to transform your brand with creative excellence?
                 </p>
               </TimelineContent>
 
