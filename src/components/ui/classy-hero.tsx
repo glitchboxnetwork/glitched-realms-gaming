@@ -46,7 +46,7 @@ const Navbar = ({ className }: NavbarProps) => {
                 className
             )}
         >
-            <div className="max-w-7xl mx-auto flex items-center justify-between font-plus-jakarta">
+            <div className="w-full mx-auto flex items-center justify-between font-plus-jakarta gap-4">
                 {/* Logo on the left */}
                 <motion.div
                     initial={{ x: -20, opacity: 0 }}
@@ -100,7 +100,7 @@ const Navbar = ({ className }: NavbarProps) => {
 
                 {/* Desktop Menu items */}
                 <motion.div
-                    className="hidden md:flex items-center gap-4 lg:gap-8"
+                    className="hidden md:flex items-center gap-4 lg:gap-6 flex-1 justify-end"
                     initial={{ x: 20, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
                     transition={{ delay: 0.4, duration: 0.5 }}
