@@ -56,14 +56,6 @@ const GlitchBoxNav = () => {
               </NavigationMenuItem>
               <NavigationMenuItem>
                 <button
-                  onClick={() => scrollToSection("pricing")}
-                  className={cn(navigationMenuTriggerStyle())}
-                >
-                  Pricing
-                </button>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
-                <button
                   onClick={() => scrollToSection("faq")}
                   className={cn(navigationMenuTriggerStyle())}
                 >
@@ -73,7 +65,7 @@ const GlitchBoxNav = () => {
             </NavigationMenuList>
           </NavigationMenu>
 
-          <Button onClick={() => scrollToSection("contact")} className="btn-hero">
+          <Button onClick={() => scrollToSection("pricing")} className="btn-hero">
             Get Started
           </Button>
         </div>

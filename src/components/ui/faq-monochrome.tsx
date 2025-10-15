@@ -308,6 +308,7 @@ function FAQ1() {
       />
 
       <section
+        id="faq"
         className={`relative z-10 mx-auto flex max-w-4xl flex-col gap-12 px-6 py-24 lg:max-w-5xl lg:px-12 ${
           hasEntered ? "faq1-fade--ready" : "faq1-fade"
         }`}

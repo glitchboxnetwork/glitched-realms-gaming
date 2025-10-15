@@ -179,7 +179,7 @@ export default function PricingSection() {
   ];
 
   return (
-    <div className="flex w-full items-center justify-center bg-background px-4 py-12">
+    <div id="pricing" className="flex w-full items-center justify-center bg-background px-4 py-12">
       <div className="w-full max-w-5xl space-y-8">
         {/* Title Section */}
         <div className="text-center">
