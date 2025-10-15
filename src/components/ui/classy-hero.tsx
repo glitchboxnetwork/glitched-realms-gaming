@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
+import ScrollIndicator from './scroll-indicator'
 
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -804,6 +805,9 @@ const ClassyHero = () => {
                         </div>
                     </motion.div>
                 </motion.div>
+
+                {/* Scroll Indicator */}
+                <ScrollIndicator />
             </div>
         </>
     );
