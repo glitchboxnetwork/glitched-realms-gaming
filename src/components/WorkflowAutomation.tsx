@@ -59,7 +59,7 @@ const integrationsData: Integration[] = [
   {
     name: 'And many more',
     description: 'Integrate with thousands of tools using Zapier, Make or Pipedream.',
-    iconSrc: 'https://img.icons8.com/ios-glyphs/60/plus-math.png',
+    iconSrc: 'https://img.icons8.com/fluency/96/menu-squared-2.png',
   },
 ];
 
