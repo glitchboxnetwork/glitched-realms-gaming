@@ -32,18 +32,18 @@ const GlitchBoxNav = () => {
             <NavigationMenuList>
               <NavigationMenuItem>
                 <button
-                  onClick={() => scrollToSection("projects")}
-                  className={cn(navigationMenuTriggerStyle(), "cursor-pointer")}
-                >
-                  Projects
-                </button>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
-                <button
                   onClick={() => scrollToSection("core-values")}
                   className={cn(navigationMenuTriggerStyle(), "cursor-pointer")}
                 >
                   Services
+                </button>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <button
+                  onClick={() => scrollToSection("projects")}
+                  className={cn(navigationMenuTriggerStyle(), "cursor-pointer")}
+                >
+                  Projects
                 </button>
               </NavigationMenuItem>
               <NavigationMenuItem>
