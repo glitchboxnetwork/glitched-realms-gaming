@@ -18,10 +18,10 @@ const Index = () => {
       <GlitchBoxNav />
       <FloatingDock />
       <Hero />
-      <Projects />
       <CoreValues />
       <FeatureSection />
       <WorkflowAutomation />
+      <Projects />
       <About />
       <Reviews />
       <PricingSection />
