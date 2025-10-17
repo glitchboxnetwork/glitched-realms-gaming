@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Diamond, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import BasicModal from "@/components/ui/modal";
 
 // Define the props for the PricingCard component
 interface PricingCardProps {
@@ -39,7 +40,7 @@ const imageVariants = {
   },
 };
 
-const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
+const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps & { onButtonClick?: () => void }>(
   (
     {
       className,
@@ -53,6 +54,7 @@ const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
       imageAlt,
       isUnique = false,
       useSparkles = false,
+      onButtonClick,
       ...props
     },
     ref
@@ -117,7 +119,7 @@ const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
 
         {/* Card Footer with Button */}
         <div className="mt-6">
-          <Button className="w-full">{buttonText}</Button>
+          <Button className="w-full" onClick={onButtonClick}>{buttonText}</Button>
         </div>
       </motion.div>
     );
@@ -126,6 +128,18 @@ const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
 PricingCard.displayName = "PricingCard";
 
 export default function PricingSection() {
+  const [isModalOpen, setIsModalOpen] = React.useState(false);
+
+  // Load Typeform script when modal opens
+  React.useEffect(() => {
+    if (isModalOpen && !document.querySelector('script[src="//embed.typeform.com/next/embed.js"]')) {
+      const script = document.createElement('script');
+      script.src = '//embed.typeform.com/next/embed.js';
+      script.async = true;
+      document.body.appendChild(script);
+    }
+  }, [isModalOpen]);
+
   const plans = [
     {
       title: "Starter",
@@ -194,7 +208,7 @@ export default function PricingSection() {
         {/* Pricing Cards Grid */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {plans.map((plan) => (
-            <PricingCard key={plan.title} {...plan} />
+            <PricingCard key={plan.title} {...plan} onButtonClick={() => setIsModalOpen(true)} />
           ))}
         </div>
 
@@ -203,10 +217,20 @@ export default function PricingSection() {
            <h3 className="text-xl font-semibold">Unique Request</h3>
            <p className="mt-2 text-muted-foreground">Are you looking for something custom? Don't hesitate to contact us, and we'll help brainstorm your product to success.</p>
            <div className="mt-6">
-                <Button className="w-full md:w-auto">Let's Talk</Button>
+                <Button className="w-full md:w-auto" onClick={() => setIsModalOpen(true)}>Let's Talk</Button>
            </div>
         </div>
       </div>
+
+      {/* Typeform Modal */}
+      <BasicModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        title="Let's Talk"
+        size="lg"
+      >
+        <div data-tf-live="01K7PH2F49KXBXS447K7B8WDCV"></div>
+      </BasicModal>
     </div>
   );
 }
