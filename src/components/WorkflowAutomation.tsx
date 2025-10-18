@@ -14,7 +14,7 @@ const integrationsData: Integration[] = [
   {
     name: 'Airtable',
     description: 'Send submissions to Airtable.',
-    iconSrc: 'https://img.icons8.com/color/96/airtable.png',
+    iconSrc: 'https://cdn.iconscout.com/icon/free/png-512/free-airtable-logo-icon-svg-download-png-1254387.png',
   },
   {
     name: 'Webhooks',
@@ -49,7 +49,7 @@ const integrationsData: Integration[] = [
   {
     name: 'Make',
     description: 'Send submissions to your favorite tools.',
-    iconSrc: 'https://img.icons8.com/color/96/make.png',
+    iconSrc: 'https://registry.npmmirror.com/@lobehub/icons-static-png/1.74.0/files/dark/make-color.png',
   },
   {
     name: 'Pipedream',
