@@ -277,7 +277,7 @@ export const ServiceCarousel = ({ services }: { services: Service[] }) => {
       } else {
         api.scrollTo(0); // Loop back to start
       }
-    }, 3000); // Auto-scroll every 3 seconds
+    }, 5000); // Auto-scroll every 5 seconds
 
     return () => clearInterval(intervalId);
   }, [api]);
