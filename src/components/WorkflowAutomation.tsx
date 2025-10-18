@@ -14,7 +14,7 @@ const integrationsData: Integration[] = [
   {
     name: 'Airtable',
     description: 'Send submissions to Airtable.',
-    iconSrc: 'https://upload.wikimedia.org/wikipedia/commons/4/4b/Airtable_Logo.svg',
+    iconSrc: 'https://cdn.worldvectorlogo.com/logos/airtable-1.svg',
   },
   {
     name: 'Webhooks',
@@ -49,7 +49,7 @@ const integrationsData: Integration[] = [
   {
     name: 'Make',
     description: 'Send submissions to your favorite tools.',
-    iconSrc: 'https://upload.wikimedia.org/wikipedia/commons/0/00/Make_logo.svg',
+    iconSrc: 'https://cdn.worldvectorlogo.com/logos/make-2.svg',
   },
   {
     name: 'Pipedream',
