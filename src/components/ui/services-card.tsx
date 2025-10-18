@@ -265,11 +265,28 @@ const ServiceCard = ({ service, index }: { service: Service; index: number }) =>
 export const ServiceCarousel = ({ services }: { services: Service[] }) => {
   const ref = React.useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
+  const [api, setApi] = React.useState<CarouselApi>();
+
+  // Auto-scroll functionality
+  React.useEffect(() => {
+    if (!api) return;
+
+    const intervalId = setInterval(() => {
+      if (api.canScrollNext()) {
+        api.scrollNext();
+      } else {
+        api.scrollTo(0); // Loop back to start
+      }
+    }, 3000); // Auto-scroll every 3 seconds
+
+    return () => clearInterval(intervalId);
+  }, [api]);
 
   return (
     <div className="w-full max-w-6xl mx-auto px-4">
       <Carousel
         ref={ref}
+        setApi={setApi}
         opts={{
           align: "start",
           loop: true,
@@ -291,7 +308,6 @@ export const ServiceCarousel = ({ services }: { services: Service[] }) => {
             ))}
             </CarouselContent>
         </motion.div>
-        <CarouselNext className="bg-foreground/10 border-0 hover:bg-foreground/20 text-foreground" />
       </Carousel>
     </div>
   );
