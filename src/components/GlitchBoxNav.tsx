@@ -7,18 +7,36 @@ import {
 import { cn } from "@/lib/utils";
 import navbarLogo from "@/assets/navbar-logo.png";
 import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { Menu } from "lucide-react";
+import { useState } from "react";
 
 const GlitchBoxNav = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
+      setIsOpen(false);
     }
   };
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
+    setIsOpen(false);
   };
+
+  const menuItems = [
+    { label: "Services", id: "core-values" },
+    { label: "Projects", id: "projects" },
+    { label: "About", id: "about" },
+    { label: "FAQ", id: "faq" },
+  ];
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg border-b bg-background/95 supports-[backdrop-filter]:bg-background/80">
@@ -28,46 +46,61 @@ const GlitchBoxNav = () => {
             <img src={navbarLogo} alt="GlitchBox" className="h-6" />
           </button>
 
-          <NavigationMenu>
+          {/* Desktop Navigation */}
+          <NavigationMenu className="hidden lg:flex">
             <NavigationMenuList>
-              <NavigationMenuItem>
-                <button
-                  onClick={() => scrollToSection("core-values")}
-                  className={cn(navigationMenuTriggerStyle(), "cursor-pointer")}
-                >
-                  Services
-                </button>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
-                <button
-                  onClick={() => scrollToSection("projects")}
-                  className={cn(navigationMenuTriggerStyle(), "cursor-pointer")}
-                >
-                  Projects
-                </button>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
-                <button
-                  onClick={() => scrollToSection("about")}
-                  className={cn(navigationMenuTriggerStyle(), "cursor-pointer")}
-                >
-                  About
-                </button>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
-                <button
-                  onClick={() => scrollToSection("faq")}
-                  className={cn(navigationMenuTriggerStyle(), "cursor-pointer")}
-                >
-                  FAQ
-                </button>
-              </NavigationMenuItem>
+              {menuItems.map((item) => (
+                <NavigationMenuItem key={item.id}>
+                  <button
+                    onClick={() => scrollToSection(item.id)}
+                    className={cn(navigationMenuTriggerStyle(), "cursor-pointer")}
+                  >
+                    {item.label}
+                  </button>
+                </NavigationMenuItem>
+              ))}
             </NavigationMenuList>
           </NavigationMenu>
 
-          <Button onClick={() => scrollToSection("footer")} size="sm" className="btn-hero">
-            Contact
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button 
+              onClick={() => scrollToSection("footer")} 
+              size="sm" 
+              className="btn-hero hidden lg:flex"
+            >
+              Contact
+            </Button>
+
+            {/* Mobile Hamburger Menu */}
+            <Sheet open={isOpen} onOpenChange={setIsOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="lg:hidden">
+                  <Menu className="h-6 w-6" />
+                  <span className="sr-only">Toggle menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-64">
+                <div className="flex flex-col gap-4 mt-8">
+                  {menuItems.map((item) => (
+                    <button
+                      key={item.id}
+                      onClick={() => scrollToSection(item.id)}
+                      className="text-left px-4 py-3 text-lg font-medium hover:bg-accent rounded-md transition-colors"
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                  <Button 
+                    onClick={() => scrollToSection("footer")} 
+                    size="lg" 
+                    className="btn-hero mt-4"
+                  >
+                    Contact
+                  </Button>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </div>
     </nav>
