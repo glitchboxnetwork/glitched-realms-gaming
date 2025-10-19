@@ -1,16 +1,11 @@
 import { Button } from "@/components/ui/button";
 import {
   FaReact, FaAws, FaDocker, FaNodeJs, FaGithub,
-  FaTwitter, FaLinkedin, FaInstagram, FaGoogle, FaApple
+  FaTwitter, FaLinkedin, FaInstagram, FaGoogle, FaApple, FaVuejs, FaAngular
 } from "react-icons/fa";
 import {
   SiNextdotjs, SiVercel, SiRedux, SiTypescript, SiFacebook
 } from "react-icons/si";
-
-const fallbackUrls = [
-  "https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg",
-  "https://upload.wikimedia.org/wikipedia/commons/9/96/Among_Us_icon.png"
-];
 
 const iconConfigs = [
   { Icon: FaReact, color: "#61DAFB" },
@@ -28,8 +23,8 @@ const iconConfigs = [
   { Icon: FaGoogle, color: "#DB4437" },
   { Icon: FaApple, color: "#000000" },
   { Icon: SiFacebook, color: "#1877F2" },
-  { Icon: null, img: fallbackUrls[0] },
-  { Icon: null, img: fallbackUrls[1] },
+  { Icon: FaVuejs, color: "#4FC08D" },
+  { Icon: FaAngular, color: "#DD0031" },
 ];
 
 export default function FeatureSection() {
@@ -113,15 +108,7 @@ export default function FeatureSection() {
                           transform: "translate(-50%, -50%)",
                         }}
                       >
-                        {cfg.Icon ? (
-                          <cfg.Icon className="w-8 h-8" style={{ color: cfg.color }} />
-                        ) : (
-                          <img
-                            src={cfg.img}
-                            alt="icon"
-                            className="w-8 h-8 object-contain"
-                          />
-                        )}
+                        <cfg.Icon className="w-8 h-8" style={{ color: cfg.color }} />
                       </div>
                     );
                   })}
