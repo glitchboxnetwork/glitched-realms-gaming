@@ -93,6 +93,7 @@ const InteractiveImageBentoGallery: React.FC<
 > = ({ imageItems, title, description }) => {
   const [selectedItem, setSelectedItem] = useState<ImageItem | null>(null)
   const [dragConstraint, setDragConstraint] = useState(0)
+  const [shouldCenter, setShouldCenter] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const gridRef = useRef<HTMLDivElement>(null)
   const targetRef = useRef<HTMLDivElement>(null)
@@ -106,6 +107,8 @@ const InteractiveImageBentoGallery: React.FC<
         // The '- 32' provides some padding at the end
         const newConstraint = Math.min(0, containerWidth - gridWidth - 32)
         setDragConstraint(newConstraint)
+        // Center the grid if it fits within the container
+        setShouldCenter(gridWidth <= containerWidth)
       }
     }
 
@@ -141,11 +144,14 @@ const InteractiveImageBentoGallery: React.FC<
 
       <div
         ref={containerRef}
-        className="relative mt-12 w-full cursor-grab active:cursor-grabbing"
+        className={cn(
+          "relative mt-12 w-full cursor-grab active:cursor-grabbing",
+          shouldCenter && "flex justify-center"
+        )}
       >
         <motion.div
-          className="w-max"
-          drag="x"
+          className={cn(!shouldCenter && "w-max")}
+          drag={shouldCenter ? false : "x"}
           dragConstraints={{ left: dragConstraint, right: 0 }}
           dragElastic={0.05}
         >
