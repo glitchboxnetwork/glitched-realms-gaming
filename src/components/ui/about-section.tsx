@@ -60,7 +60,7 @@ export default function AboutSection3() {
                 animationNum={0}
                 timelineRef={heroRef}
                 customVariants={revealVariants}
-                href="https://www.facebook.com/"
+                href="https://www.facebook.com/glitchboxnetwork"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="md:w-8 md:h-8 sm:w-6 w-5 sm:h-6 h-5 border border-gray-200 bg-gray-100  rounded-lg flex items-center justify-center  cursor-pointer"
@@ -72,7 +72,7 @@ export default function AboutSection3() {
                 animationNum={1}
                 timelineRef={heroRef}
                 customVariants={revealVariants}
-                href="https://www.instagram.com/"
+                href="https://www.instagram.com/glitchboxnetwork/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="md:w-8 md:h-8 sm:w-6 w-5 sm:h-6 h-5 border border-gray-200 bg-gray-100 rounded-lg flex items-center justify-center  cursor-pointer"
@@ -84,7 +84,7 @@ export default function AboutSection3() {
                 animationNum={2}
                 timelineRef={heroRef}
                 customVariants={revealVariants}
-                href="https://www.linkedin.com/naymur-rahman"
+                href="https://www.linkedin.com/company/glitchboxnetwork/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="md:w-8 md:h-8 sm:w-6 w-5 sm:h-6 h-5 border border-gray-200 bg-gray-100 rounded-lg flex items-center justify-center  cursor-pointer"
@@ -96,7 +96,7 @@ export default function AboutSection3() {
                 animationNum={3}
                 timelineRef={heroRef}
                 customVariants={revealVariants}
-                href="https://twitter.com/"
+                href="https://x.com/glitchboxnetwork/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="md:w-8 md:h-8 sm:w-6 w-5 sm:h-6 h-5 border border-gray-200 bg-gray-100 rounded-lg flex items-center justify-center  cursor-pointer"
@@ -110,7 +110,7 @@ export default function AboutSection3() {
                 animationNum={4}
                 timelineRef={heroRef}
                 customVariants={revealVariants}
-                href="https://discord.com/"
+                href="https://discord.gg/nmmr3CHRZJ"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="md:w-8 md:h-8 sm:w-6 w-5 sm:h-6 h-5 border border-gray-200 bg-gray-100 rounded-lg flex items-center justify-center  cursor-pointer"
