@@ -151,7 +151,7 @@ export default function AboutSection3() {
                 preserveAspectRatio="xMidYMid slice"
                 width={"100%"}
                 height={"100%"}
-                xlinkHref="https://images.unsplash.com/photo-1718601980986-0ce75101d52d?w=1200&auto=format&fit=crop"
+                xlinkHref="https://res.cloudinary.com/djxzpihss/image/upload/v1760795036/edited_nmkpea.webp"
               ></image>
             </svg>
           </TimelineContent>
