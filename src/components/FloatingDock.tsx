@@ -39,7 +39,7 @@ const FloatingDock = () => {
               </TooltipTrigger>
               <TooltipContent 
                 side="left" 
-                className="!bg-gradient-to-r !from-primary !to-purple-600 !text-white !border-0 shadow-lg font-semibold px-4 py-2"
+                className="!bg-white !text-black shadow-lg font-semibold px-4 py-2"
               >
                 <span className="text-sm">Ultimate Minecraft</span>
               </TooltipContent>
