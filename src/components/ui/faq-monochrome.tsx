@@ -4,28 +4,64 @@ const INTRO_STYLE_ID = "faq1-animations";
 
 const faqs = [
   {
-    question: "How do you decide which problems to solve first?",
+    question: "How soon can I expect the first draft (Long form video)?",
     answer:
-      "We map opportunities across impact, feasibility, and effort, then prototype the riskiest assumption within 72 hours to make sure we are shipping momentum, not guesswork.",
-    meta: "Discovery",
+      "We usually deliver the first draft within 1–2 business days, depending on the complexity of your project and the plan you've selected.",
+    meta: "Timeline",
   },
   {
-    question: "What does collaboration look like once we start?",
+    question: "What happens after I make a payment?",
     answer:
-      "A dedicated trio of design, engineering, and strategy meets daily in a shared async dashboard. Decisions are recorded in-line, so the team, stakeholders, and audit trail stay perfectly aligned.",
-    meta: "Collaboration",
+      "Once your payment is confirmed, we'll: Assign a dedicated project manager to your content, Start working on your videos and creatives right away, Share the first draft within the expected timeframe.",
+    meta: "Process",
   },
   {
-    question: "Can you adapt to an existing design system or stack?",
+    question: "What if I'm not happy with the final result?",
     answer:
-      "Yes. We map tokens, components, and build steps into our pipeline on day one. If a gap appears, we patch the system with regression tests so velocity never compromises fidelity.",
-    meta: "Systems",
+      "No worries! We offer unlimited revisions on our Creator and Professional plans to ensure your satisfaction. For Starter, revisions are available but limited to reasonable changes.",
+    meta: "Revisions",
   },
   {
-    question: "How is quality validated before release?",
+    question: "How many projects can I submit at a time?",
     answer:
-      "Accessibility sweeps, automated visual diffs, and performance budgets run on every merge. We ship only after the experience hits the expected thresholds on real devices.",
-    meta: "Quality",
+      "Your active projects are based on the plan you choose: Starter: one project at a time, Creator: two projects at a time, Professional: three projects at a time. Once a project is completed, you can start another.",
+    meta: "Capacity",
+  },
+  {
+    question: "Do you provide scriptwriting and voiceover services?",
+    answer:
+      "Our core packages do not include scriptwriting and voiceovers, but we offer them as optional add-ons. Let us know your requirements, and we'll make it happen!",
+    meta: "Add-ons",
+  },
+  {
+    question: "Can I switch between plans later?",
+    answer:
+      "Absolutely! You can upgrade at any time to access more features. Downgrades take effect in the next billing cycle.",
+    meta: "Plans",
+  },
+  {
+    question: "Can I cancel my subscription whenever I want?",
+    answer:
+      "Yes—you're free to cancel anytime! Your plan will remain active until the end of your current billing period.",
+    meta: "Billing",
+  },
+  {
+    question: "Why does your service cost more than others?",
+    answer:
+      "Our pricing reflects the high-quality production, expert team, and creative expertise that we bring to your content. We focus on delivering premium visuals that elevate your brand.",
+    meta: "Value",
+  },
+  {
+    question: "Do you offer refunds?",
+    answer:
+      "Since our service involves creative work, we don't offer refunds. However, we're committed to your satisfaction and provide unlimited revisions (on applicable plans) to make sure you love the final product.",
+    meta: "Policy",
+  },
+  {
+    question: "I still have more questions! How can I reach you?",
+    answer:
+      "We're here to help! If you need more details, feel free to reach out to our support team, and we'll get back to you as soon as possible.",
+    meta: "Support",
   },
 ];
 
@@ -329,10 +365,10 @@ function FAQ1() {
           <div className="space-y-4">
             <p className={`text-xs uppercase tracking-[0.35em] ${palette.muted}`}>Questions</p>
             <h1 className={`text-4xl font-semibold leading-tight md:text-5xl ${palette.heading}`}>
-              Focus on the signal, not the noise.
+              Frequently Asked Questions
             </h1>
             <p className={`max-w-xl text-base ${palette.muted}`}>
-              Everything you need to know about partnering with our team, condensed into calm monochrome clarity.
+              Everything you need to know about our services, pricing, and process.
             </p>
           </div>
         </header>
