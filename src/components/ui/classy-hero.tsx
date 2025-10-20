@@ -392,7 +392,7 @@ const ClassyHero = () => {
     // Function to handle button click and show the journey animation
     const handleButtonClick = () => {
         setIsButtonClicked(true);
-        const element = document.getElementById("contact");
+        const element = document.getElementById("services");
         if (element) {
             element.scrollIntoView({ behavior: "smooth" });
         }
