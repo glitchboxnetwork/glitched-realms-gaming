@@ -47,6 +47,13 @@ const Projects = () => {
       url: portfolio2,
       span: "md:row-span-2",
     },
+    {
+      id: 7,
+      title: "Creative Design",
+      desc: "Innovative visual solutions",
+      url: portfolio1,
+      span: "md:row-span-1",
+    },
   ];
 
   return (
