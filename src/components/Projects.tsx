@@ -10,14 +10,14 @@ const Projects = () => {
       title: "Brand Identity Design",
       desc: "Complete visual identity package",
       url: portfolio1,
-      span: "md:col-span-2 md:row-span-2",
+      span: "md:col-span-1 md:row-span-2",
     },
     {
       id: 2,
       title: "Product Launch Video",
       desc: "Cinematic promotional content",
       url: portfolio2,
-      span: "md:row-span-2",
+      span: "md:col-span-1 md:row-span-1",
     },
     {
       id: 3,
@@ -31,7 +31,7 @@ const Projects = () => {
       title: "Animation Storyboard",
       desc: "Frame-by-frame planning",
       url: portfolio1,
-      span: "md:row-span-1",
+      span: "md:col-span-1 md:row-span-1",
     },
     {
       id: 5,
@@ -45,14 +45,7 @@ const Projects = () => {
       title: "Corporate Website",
       desc: "Professional web presence",
       url: portfolio2,
-      span: "md:row-span-2",
-    },
-    {
-      id: 7,
-      title: "Creative Design",
-      desc: "Innovative visual solutions",
-      url: portfolio1,
-      span: "md:row-span-1",
+      span: "md:col-span-1 md:row-span-2",
     },
   ];
 
