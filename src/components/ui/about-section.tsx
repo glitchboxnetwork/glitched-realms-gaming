@@ -54,7 +54,7 @@ export default function AboutSection3() {
                 WHO WE ARE
               </TimelineContent>
             </div>
-            <div className="flex gap-4">
+            <div className="hidden lg:flex gap-4">
               <TimelineContent
                 as="a"
                 animationNum={0}
