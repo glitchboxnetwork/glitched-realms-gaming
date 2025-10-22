@@ -1,5 +1,7 @@
+import { useState } from "react";
 import glitchboxLogo from "@/assets/dockgricon.webp";
 import glitchedRealmsLogo from "@/assets/maindockgricon.webp";
+import { Plus, X } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
@@ -8,10 +10,31 @@ import {
 } from "@/components/ui/tooltip";
 
 const FloatingDock = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
     <TooltipProvider>
       <div className="fixed right-6 top-[45%] -translate-y-1/2 z-50">
-        <div className="bg-card/80 backdrop-blur-sm border border-border rounded-2xl p-3 shadow-lg">
+        {/* Toggle Button - Only visible on mobile */}
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="lg:hidden bg-card/80 backdrop-blur-sm border border-border rounded-full w-12 h-12 flex items-center justify-center shadow-lg hover:scale-110 transition-all duration-300"
+          aria-label={isOpen ? "Close dock" : "Open dock"}
+        >
+          {isOpen ? (
+            <X className="w-5 h-5 text-foreground" />
+          ) : (
+            <Plus className="w-5 h-5 text-foreground" />
+          )}
+        </button>
+
+        {/* Dock Content - Always visible on desktop, toggleable on mobile */}
+        <div className={`
+          bg-card/80 backdrop-blur-sm border border-border rounded-2xl p-3 shadow-lg
+          lg:block
+          ${isOpen ? 'block' : 'hidden'}
+          lg:mt-0 mt-3
+        `}>
           <div className="flex flex-col items-center gap-3">
             {/* Glitchbox Logo */}
             <div className="relative group">
