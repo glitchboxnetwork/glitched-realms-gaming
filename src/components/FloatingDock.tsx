@@ -14,26 +14,26 @@ const FloatingDock = () => {
 
   return (
     <TooltipProvider>
-      <div className="fixed right-6 top-[45%] -translate-y-1/2 z-50">
+      <div className="fixed right-0 top-[45%] -translate-y-1/2 z-50">
         {/* Toggle Button - Only visible on mobile */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="lg:hidden bg-card/80 backdrop-blur-sm border border-border rounded-full w-12 h-12 flex items-center justify-center shadow-lg hover:scale-110 transition-all duration-300"
+          className="lg:hidden bg-card/80 backdrop-blur-sm border border-border rounded-l-lg w-10 h-10 flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-300"
           aria-label={isOpen ? "Close dock" : "Open dock"}
         >
           {isOpen ? (
-            <X className="w-5 h-5 text-foreground" />
+            <X className="w-4 h-4 text-foreground" />
           ) : (
-            <Plus className="w-5 h-5 text-foreground" />
+            <Plus className="w-4 h-4 text-foreground" />
           )}
         </button>
 
         {/* Dock Content - Always visible on desktop, toggleable on mobile */}
         <div className={`
           bg-card/80 backdrop-blur-sm border border-border rounded-2xl p-3 shadow-lg
-          lg:block
+          lg:block lg:mr-6
           ${isOpen ? 'block' : 'hidden'}
-          lg:mt-0 mt-3
+          lg:mt-0 mt-3 mr-2
         `}>
           <div className="flex flex-col items-center gap-3">
             {/* Glitchbox Logo */}
