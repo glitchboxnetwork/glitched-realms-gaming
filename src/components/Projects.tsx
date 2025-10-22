@@ -37,7 +37,7 @@ const Projects = () => {
       id: 5,
       title: "Marketing Campaign",
       desc: "Multi-channel design assets",
-      url: "https://images.unsplash.com/photo-1754769440490-2eb64d715775?q=80&w=1113&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      url: "https://res.cloudinary.com/dsbups4jj/image/upload/f_auto,q_auto/v1/GlitchBox/Corporate/uehx2voomfur3yr5w473",
       span: "md:col-span-2 md:row-span-1",
     },
     {
