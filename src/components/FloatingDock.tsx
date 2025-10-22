@@ -32,8 +32,8 @@ const FloatingDock = () => {
         <div className={`
           bg-card/80 backdrop-blur-sm border border-border rounded-2xl p-3 shadow-lg
           lg:block lg:mr-6
-          ${isOpen ? 'block' : 'hidden'}
-          lg:mt-0 mt-3 mr-2
+          ${isOpen ? 'block mr-0' : 'hidden'}
+          lg:mt-0 mt-3
         `}>
           <div className="flex flex-col items-center gap-3">
             {/* Glitchbox Logo */}
