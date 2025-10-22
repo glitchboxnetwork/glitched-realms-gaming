@@ -9,7 +9,7 @@ const Projects = () => {
       id: 1,
       title: "Brand Identity Design",
       desc: "Complete visual identity package",
-      url: "https://res.cloudinary.com/djxzpihss/image/upload/v1761128371/1_w2tr23.jpg",
+      url: "https://res.cloudinary.com/dsbups4jj/image/upload/f_auto,q_auto/v1/GlitchBox/Corporate/uehx2voomfur3yr5w473",
       span: "md:col-span-2 md:row-span-2",
     },
     {
