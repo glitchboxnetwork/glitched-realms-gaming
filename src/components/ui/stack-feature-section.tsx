@@ -46,17 +46,6 @@ export default function FeatureSection() {
           <Button 
             variant="default" 
             onClick={() => {
-              const element = document.getElementById("pricing");
-              if (element) {
-                element.scrollIntoView({ behavior: "smooth" });
-              }
-            }}
-          >
-            Get Started
-          </Button>
-          <Button 
-            variant="outline"
-            onClick={() => {
               const element = document.getElementById("projects");
               if (element) {
                 element.scrollIntoView({ behavior: "smooth" });
@@ -64,6 +53,14 @@ export default function FeatureSection() {
             }}
           >
             View Projects
+          </Button>
+          <Button 
+            variant="outline"
+            asChild
+          >
+            <a href="http://buyhosting.glitchbox.net" target="_blank" rel="noopener noreferrer">
+              Buy Web Hosting
+            </a>
           </Button>
         </div>
       </div>
