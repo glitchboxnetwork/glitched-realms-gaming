@@ -1,6 +1,6 @@
 import * as React from "react";
-import { motion } from "framer-motion";
-import { Diamond, Sparkles } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Diamond, Sparkles, ChevronDown, ChevronUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import BasicModal from "@/components/ui/modal";
@@ -59,6 +59,11 @@ const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps & { onButt
     },
     ref
   ) => {
+    const [isExpanded, setIsExpanded] = React.useState(false);
+    const visibleFeatures = features?.slice(0, 5) || [];
+    const hiddenFeatures = features?.slice(5) || [];
+    const hasMoreFeatures = hiddenFeatures.length > 0;
+
     return (
       <motion.div
         ref={ref}
@@ -102,18 +107,65 @@ const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps & { onButt
 
           {/* Feature List */}
           {features && (
-            <ul className="space-y-2 pt-4">
-              {features.map((feature, index) => (
-                <li key={index} className="flex items-center gap-2">
-                  {useSparkles ? (
-                    <Sparkles className="h-4 w-4 text-primary" />
-                  ) : (
-                    <Diamond className="h-4 w-4 text-primary" />
-                  )}
-                  <span className="text-sm">{feature}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="pt-4">
+              {/* Visible Features */}
+              <ul className="space-y-2">
+                {visibleFeatures.map((feature, index) => (
+                  <li key={index} className="flex items-center gap-2">
+                    {useSparkles ? (
+                      <Sparkles className="h-4 w-4 text-primary flex-shrink-0" />
+                    ) : (
+                      <Diamond className="h-4 w-4 text-primary flex-shrink-0" />
+                    )}
+                    <span className="text-sm">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Expandable Hidden Features */}
+              {hasMoreFeatures && (
+                <>
+                  <AnimatePresence>
+                    {isExpanded && (
+                      <motion.ul
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="space-y-2 mt-2 overflow-hidden"
+                      >
+                        {hiddenFeatures.map((feature, index) => (
+                          <li key={index + 5} className="flex items-center gap-2">
+                            {useSparkles ? (
+                              <Sparkles className="h-4 w-4 text-primary flex-shrink-0" />
+                            ) : (
+                              <Diamond className="h-4 w-4 text-primary flex-shrink-0" />
+                            )}
+                            <span className="text-sm">{feature}</span>
+                          </li>
+                        ))}
+                      </motion.ul>
+                    )}
+                  </AnimatePresence>
+
+                  {/* Expand/Collapse Button */}
+                  <button
+                    onClick={() => setIsExpanded(!isExpanded)}
+                    className="flex items-center gap-1 text-sm text-primary hover:underline mt-3 transition-colors"
+                  >
+                    {isExpanded ? (
+                      <>
+                        Show less <ChevronUp className="h-4 w-4" />
+                      </>
+                    ) : (
+                      <>
+                        Show {hiddenFeatures.length} more features <ChevronDown className="h-4 w-4" />
+                      </>
+                    )}
+                  </button>
+                </>
+              )}
+            </div>
           )}
         </div>
 
