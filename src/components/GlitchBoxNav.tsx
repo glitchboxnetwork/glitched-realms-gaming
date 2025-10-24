@@ -41,13 +41,13 @@ const GlitchBoxNav = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg border-b bg-background/95 supports-[backdrop-filter]:bg-background/80">
       <div className="container-custom">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center h-16 relative">
           <button onClick={scrollToTop} className="flex items-center cursor-pointer">
             <img src={navbarLogo} alt="GlitchBox" className="h-6" />
           </button>
 
-          {/* Desktop Navigation */}
-          <NavigationMenu className="hidden lg:flex">
+          {/* Desktop Navigation - Centered */}
+          <NavigationMenu className="hidden lg:flex absolute left-1/2 -translate-x-1/2">
             <NavigationMenuList>
               {menuItems.map((item) => (
                 <NavigationMenuItem key={item.id}>
@@ -62,7 +62,7 @@ const GlitchBoxNav = () => {
             </NavigationMenuList>
           </NavigationMenu>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 ml-auto">
             <Button 
               onClick={() => scrollToSection("footer")} 
               size="sm" 
