@@ -17,6 +17,8 @@ type ImageItem = {
   desc: string
   url: string
   span: string // Tailwind CSS grid span classes (e.g., "md:col-span-2")
+  isVideo?: boolean
+  coverUrl?: string
 }
 
 // Defines the props for the main gallery component
@@ -94,6 +96,7 @@ const InteractiveImageBentoGallery: React.FC<
   const [selectedItem, setSelectedItem] = useState<ImageItem | null>(null)
   const [dragConstraint, setDragConstraint] = useState(0)
   const [shouldCenter, setShouldCenter] = useState(false)
+  const [playingVideos, setPlayingVideos] = useState<Set<number | string>>(new Set())
   const containerRef = useRef<HTMLDivElement>(null)
   const gridRef = useRef<HTMLDivElement>(null)
   const targetRef = useRef<HTMLDivElement>(null)
@@ -163,33 +166,72 @@ const InteractiveImageBentoGallery: React.FC<
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
           >
-            {imageItems.map((item) => (
-              <motion.div
-                key={item.id}
-                variants={itemVariants}
-                className={cn(
-                  "group relative flex h-full min-h-[15rem] w-full min-w-[15rem] cursor-pointer items-end overflow-hidden rounded-xl border bg-card p-4 shadow-sm transition-shadow duration-300 ease-in-out hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                  item.span,
-                )}
-                whileHover={{ scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                onClick={() => setSelectedItem(item)}
-                onKeyDown={(e) => e.key === "Enter" && setSelectedItem(item)}
-                tabIndex={0}
-                aria-label={`View ${item.title}`}
-              >
-                <img
-                  src={item.url}
-                  alt={item.title}
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                <div className="relative z-10 translate-y-4 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                  <h3 className="text-lg font-bold text-white">{item.title}</h3>
-                  <p className="mt-1 text-sm text-white/80">{item.desc}</p>
-                </div>
-              </motion.div>
-            ))}
+            {imageItems.map((item) => {
+              const isVideoPlaying = playingVideos.has(item.id)
+              
+              return (
+                <motion.div
+                  key={item.id}
+                  variants={itemVariants}
+                  className={cn(
+                    "group relative flex h-full min-h-[15rem] w-full min-w-[15rem] cursor-pointer items-end overflow-hidden rounded-xl border bg-card p-4 shadow-sm transition-shadow duration-300 ease-in-out hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                    item.span,
+                  )}
+                  whileHover={{ scale: 1.02 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  onClick={() => {
+                    if (item.isVideo && item.coverUrl && !isVideoPlaying) {
+                      setPlayingVideos(prev => new Set(prev).add(item.id))
+                    } else if (!item.isVideo) {
+                      setSelectedItem(item)
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      if (item.isVideo && item.coverUrl && !isVideoPlaying) {
+                        setPlayingVideos(prev => new Set(prev).add(item.id))
+                      } else if (!item.isVideo) {
+                        setSelectedItem(item)
+                      }
+                    }
+                  }}
+                  tabIndex={0}
+                  aria-label={`View ${item.title}`}
+                >
+                  {item.isVideo && item.coverUrl ? (
+                    <>
+                      {!isVideoPlaying ? (
+                        <img
+                          src={item.coverUrl}
+                          alt={item.title}
+                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <video
+                          src={item.url}
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          className="absolute inset-0 h-full w-full object-cover"
+                        />
+                      )}
+                    </>
+                  ) : (
+                    <img
+                      src={item.url}
+                      alt={item.title}
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  )}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                  <div className="relative z-10 translate-y-4 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                    <h3 className="text-lg font-bold text-white">{item.title}</h3>
+                    <p className="mt-1 text-sm text-white/80">{item.desc}</p>
+                  </div>
+                </motion.div>
+              )
+            })}
           </motion.div>
         </motion.div>
       </div>

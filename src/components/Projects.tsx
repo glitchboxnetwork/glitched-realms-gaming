@@ -30,7 +30,9 @@ const Projects = () => {
       id: 4,
       title: "Animation Storyboard",
       desc: "Frame-by-frame planning",
-      url: "https://images.unsplash.com/photo-1741332966416-414d8a5b8887?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw2fHx8ZW58MHx8fHx8",
+      url: "https://res.cloudinary.com/djxzpihss/video/upload/v1761215072/Card_Shorts_ufbava.webm",
+      coverUrl: "https://res.cloudinary.com/djxzpihss/image/upload/v1761128818/combined11_cover_vmw2zr.jpg",
+      isVideo: true,
       span: "md:row-span-2",
     },
     {
