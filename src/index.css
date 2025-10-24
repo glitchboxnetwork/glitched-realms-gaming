@@ -132,35 +132,40 @@
   /* Dark scrollbars for modals and dialogs */
   [role="dialog"] *::-webkit-scrollbar,
   [data-radix-dialog-content] *::-webkit-scrollbar,
-  .modal-content::-webkit-scrollbar {
+  .modal-content::-webkit-scrollbar,
+  .modal-scroll-container::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
 
   [role="dialog"] *::-webkit-scrollbar-track,
   [data-radix-dialog-content] *::-webkit-scrollbar-track,
-  .modal-content::-webkit-scrollbar-track {
+  .modal-content::-webkit-scrollbar-track,
+  .modal-scroll-container::-webkit-scrollbar-track {
     background: hsl(0 0% 15%);
     border-radius: 4px;
   }
 
   [role="dialog"] *::-webkit-scrollbar-thumb,
   [data-radix-dialog-content] *::-webkit-scrollbar-thumb,
-  .modal-content::-webkit-scrollbar-thumb {
+  .modal-content::-webkit-scrollbar-thumb,
+  .modal-scroll-container::-webkit-scrollbar-thumb {
     background: hsl(0 0% 35%);
     border-radius: 4px;
   }
 
   [role="dialog"] *::-webkit-scrollbar-thumb:hover,
   [data-radix-dialog-content] *::-webkit-scrollbar-thumb:hover,
-  .modal-content::-webkit-scrollbar-thumb:hover {
+  .modal-content::-webkit-scrollbar-thumb:hover,
+  .modal-scroll-container::-webkit-scrollbar-thumb:hover {
     background: hsl(0 0% 45%);
   }
 
   /* Firefox scrollbar styling */
   [role="dialog"] *,
   [data-radix-dialog-content] *,
-  .modal-content {
+  .modal-content,
+  .modal-scroll-container {
     scrollbar-width: thin;
     scrollbar-color: hsl(0 0% 35%) hsl(0 0% 15%);
   }
