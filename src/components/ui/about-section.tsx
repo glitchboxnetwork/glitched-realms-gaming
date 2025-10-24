@@ -41,7 +41,7 @@ export default function AboutSection3() {
       <div className="max-w-6xl mx-auto">
         <div className="relative">
           {/* Header with social icons */}
-          <div className="flex justify-between items-center mb-8 w-[85%] absolute lg:top-4 md:top-2 sm:top-6 top-8 z-10">
+          <div className="flex justify-between items-center mb-8 w-[85%] absolute lg:top-4 md:top-2 sm:top-4 top-2 z-10 px-2 sm:px-0">
             <div className="flex items-center gap-2  text-xl">
               <span className="text-red-500 animate-spin">✱</span>
               <TimelineContent
