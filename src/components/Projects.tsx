@@ -37,8 +37,8 @@ const Projects = () => {
     },
     {
       id: 5,
-      title: "Marketing Campaign",
-      desc: "Multi-channel design assets",
+      title: "Presentation Opener",
+      desc: "Corporate Pitch Decks & Presentations",
       url: "https://res.cloudinary.com/djxzpihss/image/upload/v1761212239/kkrbig_loxbs3.webp",
       span: "md:col-span-2 md:row-span-1",
     },
