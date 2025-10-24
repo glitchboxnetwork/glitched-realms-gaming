@@ -14,8 +14,8 @@ const Projects = () => {
     },
     {
       id: 2,
-      title: "Product Launch Video",
-      desc: "Cinematic promotional content",
+      title: "Product Launch",
+      desc: "Product Promos",
       url: "https://res.cloudinary.com/djxzpihss/image/upload/v1761128371/2_fyeoqz.jpg",
       span: "md:row-span-1",
     },
