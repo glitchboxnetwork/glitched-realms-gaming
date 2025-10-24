@@ -21,8 +21,8 @@ const Projects = () => {
     },
     {
       id: 3,
-      title: "E-commerce Website",
-      desc: "Responsive online store",
+      title: "Social Media Post",
+      desc: "High Engagement",
       url: "https://res.cloudinary.com/djxzpihss/image/upload/v1761128376/3_stxfmj.jpg",
       span: "md:row-span-1",
     },
