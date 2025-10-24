@@ -28,8 +28,8 @@ const Projects = () => {
     },
     {
       id: 4,
-      title: "Animation Storyboard",
-      desc: "Frame-by-frame planning",
+      title: "Short-Form Video",
+      desc: "Tiktoks, IG Reels & YT Shorts",
       url: "https://res.cloudinary.com/djxzpihss/video/upload/v1761215072/Card_Shorts_ufbava.webm",
       coverUrl: "https://res.cloudinary.com/djxzpihss/image/upload/v1761128818/combined11_cover_vmw2zr.jpg",
       isVideo: true,
