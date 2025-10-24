@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import BasicModal from "@/components/ui/modal";
 import {
   FaReact, FaAws, FaDocker, FaNodeJs, FaGithub,
   FaTwitter, FaLinkedin, FaInstagram, FaGoogle, FaApple, FaVuejs, FaAngular
@@ -28,6 +30,7 @@ const iconConfigs = [
 ];
 
 export default function FeatureSection() {
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const orbitCount = 3;
   const orbitGap = 8; // rem between orbits
   const iconsPerOrbit = Math.ceil(iconConfigs.length / orbitCount);
@@ -45,12 +48,7 @@ export default function FeatureSection() {
         <div className="flex items-center gap-3">
           <Button 
             variant="default" 
-            onClick={() => {
-              const element = document.getElementById("projects");
-              if (element) {
-                element.scrollIntoView({ behavior: "smooth" });
-              }
-            }}
+            onClick={() => setIsVideoModalOpen(true)}
           >
             View Projects
           </Button>
@@ -127,6 +125,20 @@ export default function FeatureSection() {
           }
         `
       }} />
+
+      {/* Video Modal */}
+      <BasicModal
+        isOpen={isVideoModalOpen}
+        onClose={() => setIsVideoModalOpen(false)}
+        title="Website Design Projects"
+        size="lg"
+      >
+        <div className="w-full" style={{ aspectRatio: '16/9' }}>
+          <div className="w-full h-full bg-muted rounded-lg flex items-center justify-center">
+            <p className="text-muted-foreground">Video Placeholder (16:9)</p>
+          </div>
+        </div>
+      </BasicModal>
     </section>
   );
 }
