@@ -306,7 +306,7 @@ export default function PricingSection() {
         title="Let's Talk"
         size="lg"
       >
-        <div className="tf-container" data-tf-live="01K7PH2F49KXBXS447K7B8WDCV" data-tf-iframe-props="title=LetsTalk,style=height:85vh;"></div>
+        <div className="min-h-[500px]" data-tf-live="01K7PH2F49KXBXS447K7B8WDCV"></div>
       </BasicModal>
     </div>
   );

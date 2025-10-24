@@ -76,14 +76,14 @@ export default function BasicModal({
               role="dialog"
               aria-modal="true"
               aria-labelledby={title ? "basic-modal-title" : undefined}
-              className={`${modalSizes[size]} modal-content relative mx-auto w-full max-h-[90vh] overflow-hidden rounded-xl border border-border bg-background p-4 text-foreground shadow-xl ring-1 ring-border sm:p-6`}
+              className={`${modalSizes[size]} modal-content relative mx-auto w-full rounded-xl border border-border bg-background text-foreground shadow-xl ring-1 ring-border`}
               initial={{ scale: 0.96, y: 16, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.98, y: 8, opacity: 0, transition: { duration: 0.15 } }}
               transition={{ type: "spring", damping: 24, stiffness: 300 }}
             >
               {/* Header */}
-              <div className="mb-4 flex items-center justify-between gap-2">
+              <div className="flex items-center justify-between gap-2 p-4 sm:p-6 pb-0">
                 {title && (
                   <h3 id="basic-modal-title" className="text-xl font-medium leading-6">
                     {title}
@@ -101,7 +101,7 @@ export default function BasicModal({
               </div>
 
               {/* Content */}
-              <div className="relative">{children}</div>
+              <div className="relative max-h-[85vh] overflow-y-auto p-4 sm:p-6 pt-4">{children}</div>
             </motion.div>
           </motion.div>
         </>
