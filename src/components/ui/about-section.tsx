@@ -203,7 +203,7 @@ export default function AboutSection3() {
         {/* Main Content */}
         <div className="grid md:grid-cols-3 gap-8">
           <div className="md:col-span-2">
-            <h1 className="sm:text-4xl md:text-5xl text-2xl !leading-[110%] font-semibold text-white mb-8">
+            <h1 className="sm:text-4xl md:text-5xl text-2xl !leading-[120%] font-semibold text-white mb-8 pb-2">
               <VerticalCutReveal
                 splitBy="words"
                 staggerDuration={0.1}
