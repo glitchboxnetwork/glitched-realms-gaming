@@ -76,7 +76,7 @@ export default function BasicModal({
               role="dialog"
               aria-modal="true"
               aria-labelledby={title ? "basic-modal-title" : undefined}
-              className={`${modalSizes[size]} relative mx-auto w-full rounded-xl border border-border bg-background p-4 text-foreground shadow-xl ring-1 ring-border sm:p-6`}
+              className={`${modalSizes[size]} modal-content relative mx-auto w-full max-h-[90vh] overflow-hidden rounded-xl border border-border bg-background p-4 text-foreground shadow-xl ring-1 ring-border sm:p-6`}
               initial={{ scale: 0.96, y: 16, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.98, y: 8, opacity: 0, transition: { duration: 0.15 } }}
