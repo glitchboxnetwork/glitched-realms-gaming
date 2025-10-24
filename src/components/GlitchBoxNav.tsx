@@ -93,7 +93,7 @@ const GlitchBoxNav = () => {
                   <Button 
                     onClick={() => scrollToSection("footer")} 
                     size="sm" 
-                    className="btn-hero mt-6"
+                    className="btn-hero mt-6 self-center px-8"
                   >
                     Contact
                   </Button>
