@@ -80,20 +80,20 @@ const GlitchBoxNav = () => {
                 </Button>
               </SheetTrigger>
               <SheetContent side="right" className="w-64">
-                <div className="flex flex-col gap-4 mt-8">
+                <div className="flex flex-col gap-3 mt-16">
                   {menuItems.map((item) => (
                     <button
                       key={item.id}
                       onClick={() => scrollToSection(item.id)}
-                      className="text-left px-4 py-3 text-lg font-medium hover:bg-accent rounded-md transition-colors"
+                      className="text-left px-4 py-2 text-base font-medium hover:bg-accent rounded-md transition-colors"
                     >
                       {item.label}
                     </button>
                   ))}
                   <Button 
                     onClick={() => scrollToSection("footer")} 
-                    size="lg" 
-                    className="btn-hero mt-4"
+                    size="sm" 
+                    className="btn-hero mt-6"
                   >
                     Contact
                   </Button>
