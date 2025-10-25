@@ -219,7 +219,7 @@ const Footer = () => {
             <div className="text-primary-foreground/60 text-sm mb-4 md:mb-0">
               © {currentYear} GlitchBox. All rights reserved.
             </div>
-            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
               <button 
                 onClick={() => setOpenModal('network')}
                 className="flex items-center gap-2 text-primary-foreground/60 hover:text-accent transition-colors duration-300"
