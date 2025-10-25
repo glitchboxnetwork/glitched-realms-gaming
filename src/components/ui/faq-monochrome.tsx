@@ -356,7 +356,7 @@ function FAQ1() {
         >
           <span className="faq1-intro__beam" aria-hidden="true" />
           <span className="faq1-intro__pulse" aria-hidden="true" />
-          <span className="faq1-intro__label">Signal FAQ</span>
+          <span className="faq1-intro__label">FAQ</span>
           <span className="faq1-intro__meter" aria-hidden="true" />
           <span className="faq1-intro__tick" aria-hidden="true" />
         </div>
