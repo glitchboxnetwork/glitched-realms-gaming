@@ -176,14 +176,14 @@ const Footer = () => {
           </div>
 
           {/* Quick Links */}
-          <div>
+          <div className="text-left">
             <h4 className="font-semibold mb-6 text-accent">Quick Links</h4>
             <ul className="space-y-3">
               {quickLinks.map((link, index) => (
-                <li key={index}>
+                <li key={index} className="text-left">
                   <button
                     onClick={() => scrollToSection(link.href)}
-                    className="text-primary-foreground/80 hover:text-accent transition-colors duration-300 text-left"
+                    className="text-primary-foreground/80 hover:text-accent transition-colors duration-300 text-left w-full"
                   >
                     {link.label}
                   </button>
@@ -193,19 +193,19 @@ const Footer = () => {
           </div>
 
           {/* Contact Info */}
-          <div>
+          <div className="text-left">
             <h4 className="font-semibold mb-6 text-accent">Get in Touch</h4>
             <div className="space-y-3 text-primary-foreground/80">
-              <div>
+              <div className="text-left">
                 <div className="font-medium">Email</div>
                 <a 
                   href="mailto:sales@glitchbox.net" 
-                  className="hover:text-accent transition-colors duration-300"
+                  className="hover:text-accent transition-colors duration-300 block"
                 >
                   sales@glitchbox.net
                 </a>
               </div>
-              <div>
+              <div className="text-left">
                 <div className="font-medium">Location</div>
                 <div>Kolkata, IN</div>
               </div>
