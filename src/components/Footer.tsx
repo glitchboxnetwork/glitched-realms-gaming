@@ -12,17 +12,15 @@ const Footer = () => {
       title: "Network Status",
       content: (
         <div className="space-y-4">
-          <div className="flex items-center gap-3 p-4 bg-green-500/10 border border-green-500/20 rounded-lg">
-            <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-            <div>
-              <div className="font-medium text-green-500">All Systems Operational</div>
-              <div className="text-sm text-muted-foreground">All services are running smoothly</div>
-            </div>
-          </div>
-          <div className="space-y-2 text-sm text-muted-foreground">
-            <p>Last updated: {new Date().toLocaleString()}</p>
-            <p>Uptime: 99.9%</p>
-          </div>
+          <iframe 
+            src="https://status.glitchbox.net/badge?theme=dark" 
+            width="250" 
+            height="30" 
+            frameBorder="0" 
+            scrolling="no" 
+            style={{ colorScheme: 'normal' }}
+            title="Network Status"
+          />
         </div>
       )
     },
