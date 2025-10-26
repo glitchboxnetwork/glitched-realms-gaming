@@ -181,14 +181,22 @@ PricingCard.displayName = "PricingCard";
 
 export default function PricingSection() {
   const [isModalOpen, setIsModalOpen] = React.useState(false);
+  const [embedKey, setEmbedKey] = React.useState(0);
 
-  // Load Typeform script when modal opens
+  // Load Typeform script and force re-render when modal opens
   React.useEffect(() => {
-    if (isModalOpen && !document.querySelector('script[src="//embed.typeform.com/next/embed.js"]')) {
-      const script = document.createElement('script');
-      script.src = '//embed.typeform.com/next/embed.js';
-      script.async = true;
-      document.body.appendChild(script);
+    if (isModalOpen) {
+      const existingScript = document.querySelector('script[src="//embed.typeform.com/next/embed.js"]');
+      
+      if (!existingScript) {
+        const script = document.createElement('script');
+        script.src = '//embed.typeform.com/next/embed.js';
+        script.async = true;
+        document.body.appendChild(script);
+      }
+      
+      // Force remount of embed to reinitialize
+      setEmbedKey(prev => prev + 1);
     }
   }, [isModalOpen]);
 
@@ -306,7 +314,7 @@ export default function PricingSection() {
         title="Let's Talk"
         size="xl"
       >
-        <div className="w-full min-h-[750px]" data-tf-live="01K7PH2F49KXBXS447K7B8WDCV"></div>
+        <div key={embedKey} className="w-full min-h-[750px]" data-tf-live="01K7PH2F49KXBXS447K7B8WDCV"></div>
       </BasicModal>
     </div>
   );
