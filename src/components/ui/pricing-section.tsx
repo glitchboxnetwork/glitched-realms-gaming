@@ -181,24 +181,6 @@ PricingCard.displayName = "PricingCard";
 
 export default function PricingSection() {
   const [isModalOpen, setIsModalOpen] = React.useState(false);
-  const [embedKey, setEmbedKey] = React.useState(0);
-
-  // Load Typeform script and force re-render when modal opens
-  React.useEffect(() => {
-    if (isModalOpen) {
-      const existingScript = document.querySelector('script[src="//embed.typeform.com/next/embed.js"]');
-      
-      if (!existingScript) {
-        const script = document.createElement('script');
-        script.src = '//embed.typeform.com/next/embed.js';
-        script.async = true;
-        document.body.appendChild(script);
-      }
-      
-      // Force remount of embed to reinitialize
-      setEmbedKey(prev => prev + 1);
-    }
-  }, [isModalOpen]);
 
   const plans = [
     {
@@ -314,7 +296,12 @@ export default function PricingSection() {
         title="Let's Talk"
         size="xl"
       >
-        <div key={embedKey} className="w-full min-h-[750px]" data-tf-live="01K7PH2F49KXBXS447K7B8WDCV"></div>
+        <iframe
+          title="Let's Talk - Typeform"
+          src="https://form.typeform.com/to/01K7PH2F49KXBXS447K7B8WDCV"
+          className="w-full min-h-[750px] h-[80vh] rounded-md"
+          allow="camera; microphone; autoplay; encrypted-media; fullscreen; geolocation"
+        ></iframe>
       </BasicModal>
     </div>
   );
