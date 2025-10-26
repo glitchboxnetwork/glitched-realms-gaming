@@ -23,28 +23,28 @@ const FloatingDock = () => {
         `}>
           <div className="flex flex-col items-center gap-3">
             {/* Glitchbox Logo */}
-            <div className="relative group opacity-70 hover:opacity-100 transition-all duration-300">
+            <button
+              onClick={() => window.open("https://glitchbox.net/", "_blank")}
+              className="relative group opacity-70 hover:opacity-100 transition-all duration-300"
+            >
               <img
                 src={glitchboxLogo}
                 alt="Glitchbox"
                 className="w-10 h-10 rounded-lg transition-all duration-300 hover:scale-110"
               />
-            </div>
+            </button>
             
             {/* Glitched Realms Logo */}
             <Tooltip>
               <TooltipTrigger asChild>
-                <button
-                  onClick={() => window.open("https://glitchedrealms.com/", "_blank")}
-                  className="relative group transition-all duration-300"
-                >
+                <div className="relative group transition-all duration-300">
                   <img
                     src={glitchedRealmsLogo}
                     alt="Glitched Realms"
                     className="w-10 h-10 rounded-lg transition-all duration-300 hover:scale-110"
                   />
                   <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-primary rounded-full" />
-                </button>
+                </div>
               </TooltipTrigger>
               <TooltipContent 
                 side="left" 
