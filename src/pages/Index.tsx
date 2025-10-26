@@ -4,7 +4,7 @@ import Projects from "@/components/Projects";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import FeatureSection from "@/components/ui/stack-feature-section";
+import GamesGrid from "@/components/GamesGrid";
 import WorkflowAutomation from "@/components/WorkflowAutomation";
 import Reviews from "@/components/Reviews";
 import PricingSection from "@/components/ui/pricing-section";
@@ -19,7 +19,7 @@ const Index = () => {
       <FloatingDock />
       <Hero />
       <CoreValues />
-      <FeatureSection />
+      <GamesGrid />
       <WorkflowAutomation />
       <Projects />
       <About />
