@@ -52,9 +52,9 @@ const GamesGrid = () => {
           </p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {games.map((game, index) => (
-            <div key={index} className="flex-shrink-0">
+            <div key={index} className="w-full">
               <ElectricCard
                 variant={game.variant}
                 color={game.color}
@@ -62,7 +62,7 @@ const GamesGrid = () => {
                 title={game.title}
                 description={game.description}
                 backgroundImage={game.backgroundImage}
-                width="22rem"
+                width="100%"
                 aspectRatio={game.aspectRatio}
               />
             </div>

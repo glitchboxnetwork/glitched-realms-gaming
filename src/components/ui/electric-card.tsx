@@ -56,7 +56,7 @@ const ElectricCard = ({
   const filterURL = variant === "hue" ? `url(#${ids.hue})` : `url(#${ids.swirl})`;
 
   return (
-    <div className={`${className}`} style={{ position: 'relative', display: 'inline-block' }}>
+    <div className={`${className}`} style={{ position: 'relative', display: 'block', width: '100%' }}>
       <svg style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <filter id={ids.swirl} colorInterpolationFilters="sRGB" x="-20%" y="-20%" width="140%" height="140%">
@@ -131,7 +131,7 @@ const ElectricCard = ({
           }}>
             <div style={{
               position: 'relative',
-              width: width,
+              width: '100%',
               aspectRatio: aspectRatio,
               borderRadius: '1.5em',
               marginTop: '-4px',
@@ -146,7 +146,8 @@ const ElectricCard = ({
                   style={{
                     width: '100%',
                     height: '100%',
-                    objectFit: 'cover',
+                    objectFit: 'contain',
+                    backgroundColor: 'oklch(0.145 0 0)',
                     display: 'block'
                   }}
                 />
