@@ -9,8 +9,8 @@ export type ElectricCardProps = {
   variant?: Variant;
   /** Accent / border color (any valid CSS color). */
   color?: string;
-  /** Badge text in the top pill. */
-  badge?: string;
+  /** Badge content in the top pill. */
+  badge?: React.ReactNode;
   /** Title text. */
   title?: string;
   /** Description text. */
@@ -261,9 +261,11 @@ const ElectricCard = ({
             height: '100%'
           }}>
             <div className="scrollbar-glass" style={{
-              background: 'radial-gradient(47.2% 50% at 50.39% 88.37%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 100%), rgba(255, 255, 255, 0.04)',
+              background: isHovered 
+                ? 'radial-gradient(47.2% 50% at 50.39% 88.37%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 100%), rgba(255, 255, 255, 0.12)'
+                : 'radial-gradient(47.2% 50% at 50.39% 88.37%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 100%), rgba(255, 255, 255, 0.04)',
               position: 'relative',
-              transition: 'background 0.3s ease',
+              transition: 'all 0.3s ease',
               borderRadius: '14px',
               width: 'fit-content',
               height: 'fit-content',
@@ -271,7 +273,10 @@ const ElectricCard = ({
               textTransform: 'uppercase',
               fontWeight: 'bold',
               fontSize: '0.85em',
-              color: 'rgba(255, 255, 255, 0.8)'
+              color: 'rgba(255, 255, 255, 0.8)',
+              backdropFilter: isHovered ? 'blur(12px) saturate(180%)' : 'blur(4px)',
+              transform: isHovered ? 'scale(1.05)' : 'scale(1)',
+              boxShadow: isHovered ? '0 8px 32px 0 rgba(255, 255, 255, 0.1)' : 'none'
             }}>
               {badge}
             </div>

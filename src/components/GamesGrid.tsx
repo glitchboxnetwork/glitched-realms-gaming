@@ -1,9 +1,20 @@
 import { ElectricCard } from "@/components/ui/electric-card";
+import { Box, Hexagon } from "lucide-react";
 
 const GamesGrid = () => {
+  const javaBedrock = (
+    <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+      <Box size={16} />
+      <span>JAVA</span>
+      <span style={{ margin: '0 0.25rem' }}>+</span>
+      <Hexagon size={16} />
+      <span>BEDROCK</span>
+    </span>
+  );
+
   const games = [
     {
-      badge: "Server Mode",
+      badge: javaBedrock,
       title: "Survival",
       description: "Classic Minecraft survival with enhanced features and community gameplay.",
       color: "#00d4ff",
@@ -11,7 +22,7 @@ const GamesGrid = () => {
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844650/Tile_survival_nh2lja.png",
     },
     {
-      badge: "Server Mode",
+      badge: javaBedrock,
       title: "RPG",
       description: "Role-playing adventures with custom quests and character progression.",
       color: "#ff00ff",
@@ -19,7 +30,7 @@ const GamesGrid = () => {
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844649/tile_rpg_dh3gdr.png",
     },
     {
-      badge: "Server Mode",
+      badge: javaBedrock,
       title: "Skyblock",
       description: "Build your island empire in the sky with unique challenges.",
       color: "#00ff88",
@@ -27,7 +38,7 @@ const GamesGrid = () => {
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844651/tile_skyblock_umw16u.png",
     },
     {
-      badge: "Server Mode",
+      badge: javaBedrock,
       title: "Lifesteal",
       description: "Intense PvP action where every hit matters in this hardcore mode.",
       color: "#ff0044",
