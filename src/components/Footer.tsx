@@ -152,7 +152,7 @@ const Footer = () => {
           {/* Brand */}
           <div className="md:col-span-2">
             <div className="mb-6">
-              <img src={footerLogo} alt="GlitchBox" className="h-8" />
+              <img src="https://res.cloudinary.com/djxzpihss/image/upload/v1761511342/navbar-logo_qmf2mr.webp" alt="GlitchBox" className="h-8" />
             </div>
             <p className="text-primary-foreground/80 leading-relaxed mb-6 max-w-md">
               We're your strategic partner in digital transformation, combining 
