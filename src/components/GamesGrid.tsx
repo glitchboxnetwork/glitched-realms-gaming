@@ -39,7 +39,7 @@ const GamesGrid = () => {
   return (
     <section className="w-full py-20 px-4 bg-background">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-12">
+        <div className="text-center mb-16">
           <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">
             Game Modes
           </h2>
@@ -48,19 +48,20 @@ const GamesGrid = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 place-items-center">
+        <div className="flex flex-wrap justify-center gap-8">
           {games.map((game, index) => (
-            <ElectricCard
-              key={index}
-              variant={game.variant}
-              color={game.color}
-              badge={game.badge}
-              title={game.title}
-              description={game.description}
-              backgroundImage={game.backgroundImage}
-              width="100%"
-              aspectRatio="4 / 5"
-            />
+            <div key={index} className="flex-shrink-0">
+              <ElectricCard
+                variant={game.variant}
+                color={game.color}
+                badge={game.badge}
+                title={game.title}
+                description={game.description}
+                backgroundImage={game.backgroundImage}
+                width="20rem"
+                aspectRatio="4 / 5"
+              />
+            </div>
           ))}
         </div>
       </div>

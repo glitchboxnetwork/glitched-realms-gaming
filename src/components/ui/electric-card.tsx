@@ -56,8 +56,8 @@ const ElectricCard = ({
   const filterURL = variant === "hue" ? `url(#${ids.hue})` : `url(#${ids.swirl})`;
 
   return (
-    <div className={`ec-wrap ${className}`}>
-      <svg className="svg-container" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <div className={`${className}`} style={{ position: 'relative', display: 'inline-block' }}>
+      <svg style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <filter id={ids.swirl} colorInterpolationFilters="sRGB" x="-20%" y="-20%" width="140%" height="140%">
             <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="10" result="noise1" seed="1" />
@@ -115,18 +115,97 @@ const ElectricCard = ({
         </defs>
       </svg>
 
-      <div className="card-container" style={{ ["--electric-border-color" as any]: color, ["--f" as any]: filterURL }}>
-        <div className="inner-container">
-          <div className="border-outer">
-            <div className="main-card" style={backgroundImage ? { backgroundImage: `url(${backgroundImage})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}} />
+      <div style={{
+        position: 'relative',
+        padding: '2px',
+        borderRadius: '1.5em',
+        background: `linear-gradient(-30deg, ${color}33, transparent, ${color}33), linear-gradient(to bottom, oklch(0.185 0 0), oklch(0.185 0 0))`,
+        color: 'oklch(0.985 0 0)'
+      }}>
+        <div style={{ position: 'relative' }}>
+          <div style={{
+            border: `2px solid ${color}80`,
+            borderRadius: '1.5em',
+            paddingRight: '0.15em',
+            paddingBottom: '0.15em'
+          }}>
+            <div style={{
+              width: width,
+              aspectRatio: aspectRatio,
+              borderRadius: '1.5em',
+              border: `2px solid ${color}`,
+              marginTop: '-4px',
+              marginLeft: '-4px',
+              filter: filterURL,
+              background: backgroundImage ? `url(${backgroundImage}) center/cover` : 'oklch(0.145 0 0)'
+            }} />
           </div>
-          <div className="glow-layer-1" />
-          <div className="glow-layer-2" />
+          <div style={{
+            borderRadius: '24px',
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            border: `2px solid ${color}99`,
+            filter: 'blur(1px)',
+            pointerEvents: 'none'
+          }} />
+          <div style={{
+            borderRadius: '24px',
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            border: `2px solid ${color}`,
+            filter: 'blur(4px)',
+            pointerEvents: 'none'
+          }} />
         </div>
 
-        <div className="overlay-1" />
-        <div className="overlay-2" />
-        <div className="background-glow" />
+        <div style={{
+          borderRadius: '24px',
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          mixBlendMode: 'overlay',
+          transform: 'scale(1.1)',
+          filter: 'blur(16px)',
+          background: 'linear-gradient(-30deg, white, transparent 30%, transparent 70%, white)',
+          opacity: 1,
+          pointerEvents: 'none'
+        }} />
+        <div style={{
+          borderRadius: '24px',
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          mixBlendMode: 'overlay',
+          transform: 'scale(1.1)',
+          filter: 'blur(16px)',
+          background: 'linear-gradient(-30deg, white, transparent 30%, transparent 70%, white)',
+          opacity: 0.5,
+          pointerEvents: 'none'
+        }} />
+        <div style={{
+          borderRadius: '24px',
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          filter: 'blur(32px)',
+          transform: 'scale(1.1)',
+          opacity: 0.3,
+          zIndex: -1,
+          background: `linear-gradient(-30deg, ${color}, transparent, ${color})`,
+          pointerEvents: 'none'
+        }} />
 
         <div className="content-container" style={{
           position: 'absolute',
@@ -188,125 +267,6 @@ const ElectricCard = ({
         </div>
       </div>
 
-      <style dangerouslySetInnerHTML={{
-        __html: `
-          .ec-wrap {
-            position: relative;
-            display: inline-block;
-            color-scheme: light dark;
-          }
-
-          .svg-container {
-            position: absolute;
-            width: 0;
-            height: 0;
-            overflow: hidden;
-          }
-
-          .card-container {
-            padding: 2px;
-            border-radius: 1.5em;
-            position: relative;
-            --electric-light-color: oklch(from var(--electric-border-color) l c h);
-            --gradient-color: oklch(from var(--electric-border-color) 0.3 calc(c / 2) h / 0.4);
-            background: linear-gradient(-30deg, var(--gradient-color), transparent, var(--gradient-color)),
-              linear-gradient(to bottom, oklch(0.185 0 0), oklch(0.185 0 0));
-            color: oklch(0.985 0 0);
-          }
-
-          .inner-container {
-            position: relative;
-          }
-
-          .border-outer {
-            border: 2px solid oklch(from var(--electric-border-color) l c h / 0.5);
-            border-radius: 1.5em;
-            padding-right: 0.15em;
-            padding-bottom: 0.15em;
-          }
-
-          .main-card {
-            width: ${width};
-            aspect-ratio: ${aspectRatio};
-            border-radius: 1.5em;
-            border: 2px solid var(--electric-border-color);
-            margin-top: -4px;
-            margin-left: -4px;
-            filter: var(--f);
-            background: oklch(0.145 0 0);
-          }
-
-          .glow-layer-1,
-          .glow-layer-2,
-          .overlay-1,
-          .overlay-2,
-          .background-glow {
-            border-radius: 24px;
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-          }
-
-          .glow-layer-1 {
-            border: 2px solid oklch(from var(--electric-border-color) l c h / 0.6);
-            filter: blur(1px);
-          }
-
-          .glow-layer-2 {
-            border: 2px solid var(--electric-light-color);
-            filter: blur(4px);
-          }
-
-          .overlay-1,
-          .overlay-2 {
-            mix-blend-mode: overlay;
-            transform: scale(1.1);
-            filter: blur(16px);
-            background: linear-gradient(-30deg, white, transparent 30%, transparent 70%, white);
-          }
-
-          .overlay-1 {
-            opacity: 1;
-          }
-          .overlay-2 {
-            opacity: 0.5;
-          }
-
-          .background-glow {
-            filter: blur(32px);
-            transform: scale(1.1);
-            opacity: 0.3;
-            z-index: -1;
-            background: linear-gradient(
-              -30deg,
-              var(--electric-light-color),
-              transparent,
-              var(--electric-border-color)
-            );
-          }
-
-          .scrollbar-glass::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            padding: 1px;
-            background: linear-gradient(
-              150deg,
-              rgba(255, 255, 255, 0.48) 16.73%,
-              rgba(255, 255, 255, 0.08) 30.2%,
-              rgba(255, 255, 255, 0.08) 68.2%,
-              rgba(255, 255, 255, 0.6) 81.89%
-            );
-            border-radius: inherit;
-            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            mask-composite: xor;
-            -webkit-mask-composite: xor;
-            pointer-events: none;
-          }
-        `
-      }} />
     </div>
   );
 };
