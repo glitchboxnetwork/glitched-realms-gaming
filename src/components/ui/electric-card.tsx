@@ -159,13 +159,13 @@ const ElectricCard = ({
                   }}
                 />
               )}
-              {/* Dim overlay when not hovered */}
+              {/* Dim overlay only on hover */}
               <div style={{
                 position: 'absolute',
                 inset: 0,
                 backgroundColor: 'rgba(0, 0, 0, 0.6)',
                 transition: 'opacity 0.3s ease',
-                opacity: isHovered ? 0 : 1,
+                opacity: isHovered ? 1 : 0,
                 pointerEvents: 'none'
               }} />
               <div style={{
