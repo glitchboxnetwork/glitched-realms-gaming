@@ -138,13 +138,27 @@ const ElectricCard = ({
             <div style={{
               position: 'relative',
               width: '100%',
-              paddingBottom: '75%', // 4:3 aspect ratio for more height
+              aspectRatio: aspectRatio,
               borderRadius: '1.5em',
               marginTop: '-4px',
               marginLeft: '-4px',
               overflow: 'hidden',
               background: 'oklch(0.145 0 0)'
             }}>
+              {/* Blurred background fill to avoid letterboxing without cropping the main image */}
+              {backgroundImage && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    backgroundImage: `url(${backgroundImage})`,
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center',
+                    filter: 'blur(20px) brightness(0.8)',
+                    transform: 'scale(1.1)'
+                  }}
+                />
+              )}
               {backgroundImage && (
                 <img 
                   src={backgroundImage} 
@@ -155,7 +169,7 @@ const ElectricCard = ({
                     left: 0,
                     width: '100%',
                     height: '100%',
-                    objectFit: 'cover',
+                    objectFit: 'contain',
                     display: 'block',
                     transition: 'filter 0.3s ease'
                   }}
