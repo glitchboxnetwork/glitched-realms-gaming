@@ -101,7 +101,7 @@ export default function BasicModal({
               </div>
 
               {/* Content */}
-              <div className="relative max-h-[85vh] overflow-y-auto p-4 sm:p-6 pt-4">{children}</div>
+              <div className="relative max-h-[90vh] overflow-y-auto p-4 sm:p-6 pt-4">{children}</div>
             </motion.div>
           </motion.div>
         </>
