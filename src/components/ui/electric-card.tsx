@@ -155,8 +155,7 @@ const ElectricCard = ({
                     left: 0,
                     width: '100%',
                     height: '100%',
-                    objectFit: 'contain',
-                    backgroundColor: 'oklch(0.145 0 0)',
+                    objectFit: 'cover',
                     display: 'block',
                     transition: 'filter 0.3s ease'
                   }}
