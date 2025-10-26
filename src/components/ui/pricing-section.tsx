@@ -306,7 +306,7 @@ export default function PricingSection() {
         title="Let's Talk"
         size="xl"
       >
-        <div className="min-h-[750px]" data-tf-live="01K7PH2F49KXBXS447K7B8WDCV"></div>
+        <div className="w-full min-h-[750px]" data-tf-live="01K7PH2F49KXBXS447K7B8WDCV"></div>
       </BasicModal>
     </div>
   );
