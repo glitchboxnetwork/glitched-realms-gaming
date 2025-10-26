@@ -138,7 +138,7 @@ const ElectricCard = ({
             <div style={{
               position: 'relative',
               width: '100%',
-              paddingBottom: '56.25%', // 16:9 aspect ratio
+              paddingBottom: '75%', // 4:3 aspect ratio for more height
               borderRadius: '1.5em',
               marginTop: '-4px',
               marginLeft: '-4px',
