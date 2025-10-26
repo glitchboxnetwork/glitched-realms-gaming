@@ -304,9 +304,9 @@ export default function PricingSection() {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         title="Let's Talk"
-        size="lg"
+        size="xl"
       >
-        <div className="min-h-[500px]" data-tf-live="01K7PH2F49KXBXS447K7B8WDCV"></div>
+        <div className="min-h-[650px]" data-tf-live="01K7PH2F49KXBXS447K7B8WDCV"></div>
       </BasicModal>
     </div>
   );
