@@ -163,7 +163,7 @@ const ElectricCard = ({
               <div style={{
                 position: 'absolute',
                 inset: 0,
-                backgroundColor: 'rgba(0, 0, 0, 0.6)',
+                backgroundColor: 'rgba(0, 0, 0, 0.85)',
                 transition: 'opacity 0.3s ease',
                 opacity: isHovered ? 1 : 0,
                 pointerEvents: 'none'
