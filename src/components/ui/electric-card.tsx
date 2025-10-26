@@ -54,9 +54,15 @@ const ElectricCard = ({
   }, []);
 
   const filterURL = variant === "hue" ? `url(#${ids.hue})` : `url(#${ids.swirl})`;
+  const [isHovered, setIsHovered] = React.useState(false);
 
   return (
-    <div className={`${className}`} style={{ position: 'relative', display: 'block', width: '100%' }}>
+    <div 
+      className={`${className} group`} 
+      style={{ position: 'relative', display: 'block', width: '100%', cursor: 'pointer' }}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
       <svg style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <filter id={ids.swirl} colorInterpolationFilters="sRGB" x="-20%" y="-20%" width="140%" height="140%">
@@ -148,10 +154,20 @@ const ElectricCard = ({
                     height: '100%',
                     objectFit: 'contain',
                     backgroundColor: 'oklch(0.145 0 0)',
-                    display: 'block'
+                    display: 'block',
+                    transition: 'filter 0.3s ease'
                   }}
                 />
               )}
+              {/* Dim overlay when not hovered */}
+              <div style={{
+                position: 'absolute',
+                inset: 0,
+                backgroundColor: 'rgba(0, 0, 0, 0.6)',
+                transition: 'opacity 0.3s ease',
+                opacity: isHovered ? 0 : 1,
+                pointerEvents: 'none'
+              }} />
               <div style={{
                 position: 'absolute',
                 inset: 0,
@@ -235,7 +251,10 @@ const ElectricCard = ({
           width: '100%',
           height: '100%',
           display: 'flex',
-          flexDirection: 'column'
+          flexDirection: 'column',
+          opacity: isHovered ? 1 : 0,
+          transition: 'opacity 0.3s ease',
+          pointerEvents: 'none'
         }}>
           <div className="content-top" style={{
             display: 'flex',
