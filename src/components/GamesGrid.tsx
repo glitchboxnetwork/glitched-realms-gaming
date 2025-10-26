@@ -9,6 +9,7 @@ const GamesGrid = () => {
       color: "#00d4ff",
       variant: "swirl" as const,
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844650/Tile_survival_nh2lja.png",
+      aspectRatio: "16 / 9",
     },
     {
       badge: "Server Mode",
@@ -17,6 +18,7 @@ const GamesGrid = () => {
       color: "#ff00ff",
       variant: "hue" as const,
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844649/tile_rpg_dh3gdr.png",
+      aspectRatio: "16 / 9",
     },
     {
       badge: "Server Mode",
@@ -25,6 +27,7 @@ const GamesGrid = () => {
       color: "#00ff88",
       variant: "swirl" as const,
       backgroundImage: "https://res.cloudinary.com/djxzpihss/image/upload/v1750427958/dddd_dczj3x_kcvcsm.webp",
+      aspectRatio: "16 / 9",
     },
     {
       badge: "Server Mode",
@@ -33,6 +36,7 @@ const GamesGrid = () => {
       color: "#ff0044",
       variant: "hue" as const,
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844650/Tile_survival_nh2lja.png",
+      aspectRatio: "16 / 9",
     },
   ];
 
@@ -58,8 +62,8 @@ const GamesGrid = () => {
                 title={game.title}
                 description={game.description}
                 backgroundImage={game.backgroundImage}
-                width="20rem"
-                aspectRatio="4 / 5"
+                width="22rem"
+                aspectRatio={game.aspectRatio}
               />
             </div>
           ))}

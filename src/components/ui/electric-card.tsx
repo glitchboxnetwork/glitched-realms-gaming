@@ -130,15 +130,36 @@ const ElectricCard = ({
             paddingBottom: '0.15em'
           }}>
             <div style={{
+              position: 'relative',
               width: width,
               aspectRatio: aspectRatio,
               borderRadius: '1.5em',
-              border: `2px solid ${color}`,
               marginTop: '-4px',
               marginLeft: '-4px',
-              filter: filterURL,
-              background: backgroundImage ? `url(${backgroundImage}) center/cover` : 'oklch(0.145 0 0)'
-            }} />
+              overflow: 'hidden',
+              background: 'oklch(0.145 0 0)'
+            }}>
+              {backgroundImage && (
+                <img 
+                  src={backgroundImage} 
+                  alt={title}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    display: 'block'
+                  }}
+                />
+              )}
+              <div style={{
+                position: 'absolute',
+                inset: 0,
+                border: `2px solid ${color}`,
+                borderRadius: '1.5em',
+                filter: filterURL,
+                pointerEvents: 'none'
+              }} />
+            </div>
           </div>
           <div style={{
             borderRadius: '24px',
