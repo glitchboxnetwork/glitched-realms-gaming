@@ -138,7 +138,7 @@ const ElectricCard = ({
             <div style={{
               position: 'relative',
               width: '100%',
-              aspectRatio: aspectRatio,
+              paddingBottom: '56.25%', // 16:9 aspect ratio
               borderRadius: '1.5em',
               marginTop: '-4px',
               marginLeft: '-4px',
@@ -150,6 +150,9 @@ const ElectricCard = ({
                   src={backgroundImage} 
                   alt={title}
                   style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
                     width: '100%',
                     height: '100%',
                     objectFit: 'contain',

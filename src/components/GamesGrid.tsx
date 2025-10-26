@@ -26,7 +26,7 @@ const GamesGrid = () => {
       description: "Build your island empire in the sky with unique challenges.",
       color: "#00ff88",
       variant: "swirl" as const,
-      backgroundImage: "https://res.cloudinary.com/djxzpihss/image/upload/v1750427958/dddd_dczj3x_kcvcsm.webp",
+      backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844651/tile_skyblock_umw16u.png",
       aspectRatio: "16 / 9",
     },
     {
@@ -35,7 +35,7 @@ const GamesGrid = () => {
       description: "Intense PvP action where every hit matters in this hardcore mode.",
       color: "#ff0044",
       variant: "hue" as const,
-      backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844650/Tile_survival_nh2lja.png",
+      backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1750251309/tile_bendings_copy_assks6.webp",
       aspectRatio: "16 / 9",
     },
   ];
