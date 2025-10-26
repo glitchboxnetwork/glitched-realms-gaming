@@ -57,7 +57,11 @@ const GlitchBoxNav = () => {
       <div className="container-custom">
         <div className="flex items-center h-16 relative">
           <button onClick={scrollToTop} className="flex items-center cursor-pointer">
-            <img src="https://res.cloudinary.com/djxzpihss/image/upload/v1761511342/navbar-logo_qmf2mr.webp" alt="GlitchBox" className="h-6" />
+            <img 
+              src="https://res.cloudinary.com/djxzpihss/image/upload/v1761511342/navbar-logo_qmf2mr.webp" 
+              alt="GlitchBox" 
+              className={`transition-all duration-300 ${isScrolled ? "h-6" : "h-10"}`}
+            />
           </button>
 
           {/* Desktop Navigation - Centered */}
