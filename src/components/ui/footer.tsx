@@ -100,7 +100,7 @@ export function Footer({
               ))}
             </ul>
           </div>
-          <div className={`mt-6 text-sm leading-6 text-muted-foreground lg:mt-0 ${mainLinks.length > 0 ? '' : 'lg:order-1'}`}>
+          <div className={`mt-6 text-sm leading-6 text-muted-foreground lg:mt-0 text-center lg:text-left ${mainLinks.length > 0 ? '' : 'lg:order-1'}`}>
             <div>{copyright.text}</div>
             {copyright.license && <div>{copyright.license}</div>}
           </div>

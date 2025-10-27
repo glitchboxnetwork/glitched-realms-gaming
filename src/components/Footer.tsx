@@ -53,16 +53,19 @@ const Footer = () => {
         copyright={{
           text: (
             <>
-              © {currentYear} Glitched Realms. Powered by{" "}
-              <a 
-                href="https://glitchbox.net" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="hover:underline"
-              >
-                GlitchBox
-              </a>
-              . All rights reserved.
+              <span className="block lg:inline">© {currentYear} Glitched Realms.</span>{" "}
+              <span className="block lg:inline">
+                Powered by{" "}
+                <a 
+                  href="https://glitchbox.net" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="hover:underline"
+                >
+                  GlitchBox
+                </a>
+                . All rights reserved.
+              </span>
             </>
           ),
         }}
