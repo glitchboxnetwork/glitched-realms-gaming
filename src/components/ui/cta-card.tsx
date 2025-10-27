@@ -24,7 +24,7 @@ const CtaCard = React.forwardRef<HTMLDivElement, CtaCardProps>(
       imageSrc,
       title,
       description,
-      inputPlaceholder = "Email address",
+      inputPlaceholder,
       buttonText,
       onButtonClick,
       ...props
