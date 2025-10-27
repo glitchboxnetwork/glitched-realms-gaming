@@ -4,7 +4,7 @@ import {
   SheetContent,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { Menu, Gamepad2, Camera, PlusCircle, User } from "lucide-react";
+import { Menu, Gamepad2, Camera, User } from "lucide-react";
 import { useState, useEffect } from "react";
 import { AnimeNavBar } from "@/components/ui/anime-navbar";
 import { Button04 } from "@/components/ui/button-04";
@@ -52,7 +52,6 @@ const GlitchBoxNav = () => {
   const menuItems = [
     { label: "Games", id: "games", name: "Games", icon: Gamepad2 },
     { label: "Screenshots", id: "projects", name: "Screenshots", icon: Camera },
-    { label: "Create", id: "about", name: "Create", icon: PlusCircle },
     { label: "Account", id: "account", name: "Account", icon: User },
   ];
 
