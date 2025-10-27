@@ -107,7 +107,7 @@ const CtaCard = React.forwardRef<HTMLDivElement, CtaCardProps>(
             </motion.p>
           </div>
 
-          <motion.div className="flex w-full flex-col items-end justify-end" variants={itemVariants}>
+          <motion.div className="flex w-full flex-col items-center justify-center md:items-end md:justify-end" variants={itemVariants}>
             {inputPlaceholder ? (
               <form
                 onSubmit={handleSubmit}
