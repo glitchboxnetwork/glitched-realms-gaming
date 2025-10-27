@@ -11,7 +11,7 @@ const About = () => {
       <div className="container-custom">
         <CtaCard
           imageSrc="https://res.cloudinary.com/dsbups4jj/image/upload/v1743439061/Glitched%20Realms%20Shop/b3ccj9kg2czdksgfo4a2.jpg"
-          title="Want to play privately with few friends?"
+          title="Want to play privately with friends?"
           description="Get your own server now!"
           inputPlaceholder="Enter your email"
           buttonText="Get Started"
