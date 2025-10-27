@@ -15,6 +15,15 @@ const GamesGrid = () => {
   const games = [
     {
       badge: javaBedrock,
+      title: "Multi-mode SMP",
+      description: "Free-to-play multiplayer survival with minigames and PvP combat. No premium perks or paid advantages - everyone plays on equal ground.",
+      color: "#9d4edd",
+      variant: "hue" as const,
+      backgroundImage: "https://res.cloudinary.com/djxzpihss/image/upload/v1750427958/dddd_dczj3x_kcvcsm.webp",
+      fullWidth: true,
+    },
+    {
+      badge: javaBedrock,
       title: "Survival",
       description: "Classic Minecraft survival with enhanced features and community gameplay.",
       color: "#00d4ff",
@@ -61,7 +70,7 @@ const GamesGrid = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {games.map((game, index) => (
-            <div key={index} className="w-full">
+            <div key={index} className={`w-full ${game.fullWidth ? 'md:col-span-2' : ''}`}>
               <ElectricCard
                 variant={game.variant}
                 color={game.color}
