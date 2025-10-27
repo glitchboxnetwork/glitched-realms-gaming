@@ -31,7 +31,7 @@ export function Footer({
   copyright,
 }: FooterProps) {
   return (
-    <footer className="pb-6 pt-2 lg:pb-8 lg:pt-4">
+    <footer className="pb-6 pt-0 lg:pb-8 lg:pt-0">
       <div className="px-4 lg:px-8">
         <div className="md:flex md:items-start md:justify-between">
           <a
