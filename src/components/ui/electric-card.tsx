@@ -256,8 +256,8 @@ const ElectricCard = ({
           <div className="content-top" style={{
             display: 'flex',
             flexDirection: 'column',
-            padding: '32px',
-            paddingBottom: '12px',
+            padding: 'clamp(16px, 4vw, 32px)',
+            paddingBottom: 'clamp(8px, 2vw, 12px)',
             height: '100%'
           }}>
             <div className="scrollbar-glass" style={{
@@ -269,10 +269,10 @@ const ElectricCard = ({
               borderRadius: '14px',
               width: 'fit-content',
               height: 'fit-content',
-              padding: '0.4em 0.8em',
+              padding: 'clamp(0.3em, 0.4em, 0.5em) clamp(0.6em, 0.8em, 1em)',
               textTransform: 'uppercase',
               fontWeight: 'bold',
-              fontSize: '0.65em',
+              fontSize: 'clamp(0.55em, 0.65em, 0.75em)',
               color: 'rgba(255, 255, 255, 0.8)',
               backdropFilter: isHovered ? 'blur(12px) saturate(180%)' : 'blur(4px)',
               transform: isHovered ? 'scale(1.05)' : 'scale(1)',
@@ -281,9 +281,10 @@ const ElectricCard = ({
               {badge}
             </div>
             <p className="title" style={{
-              fontSize: '1.75em',
+              fontSize: 'clamp(1.25em, 1.75em, 2em)',
               fontWeight: 500,
-              marginTop: 'auto'
+              marginTop: 'auto',
+              lineHeight: '1.2'
             }}>
               {title}
             </p>
@@ -302,10 +303,14 @@ const ElectricCard = ({
           <div className="content-bottom" style={{
             display: 'flex',
             flexDirection: 'column',
-            padding: '32px',
-            paddingTop: '12px'
+            padding: 'clamp(16px, 4vw, 32px)',
+            paddingTop: 'clamp(8px, 2vw, 12px)'
           }}>
-            <p className="description" style={{ opacity: 0.5 }}>{description}</p>
+            <p className="description" style={{ 
+              opacity: 0.5,
+              fontSize: 'clamp(0.85em, 1em, 1em)',
+              lineHeight: '1.5'
+            }}>{description}</p>
           </div>
         </div>
       </div>
