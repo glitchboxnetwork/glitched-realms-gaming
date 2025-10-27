@@ -54,7 +54,7 @@ export default function BasicModal({
           {/* Backdrop (theme-aware) */}
           <motion.div
             ref={overlayRef}
-            className="fixed inset-0 z-40 bg-background/90"
+            className="fixed inset-0 z-[60] bg-background/90"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -66,7 +66,7 @@ export default function BasicModal({
 
           {/* Modal container */}
           <motion.div
-            className="modal-scroll-container fixed inset-0 z-50 flex items-center justify-center overflow-y-auto px-4 py-6 sm:p-0"
+            className="modal-scroll-container fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto px-4 py-6 sm:p-0"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
