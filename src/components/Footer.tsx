@@ -41,18 +41,26 @@ const Footer = () => {
         }
         brandName=""
         socialLinks={socialLinks}
-        mainLinks={[
-          { href: "#games", label: "Games" },
-          { href: "#projects", label: "Screenshots" },
-          { href: "#about", label: "Create" },
-        ]}
+        mainLinks={[]}
         legalLinks={[
           { href: "/terms", label: "Terms of Service" },
           { href: "/privacy", label: "Privacy Policy" },
         ]}
         copyright={{
-          text: `© ${currentYear} GlitchBox. All rights reserved.`,
-          license: "We're your strategic partner in digital transformation, combining technical mastery with creative brilliance to deliver solutions that exceed expectations.",
+          text: (
+            <>
+              © {currentYear} GlitchBox. Powered by{" "}
+              <a 
+                href="https://glitchbox.net" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="hover:underline"
+              >
+                GlitchBox
+              </a>
+              . All rights reserved.
+            </>
+          ),
         }}
       />
     </div>
