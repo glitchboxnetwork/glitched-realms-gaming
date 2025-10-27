@@ -59,7 +59,7 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({
       <div
         className={`${
           showOnMobile ? "hidden lg:flex" : "hidden md:flex"
-        } flex-col fixed top-[35%] left-0 z-40`}
+        } flex-col fixed top-[45%] -translate-y-1/2 left-0 z-40`}
       >
         <ul className="space-y-3">
           {links.map(({ platform, href }) => {
