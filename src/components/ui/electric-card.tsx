@@ -256,8 +256,8 @@ const ElectricCard = ({
           <div className="content-top" style={{
             display: 'flex',
             flexDirection: 'column',
-            padding: '48px',
-            paddingBottom: '16px',
+            padding: '32px',
+            paddingBottom: '12px',
             height: '100%'
           }}>
             <div className="scrollbar-glass" style={{
@@ -269,10 +269,10 @@ const ElectricCard = ({
               borderRadius: '14px',
               width: 'fit-content',
               height: 'fit-content',
-              padding: '0.5em 1em',
+              padding: '0.4em 0.8em',
               textTransform: 'uppercase',
               fontWeight: 'bold',
-              fontSize: '0.85em',
+              fontSize: '0.65em',
               color: 'rgba(255, 255, 255, 0.8)',
               backdropFilter: isHovered ? 'blur(12px) saturate(180%)' : 'blur(4px)',
               transform: isHovered ? 'scale(1.05)' : 'scale(1)',
@@ -281,7 +281,7 @@ const ElectricCard = ({
               {badge}
             </div>
             <p className="title" style={{
-              fontSize: '2.25em',
+              fontSize: '1.75em',
               fontWeight: 500,
               marginTop: 'auto'
             }}>
@@ -302,8 +302,8 @@ const ElectricCard = ({
           <div className="content-bottom" style={{
             display: 'flex',
             flexDirection: 'column',
-            padding: '48px',
-            paddingTop: '16px'
+            padding: '32px',
+            paddingTop: '12px'
           }}>
             <p className="description" style={{ opacity: 0.5 }}>{description}</p>
           </div>

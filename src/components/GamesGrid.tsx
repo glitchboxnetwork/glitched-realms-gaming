@@ -6,11 +6,11 @@ const GamesGrid = () => {
   const isMobile = useIsMobile();
   
   const javaBedrock = (
-    <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-      <Box size={16} />
+    <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+      <Box size={12} />
       <span>JAVA</span>
-      <span style={{ margin: '0 0.25rem' }}>+</span>
-      <Hexagon size={16} />
+      <span style={{ margin: '0 0.15rem' }}>+</span>
+      <Hexagon size={12} />
       <span>BEDROCK</span>
     </span>
   );
