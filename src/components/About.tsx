@@ -10,7 +10,7 @@ const About = () => {
     <section id="about" className="py-0 px-4 bg-muted/20">
       <div className="container-custom">
         <CtaCard
-          imageSrc="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200&h=600&fit=crop"
+          imageSrc="https://res.cloudinary.com/dsbups4jj/image/upload/v1743439061/Glitched%20Realms%20Shop/b3ccj9kg2czdksgfo4a2.jpg"
           title="Want to play privately with few friends?"
           description="Get your own server now!"
           inputPlaceholder="Enter your email"

@@ -83,7 +83,7 @@ const CtaCard = React.forwardRef<HTMLDivElement, CtaCardProps>(
           aria-hidden="true"
         />
         {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-black/4" />
+        <div className="absolute inset-0 bg-black/60" />
 
         {/* Content */}
         <motion.div
