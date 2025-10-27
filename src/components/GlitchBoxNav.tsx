@@ -30,8 +30,9 @@ const GlitchBoxNav = () => {
         title: "Redirecting...",
         description: "You are being redirected to the Account Portal...",
       });
-      // Add your account portal redirect logic here
-      // setTimeout(() => window.location.href = "your-account-portal-url", 2000);
+      setTimeout(() => {
+        window.location.href = "https://shop.glitchbox.net";
+      }, 1500);
       setIsOpen(false);
       return;
     }
