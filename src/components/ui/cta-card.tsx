@@ -108,28 +108,39 @@ const CtaCard = React.forwardRef<HTMLDivElement, CtaCardProps>(
           </div>
 
           <motion.div className="flex w-full max-w-md flex-col items-center justify-center" variants={itemVariants}>
-            <form
-              onSubmit={handleSubmit}
-              className="flex w-full flex-col gap-3 sm:flex-row"
-            >
-              <Input
-                type="email"
-                placeholder={inputPlaceholder}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="h-12 flex-grow border-neutral-700 bg-neutral-800/50 text-white placeholder:text-neutral-400 focus:ring-offset-background"
-                aria-label={inputPlaceholder}
-                required
-              />
+            {inputPlaceholder ? (
+              <form
+                onSubmit={handleSubmit}
+                className="flex w-full flex-col gap-3 sm:flex-row"
+              >
+                <Input
+                  type="email"
+                  placeholder={inputPlaceholder}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="h-12 flex-grow border-neutral-700 bg-neutral-800/50 text-white placeholder:text-neutral-400 focus:ring-offset-background"
+                  aria-label={inputPlaceholder}
+                  required
+                />
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="h-12 bg-white text-black hover:bg-neutral-200"
+                >
+                  {buttonText}
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </form>
+            ) : (
               <Button
-                type="submit"
+                onClick={() => onButtonClick?.("")}
                 size="lg"
                 className="h-12 bg-white text-black hover:bg-neutral-200"
               >
                 {buttonText}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
-            </form>
+            )}
           </motion.div>
         </motion.div>
       </div>
