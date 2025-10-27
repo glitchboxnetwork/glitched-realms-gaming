@@ -49,7 +49,7 @@ const Footer = () => {
         copyright={{
           text: (
             <>
-              © {currentYear} GlitchBox. Powered by{" "}
+              © {currentYear} Glitched Realms. Powered by{" "}
               <a 
                 href="https://glitchbox.net" 
                 target="_blank" 
