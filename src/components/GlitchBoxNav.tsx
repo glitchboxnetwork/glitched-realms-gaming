@@ -1,19 +1,12 @@
-import {
-  NavigationMenu,
-  NavigationMenuList,
-  NavigationMenuItem,
-  navigationMenuTriggerStyle,
-} from "@/components/ui/navigation-menu";
-import { cn } from "@/lib/utils";
-import navbarLogo from "@/assets/navbar-logo.png";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { Menu } from "lucide-react";
+import { Menu, Briefcase, FolderKanban, Info, HelpCircle } from "lucide-react";
 import { useState, useEffect } from "react";
+import { AnimeNavBar } from "@/components/ui/anime-navbar";
 
 const GlitchBoxNav = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -42,10 +35,10 @@ const GlitchBoxNav = () => {
   };
 
   const menuItems = [
-    { label: "Services", id: "core-values" },
-    { label: "Projects", id: "projects" },
-    { label: "About", id: "about" },
-    { label: "FAQ", id: "faq" },
+    { label: "Services", id: "core-values", name: "Services", icon: Briefcase },
+    { label: "Projects", id: "projects", name: "Projects", icon: FolderKanban },
+    { label: "About", id: "about", name: "About", icon: Info },
+    { label: "FAQ", id: "faq", name: "FAQ", icon: HelpCircle },
   ];
 
   return (
@@ -65,20 +58,13 @@ const GlitchBoxNav = () => {
           </button>
 
           {/* Desktop Navigation - Centered */}
-          <NavigationMenu className="hidden lg:flex absolute left-1/2 -translate-x-1/2">
-            <NavigationMenuList>
-              {menuItems.map((item) => (
-                <NavigationMenuItem key={item.id}>
-                  <button
-                    onClick={() => scrollToSection(item.id)}
-                    className={cn(navigationMenuTriggerStyle(), "cursor-pointer")}
-                  >
-                    {item.label}
-                  </button>
-                </NavigationMenuItem>
-              ))}
-            </NavigationMenuList>
-          </NavigationMenu>
+          <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2">
+            <AnimeNavBar 
+              items={menuItems}
+              defaultActive="Services"
+              onItemClick={scrollToSection}
+            />
+          </div>
 
           <div className="flex items-center gap-2 ml-auto">
             <Button 

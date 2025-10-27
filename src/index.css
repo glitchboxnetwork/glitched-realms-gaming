@@ -19,6 +19,18 @@
   }
 }
 
+@keyframes shine {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
 /* GlitchBox Design System - Premium Tech Aesthetic */
 
 @layer base {
