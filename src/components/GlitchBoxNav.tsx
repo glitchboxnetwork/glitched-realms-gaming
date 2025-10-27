@@ -9,10 +9,12 @@ import { useState, useEffect } from "react";
 import { AnimeNavBar } from "@/components/ui/anime-navbar";
 import { Button04 } from "@/components/ui/button-04";
 import { useToast } from "@/hooks/use-toast";
+import VoteModal from "@/components/VoteModal";
 
 const GlitchBoxNav = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isVoteModalOpen, setIsVoteModalOpen] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -33,6 +35,12 @@ const GlitchBoxNav = () => {
       setTimeout(() => {
         window.location.href = "https://shop.glitchbox.net";
       }, 1500);
+      setIsOpen(false);
+      return;
+    }
+
+    if (id === "footer") {
+      setIsVoteModalOpen(true);
       setIsOpen(false);
       return;
     }
@@ -121,6 +129,7 @@ const GlitchBoxNav = () => {
           </div>
         </div>
       </div>
+      <VoteModal isOpen={isVoteModalOpen} onClose={() => setIsVoteModalOpen(false)} />
     </nav>
   );
 };
