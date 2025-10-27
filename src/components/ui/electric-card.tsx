@@ -281,7 +281,7 @@ const ElectricCard = ({
               {badge}
             </div>
             <p className="title" style={{
-              fontSize: 'clamp(1.25em, 1.75em, 2em)',
+              fontSize: 'clamp(1em, 2vw, 1.75em)',
               fontWeight: 500,
               marginTop: 'auto',
               lineHeight: '1.2'
@@ -308,8 +308,8 @@ const ElectricCard = ({
           }}>
             <p className="description" style={{ 
               opacity: 0.5,
-              fontSize: 'clamp(0.85em, 1em, 1em)',
-              lineHeight: '1.5'
+              fontSize: 'clamp(0.75em, 1.5vw, 1em)',
+              lineHeight: '1.4'
             }}>{description}</p>
           </div>
         </div>
