@@ -13,8 +13,9 @@ interface FooterProps {
     label: string
   }>
   legalLinks: Array<{
-    href: string
+    href?: string
     label: string
+    onClick?: () => void
   }>
   copyright: {
     text: React.ReactNode
@@ -77,15 +78,24 @@ export function Footer({
             </nav>
           )}
           <div className={`mt-6 lg:mt-0 ${mainLinks.length > 0 ? '' : 'lg:order-2'}`}>
-            <ul className="list-none flex flex-wrap -my-1 -mx-3">
+            <ul className="list-none flex flex-wrap justify-center lg:justify-start -my-1 -mx-3">
               {legalLinks.map((link, i) => (
                 <li key={i} className="my-1 mx-3 shrink-0">
-                  <a
-                    href={link.href}
-                    className="text-sm text-muted-foreground underline-offset-4 hover:underline"
-                  >
-                    {link.label}
-                  </a>
+                  {link.onClick ? (
+                    <button
+                      onClick={link.onClick}
+                      className="text-sm text-muted-foreground underline-offset-4 hover:underline cursor-pointer"
+                    >
+                      {link.label}
+                    </button>
+                  ) : (
+                    <a
+                      href={link.href}
+                      className="text-sm text-muted-foreground underline-offset-4 hover:underline"
+                    >
+                      {link.label}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
