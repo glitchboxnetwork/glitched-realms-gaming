@@ -7,6 +7,7 @@ import GamesGrid from "@/components/GamesGrid";
 import FloatingDock from "@/components/FloatingDock";
 import GlitchBoxNav from "@/components/GlitchBoxNav";
 import SocialLinks from "@/components/ui/social-links";
+import BackToTop from "@/components/BackToTop";
 
 const Index = () => {
   return (
@@ -27,6 +28,7 @@ const Index = () => {
       <About />
       <Contact />
       <Footer />
+      <BackToTop />
     </div>
   );
 };
