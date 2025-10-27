@@ -40,9 +40,9 @@ const About = () => {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         title="Get Your Server"
-        size="lg"
+        size="full"
       >
-        <div data-tf-live="01K8JX9QJSPQD8XNZ5MDX616TV"></div>
+        <div data-tf-live="01K8JX9QJSPQD8XNZ5MDX616TV" style={{ minHeight: "600px" }}></div>
       </BasicModal>
     </>
   );
