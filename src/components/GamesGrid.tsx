@@ -39,8 +39,8 @@ const GamesGrid = () => {
     },
     {
       badge: javaBedrock,
-      title: "Lifesteal",
-      description: "Intense PvP action where every hit matters in this hardcore mode.",
+      title: "Bendings",
+      description: "Master elemental powers with progressive abilities, chi & token systems, and advanced skills. Train in your plot, compete on leaderboards, and explore custom shops.",
       color: "#ff0044",
       variant: "hue" as const,
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1750251309/tile_bendings_copy_assks6.webp",
