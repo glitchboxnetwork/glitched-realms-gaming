@@ -10,7 +10,8 @@ const BackToTop = () => {
       const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
       const scrollPercentage = (scrolled / scrollHeight) * 100;
       
-      setIsVisible(scrollPercentage > 50);
+      // Show button only when scrolled more than 50% AND not at the bottom (less than 95%)
+      setIsVisible(scrollPercentage > 50 && scrollPercentage < 95);
     };
 
     window.addEventListener("scroll", toggleVisibility);
