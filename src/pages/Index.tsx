@@ -4,7 +4,7 @@ import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import GamesGrid from "@/components/GamesGrid";
-import FloatingDock from "@/components/FloatingDock";
+import BackToTop from "@/components/BackToTop";
 import GlitchBoxNav from "@/components/GlitchBoxNav";
 import SocialLinks from "@/components/ui/social-links";
 
@@ -12,7 +12,7 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       <GlitchBoxNav />
-      <FloatingDock />
+      <BackToTop />
       <SocialLinks
         links={[
           { platform: "discord", href: "https://discord.gg/nmmr3CHRZJ" },
