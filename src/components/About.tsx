@@ -1,129 +1,22 @@
-import { Palette, Video, FileText, Globe, Zap, ArrowUp, ArrowDown } from "lucide-react";
-import { useState } from "react";
-import logo1 from "@/assets/logo-1.svg";
-import logo2 from "@/assets/logo-2.svg";
-import logo3 from "@/assets/logo-3.svg";
-import logo4 from "@/assets/logo-4.svg";
-import AboutSection3 from "@/components/ui/about-section";
+import { CtaCard } from "@/components/ui/cta-card";
 
 const About = () => {
-  const [hoveredStat, setHoveredStat] = useState<number | null>(null);
-  const values = [
-    {
-      icon: <Palette className="h-8 w-8" />,
-      title: "Graphic Design",
-      description: "Stunning visuals that capture your brand essence and communicate your message with impact."
-    },
-    {
-      icon: <Video className="h-8 w-8" />,
-      title: "Video Editing",
-      description: "Professional editing that transforms raw footage into compelling stories that engage your audience."
-    },
-    {
-      icon: <FileText className="h-8 w-8" />,
-      title: "Storyboarding",
-      description: "Detailed visual planning that ensures every frame aligns perfectly with your creative vision."
-    },
-    {
-      icon: <Globe className="h-8 w-8" />,
-      title: "Website Design",
-      description: "Beautiful, responsive websites that provide exceptional user experiences and drive conversions."
-    },
-    {
-      icon: <Zap className="h-8 w-8" />,
-      title: "Workflow Automation",
-      description: "Smart automation solutions that streamline operations and boost productivity across your organization."
-    }
-  ];
-
-  const team = [
-    {
-      name: "Creative Excellence",
-      description: "Award-winning designers and storytellers who bring your vision to life",
-      percentage: "98%"
-    },
-    {
-      name: "Technical Mastery",
-      description: "Expert developers and automation specialists delivering cutting-edge solutions",
-      percentage: "95%"
-    },
-    {
-      name: "Client Satisfaction", 
-      description: "Dedicated to exceeding expectations and building long-term partnerships",
-      percentage: "97%"
-    }
-  ];
+  const handleEmailSubmit = (email: string) => {
+    console.log("Server request submitted:", email);
+    // Add your email submission logic here
+  };
 
   return (
     <section id="about" className="section-padding bg-muted/20">
       <div className="container-custom">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            <span className="text-primary">
-              Why Choose GlitchBox
-            </span>
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            We're a full-service creative studio specializing in design, video, and digital solutions 
-            that help businesses tell their story and streamline their operations.
-          </p>
-        </div>
-
-        {/* Company Story */}
-        <div className="mb-20">
-          <AboutSection3 />
-        </div>
-
-        {/* Stats Section */}
-        <div className="mt-20 pt-16 border-t border-border/50">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 bg-card rounded-lg px-8 py-6 border border-border">
-            {[
-              { value: "10+", label: "Years Experience", logo: logo1, isIncrease: true },
-              { value: "300+", label: "Projects Completed", logo: logo2, isIncrease: true },
-              { value: "150+", label: "Happy Clients", logo: logo3, isIncrease: true },
-              { value: "5", label: "Core Services", logo: logo4, isIncrease: true }
-            ].map((stat, index) => (
-              <div
-                key={stat.label}
-                className="flex-1 relative"
-                onMouseEnter={() => setHoveredStat(index)}
-                onMouseLeave={() => setHoveredStat(null)}
-              >
-                {index !== 0 && (
-                  <div className="w-0.5 h-9 border-l border-dashed border-border absolute -left-4 top-1/2 -translate-y-1/2 hidden md:block" />
-                )}
-                <div className="w-full h-20 flex items-center justify-center group cursor-pointer relative">
-                  <img
-                    src={stat.logo}
-                    alt={stat.label}
-                    className={`w-[85%] h-10 object-contain mx-auto transition-all duration-300 ease-out ${
-                      hoveredStat === index ? 'opacity-0 -translate-y-12' : 'opacity-100 translate-y-0'
-                    }`}
-                  />
-                  <div className={`
-                    absolute inset-0 flex flex-col items-center justify-center
-                    transition-all duration-300 ease-out
-                    ${hoveredStat === index ? 'opacity-100 -translate-y-0' : 'opacity-0 translate-y-8'}
-                  `}>
-                    <div className="flex items-center justify-center gap-2">
-                      {stat.isIncrease ? (
-                        <ArrowUp className="w-4 h-4 md:w-6 md:h-6 text-primary" />
-                      ) : (
-                        <ArrowDown className="w-4 h-4 md:w-6 md:h-6 text-muted-foreground" />
-                      )}
-                      <span className="text-2xl md:text-4xl font-semibold text-foreground">
-                        {stat.value}
-                      </span>
-                    </div>
-                    <p className="text-muted-foreground text-xs md:text-sm text-center capitalize mt-1">
-                      {stat.label}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <CtaCard
+          imageSrc="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200&h=600&fit=crop"
+          title="Want to play privately with few friends?"
+          description="Get your own server now!"
+          inputPlaceholder="Enter your email"
+          buttonText="Get Started"
+          onButtonClick={handleEmailSubmit}
+        />
       </div>
     </section>
   );
