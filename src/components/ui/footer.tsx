@@ -37,13 +37,13 @@ export function Footer({
         <div className="md:flex md:items-start md:justify-between">
           <a
             href="/"
-            className="flex items-center gap-x-2"
+            className="flex items-center justify-center md:justify-start gap-x-2"
             aria-label={brandName}
           >
             {logo}
             <span className="font-bold text-xl">{brandName}</span>
           </a>
-          <ul className="flex list-none mt-6 md:mt-0 space-x-3">
+          <ul className="flex list-none mt-6 md:mt-0 space-x-3 justify-center md:justify-start">
             {socialLinks.map((link, i) => (
               <li key={i}>
                 <Button
