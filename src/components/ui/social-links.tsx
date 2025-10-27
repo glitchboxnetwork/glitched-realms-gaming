@@ -52,6 +52,39 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({
     null
   );
   const [mobileDockOpen, setMobileDockOpen] = React.useState(false);
+  const [hideOnMobile, setHideOnMobile] = React.useState(false);
+
+  React.useEffect(() => {
+    const handleScroll = () => {
+      // Only check on mobile/tablet
+      if (window.innerWidth >= 1024) {
+        setHideOnMobile(false);
+        return;
+      }
+
+      const footer = document.getElementById("footer");
+      if (!footer) return;
+
+      const footerRect = footer.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+
+      // Hide when footer is visible in viewport
+      if (footerRect.top < windowHeight) {
+        setHideOnMobile(true);
+      } else {
+        setHideOnMobile(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleScroll);
+    handleScroll(); // Initial check
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, []);
 
   return (
     <>
@@ -110,7 +143,7 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({
       </div>
 
       {/* ===== Mobile Floating Dock ===== */}
-      {showOnMobile && (
+      {showOnMobile && !hideOnMobile && (
         <div className="lg:hidden fixed bottom-6 right-6 z-50">
           {mobileDockOpen && (
             <div
