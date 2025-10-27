@@ -4,14 +4,16 @@ import {
   SheetContent,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { Menu, Briefcase, FolderKanban, Info, HelpCircle } from "lucide-react";
+import { Menu, Gamepad2, Camera, PlusCircle, User } from "lucide-react";
 import { useState, useEffect } from "react";
 import { AnimeNavBar } from "@/components/ui/anime-navbar";
 import { Button04 } from "@/components/ui/button-04";
+import { useToast } from "@/hooks/use-toast";
 
 const GlitchBoxNav = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const { toast } = useToast();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,6 +25,17 @@ const GlitchBoxNav = () => {
   }, []);
 
   const scrollToSection = (id: string) => {
+    if (id === "account") {
+      toast({
+        title: "Redirecting...",
+        description: "You are being redirected to the Account Portal...",
+      });
+      // Add your account portal redirect logic here
+      // setTimeout(() => window.location.href = "your-account-portal-url", 2000);
+      setIsOpen(false);
+      return;
+    }
+
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
@@ -36,10 +49,10 @@ const GlitchBoxNav = () => {
   };
 
   const menuItems = [
-    { label: "Services", id: "core-values", name: "Services", icon: Briefcase },
-    { label: "Projects", id: "projects", name: "Projects", icon: FolderKanban },
-    { label: "About", id: "about", name: "About", icon: Info },
-    { label: "FAQ", id: "faq", name: "FAQ", icon: HelpCircle },
+    { label: "Games", id: "games", name: "Games", icon: Gamepad2 },
+    { label: "Screenshots", id: "projects", name: "Screenshots", icon: Camera },
+    { label: "Create", id: "about", name: "Create", icon: PlusCircle },
+    { label: "Account", id: "account", name: "Account", icon: User },
   ];
 
   return (
@@ -62,7 +75,7 @@ const GlitchBoxNav = () => {
           <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2">
             <AnimeNavBar 
               items={menuItems}
-              defaultActive="Services"
+              defaultActive="Games"
               onItemClick={scrollToSection}
             />
           </div>
