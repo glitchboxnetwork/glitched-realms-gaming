@@ -40,7 +40,7 @@ export function AnimeNavBar({ items, className, defaultActive = "Services", onIt
 
   return (
     <motion.div 
-      className={cn("flex items-center gap-3 bg-black/50 border border-white/10 backdrop-blur-lg py-2 px-2 rounded-lg shadow-lg relative", className)}
+      className={cn("flex items-center gap-3 py-2 px-2 rounded-lg relative", className)}
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{
