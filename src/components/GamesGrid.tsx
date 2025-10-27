@@ -1,7 +1,10 @@
 import { ElectricCard } from "@/components/ui/electric-card";
 import { Box, Hexagon } from "lucide-react";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const GamesGrid = () => {
+  const isMobile = useIsMobile();
+  
   const javaBedrock = (
     <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
       <Box size={16} />
@@ -19,7 +22,9 @@ const GamesGrid = () => {
       description: "Free-to-play multiplayer survival with minigames and PvP combat. No premium perks or paid advantages - everyone plays on equal ground.",
       color: "#9d4edd",
       variant: "hue" as const,
-      backgroundImage: "https://res.cloudinary.com/djxzpihss/image/upload/v1750427958/dddd_dczj3x_kcvcsm.webp",
+      backgroundImage: isMobile 
+        ? "https://res.cloudinary.com/dsbups4jj/image/upload/v1750251324/tile_multi_modes_2_copy_w7u8h6.webp"
+        : "https://res.cloudinary.com/djxzpihss/image/upload/v1750427958/dddd_dczj3x_kcvcsm.webp",
       fullWidth: true,
     },
     {
