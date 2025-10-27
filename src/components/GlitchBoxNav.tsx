@@ -7,6 +7,7 @@ import {
 import { Menu, Briefcase, FolderKanban, Info, HelpCircle } from "lucide-react";
 import { useState, useEffect } from "react";
 import { AnimeNavBar } from "@/components/ui/anime-navbar";
+import { Button04 } from "@/components/ui/button-04";
 
 const GlitchBoxNav = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -67,13 +68,13 @@ const GlitchBoxNav = () => {
           </div>
 
           <div className="flex items-center gap-2 ml-auto">
-            <Button 
-              onClick={() => scrollToSection("footer")} 
-              size="sm" 
-              className="btn-hero hidden lg:flex"
-            >
-              Contact
-            </Button>
+            <div className="hidden lg:block">
+              <Button04 
+                text="Vote for Server"
+                href="#footer"
+                onClick={() => scrollToSection("footer")}
+              />
+            </div>
 
             {/* Mobile Hamburger Menu */}
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -94,13 +95,13 @@ const GlitchBoxNav = () => {
                       {item.label}
                     </button>
                   ))}
-                  <Button 
-                    onClick={() => scrollToSection("footer")} 
-                    size="sm" 
-                    className="btn-hero mt-6 self-center px-8"
-                  >
-                    Contact
-                  </Button>
+                  <div className="mt-6 self-center">
+                    <Button04 
+                      text="Vote for Server"
+                      href="#footer"
+                      onClick={() => scrollToSection("footer")}
+                    />
+                  </div>
                 </div>
               </SheetContent>
             </Sheet>
