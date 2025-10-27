@@ -7,7 +7,7 @@ const About = () => {
   };
 
   return (
-    <section id="about" className="py-4 px-4 bg-muted/20">
+    <section id="about" className="py-2 px-4 bg-muted/20">
       <div className="container-custom">
         <CtaCard
           imageSrc="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200&h=600&fit=crop"
