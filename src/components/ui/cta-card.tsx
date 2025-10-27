@@ -107,7 +107,7 @@ const CtaCard = React.forwardRef<HTMLDivElement, CtaCardProps>(
             </motion.p>
           </div>
 
-          <motion.div className="flex w-full max-w-md flex-col items-center justify-center" variants={itemVariants}>
+          <motion.div className="flex w-full flex-col items-end justify-end" variants={itemVariants}>
             {inputPlaceholder ? (
               <form
                 onSubmit={handleSubmit}
@@ -135,7 +135,7 @@ const CtaCard = React.forwardRef<HTMLDivElement, CtaCardProps>(
               <Button
                 onClick={() => onButtonClick?.("")}
                 size="lg"
-                className="h-12 bg-white text-black hover:bg-neutral-200"
+                className="h-12 w-64 bg-white text-black hover:bg-neutral-200"
               >
                 {buttonText}
                 <ArrowRight className="ml-2 h-4 w-4" />
