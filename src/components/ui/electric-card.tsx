@@ -139,8 +139,6 @@ const ElectricCard = ({
               position: 'relative',
               width: '100%',
               borderRadius: '1.5em',
-              marginTop: '-4px',
-              marginLeft: '-4px',
               overflow: 'hidden',
               lineHeight: 0
             }}>
