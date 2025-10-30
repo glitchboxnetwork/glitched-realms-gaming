@@ -23,36 +23,36 @@ const FloatingDock = () => {
         `}>
           <div className="flex flex-col items-center gap-3">
             {/* Glitchbox Logo */}
-            <button
-              onClick={() => window.open("https://glitchbox.net/", "_blank")}
-              className="relative group opacity-70 hover:opacity-100 transition-all duration-300"
-            >
-              <img
-                src={glitchboxLogo}
-                alt="Glitchbox"
-                className="w-10 h-10 rounded-lg transition-all duration-300 hover:scale-110"
-              />
-            </button>
-            
-            {/* Glitched Realms Logo */}
             <Tooltip>
               <TooltipTrigger asChild>
-                <div className="relative group transition-all duration-300">
+                <button
+                  onClick={() => window.open("https://glitchbox.net/", "_blank")}
+                  className="relative group opacity-70 hover:opacity-100 transition-all duration-300"
+                >
                   <img
-                    src={glitchedRealmsLogo}
-                    alt="Glitched Realms"
+                    src={glitchboxLogo}
+                    alt="Glitchbox"
                     className="w-10 h-10 rounded-lg transition-all duration-300 hover:scale-110"
                   />
-                  <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-primary rounded-full" />
-                </div>
+                </button>
               </TooltipTrigger>
               <TooltipContent 
                 side="left" 
                 className="!bg-white !text-black shadow-lg font-semibold px-4 py-2"
               >
-                <span className="text-sm">Ultimate Minecraft</span>
+                <span className="text-sm">Creativity Reimagined</span>
               </TooltipContent>
             </Tooltip>
+            
+            {/* Glitched Realms Logo */}
+            <div className="relative group transition-all duration-300">
+              <img
+                src={glitchedRealmsLogo}
+                alt="Glitched Realms"
+                className="w-10 h-10 rounded-lg transition-all duration-300 hover:scale-110"
+              />
+              <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-primary rounded-full" />
+            </div>
           </div>
         </div>
 
