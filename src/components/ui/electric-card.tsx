@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo } from "react";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 type Variant = "swirl" | "hue";
 
@@ -45,6 +46,8 @@ const ElectricCard = ({
   backgroundImage,
   className = "",
 }: ElectricCardProps) => {
+  const isMobile = useIsMobile();
+  
   const ids = useMemo(() => {
     const key = Math.random().toString(36).slice(2, 8);
     return {
@@ -63,63 +66,65 @@ const ElectricCard = ({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <svg style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <filter id={ids.swirl} colorInterpolationFilters="sRGB" x="-20%" y="-20%" width="140%" height="140%">
-            <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="10" result="noise1" seed="1" />
-            <feOffset in="noise1" dx="0" dy="0" result="offsetNoise1">
-              <animate attributeName="dy" values="700; 0" dur="6s" repeatCount="indefinite" calcMode="linear" />
-            </feOffset>
+      {!isMobile && (
+        <svg style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <filter id={ids.swirl} colorInterpolationFilters="sRGB" x="-20%" y="-20%" width="140%" height="140%">
+              <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="10" result="noise1" seed="1" />
+              <feOffset in="noise1" dx="0" dy="0" result="offsetNoise1">
+                <animate attributeName="dy" values="700; 0" dur="6s" repeatCount="indefinite" calcMode="linear" />
+              </feOffset>
 
-            <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="10" result="noise2" seed="1" />
-            <feOffset in="noise2" dx="0" dy="0" result="offsetNoise2">
-              <animate attributeName="dy" values="0; -700" dur="6s" repeatCount="indefinite" calcMode="linear" />
-            </feOffset>
+              <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="10" result="noise2" seed="1" />
+              <feOffset in="noise2" dx="0" dy="0" result="offsetNoise2">
+                <animate attributeName="dy" values="0; -700" dur="6s" repeatCount="indefinite" calcMode="linear" />
+              </feOffset>
 
-            <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="10" result="noise3" seed="2" />
-            <feOffset in="noise3" dx="0" dy="0" result="offsetNoise3">
-              <animate attributeName="dx" values="490; 0" dur="6s" repeatCount="indefinite" calcMode="linear" />
-            </feOffset>
+              <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="10" result="noise3" seed="2" />
+              <feOffset in="noise3" dx="0" dy="0" result="offsetNoise3">
+                <animate attributeName="dx" values="490; 0" dur="6s" repeatCount="indefinite" calcMode="linear" />
+              </feOffset>
 
-            <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="10" result="noise4" seed="2" />
-            <feOffset in="noise4" dx="0" dy="0" result="offsetNoise4">
-              <animate attributeName="dx" values="0; -490" dur="6s" repeatCount="indefinite" calcMode="linear" />
-            </feOffset>
+              <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="10" result="noise4" seed="2" />
+              <feOffset in="noise4" dx="0" dy="0" result="offsetNoise4">
+                <animate attributeName="dx" values="0; -490" dur="6s" repeatCount="indefinite" calcMode="linear" />
+              </feOffset>
 
-            <feComposite in="offsetNoise1" in2="offsetNoise2" result="part1" />
-            <feComposite in="offsetNoise3" in2="offsetNoise4" result="part2" />
-            <feBlend in="part1" in2="part2" mode="color-dodge" result="combinedNoise" />
+              <feComposite in="offsetNoise1" in2="offsetNoise2" result="part1" />
+              <feComposite in="offsetNoise3" in2="offsetNoise4" result="part2" />
+              <feBlend in="part1" in2="part2" mode="color-dodge" result="combinedNoise" />
 
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="combinedNoise"
-              scale="30"
-              xChannelSelector="R"
-              yChannelSelector="B"
-            />
-          </filter>
-
-          <filter id={ids.hue} colorInterpolationFilters="sRGB" x="-20%" y="-20%" width="140%" height="140%">
-            <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="7" />
-            <feColorMatrix type="hueRotate" result="pt1">
-              <animate attributeName="values" values="0;360;" dur=".6s" repeatCount="indefinite" calcMode="paced" />
-            </feColorMatrix>
-            <feComposite />
-            <feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="7" seed="5" />
-            <feColorMatrix type="hueRotate" result="pt2">
-              <animate
-                attributeName="values"
-                values="0; 333; 199; 286; 64; 168; 256; 157; 360;"
-                dur="5s"
-                repeatCount="indefinite"
-                calcMode="paced"
+              <feDisplacementMap
+                in="SourceGraphic"
+                in2="combinedNoise"
+                scale="30"
+                xChannelSelector="R"
+                yChannelSelector="B"
               />
-            </feColorMatrix>
-            <feBlend in="pt1" in2="pt2" mode="normal" result="combinedNoise" />
-            <feDisplacementMap in="SourceGraphic" scale="30" xChannelSelector="R" yChannelSelector="B" />
-          </filter>
-        </defs>
-      </svg>
+            </filter>
+
+            <filter id={ids.hue} colorInterpolationFilters="sRGB" x="-20%" y="-20%" width="140%" height="140%">
+              <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="7" />
+              <feColorMatrix type="hueRotate" result="pt1">
+                <animate attributeName="values" values="0;360;" dur=".6s" repeatCount="indefinite" calcMode="paced" />
+              </feColorMatrix>
+              <feComposite />
+              <feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="7" seed="5" />
+              <feColorMatrix type="hueRotate" result="pt2">
+                <animate
+                  attributeName="values"
+                  values="0; 333; 199; 286; 64; 168; 256; 157; 360;"
+                  dur="5s"
+                  repeatCount="indefinite"
+                  calcMode="paced"
+                />
+              </feColorMatrix>
+              <feBlend in="pt1" in2="pt2" mode="normal" result="combinedNoise" />
+              <feDisplacementMap in="SourceGraphic" scale="30" xChannelSelector="R" yChannelSelector="B" />
+            </filter>
+          </defs>
+        </svg>
+      )}
 
       <div style={{
         position: 'relative',
@@ -168,35 +173,71 @@ const ElectricCard = ({
                 inset: 0,
                 border: `2px solid ${color}`,
                 borderRadius: '1.5em',
-                filter: filterURL,
+                filter: isMobile ? 'none' : filterURL,
                 pointerEvents: 'none'
               }} />
             </div>
           </div>
-          <div style={{
-            borderRadius: '24px',
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            border: `2px solid ${color}99`,
-            filter: 'blur(1px)',
-            pointerEvents: 'none'
-          }} />
-          <div style={{
-            borderRadius: '24px',
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            border: `2px solid ${color}`,
-            filter: 'blur(4px)',
-            pointerEvents: 'none'
-          }} />
+          {!isMobile && (
+            <>
+              <div style={{
+                borderRadius: '24px',
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                right: 0,
+                bottom: 0,
+                border: `2px solid ${color}99`,
+                filter: 'blur(1px)',
+                pointerEvents: 'none'
+              }} />
+              <div style={{
+                borderRadius: '24px',
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                right: 0,
+                bottom: 0,
+                border: `2px solid ${color}`,
+                filter: 'blur(4px)',
+                pointerEvents: 'none'
+              }} />
+            </>
+          )}
         </div>
 
+        {!isMobile && (
+          <>
+            <div style={{
+              borderRadius: '24px',
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              mixBlendMode: 'overlay',
+              transform: 'scale(1.1)',
+              filter: 'blur(16px)',
+              background: 'linear-gradient(-30deg, white, transparent 30%, transparent 70%, white)',
+              opacity: 1,
+              pointerEvents: 'none'
+            }} />
+            <div style={{
+              borderRadius: '24px',
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              mixBlendMode: 'overlay',
+              transform: 'scale(1.1)',
+              filter: 'blur(16px)',
+              background: 'linear-gradient(-30deg, white, transparent 30%, transparent 70%, white)',
+              opacity: 0.5,
+              pointerEvents: 'none'
+            }} />
+          </>
+        )}
         <div style={{
           borderRadius: '24px',
           position: 'absolute',
@@ -204,35 +245,7 @@ const ElectricCard = ({
           left: 0,
           right: 0,
           bottom: 0,
-          mixBlendMode: 'overlay',
-          transform: 'scale(1.1)',
-          filter: 'blur(16px)',
-          background: 'linear-gradient(-30deg, white, transparent 30%, transparent 70%, white)',
-          opacity: 1,
-          pointerEvents: 'none'
-        }} />
-        <div style={{
-          borderRadius: '24px',
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          mixBlendMode: 'overlay',
-          transform: 'scale(1.1)',
-          filter: 'blur(16px)',
-          background: 'linear-gradient(-30deg, white, transparent 30%, transparent 70%, white)',
-          opacity: 0.5,
-          pointerEvents: 'none'
-        }} />
-        <div style={{
-          borderRadius: '24px',
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          filter: 'blur(32px)',
+          filter: isMobile ? 'blur(8px)' : 'blur(32px)',
           transform: 'scale(1.1)',
           opacity: 0.3,
           zIndex: -1,
