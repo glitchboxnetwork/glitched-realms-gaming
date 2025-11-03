@@ -1,4 +1,5 @@
 import { useState } from "react";
+import glitchezLogo from "@/assets/gezdockgricon.webp";
 import glitchboxLogo from "@/assets/dockgricon.webp";
 import glitchedRealmsLogo from "@/assets/maindockgricon.webp";
 import { Plus, X } from "lucide-react";
@@ -22,6 +23,28 @@ const FloatingDock = () => {
           ${isOpen ? 'block' : 'hidden'}
         `}>
           <div className="flex flex-col items-center gap-3">
+            {/* Glitchez Logo */}
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  onClick={() => window.open("https://glitchez.com/", "_blank")}
+                  className="relative group opacity-70 hover:opacity-100 transition-all duration-300"
+                >
+                  <img
+                    src={glitchezLogo}
+                    alt="Glitchez"
+                    className="w-10 h-10 rounded-lg transition-all duration-300 hover:scale-110"
+                  />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent 
+                side="left" 
+                className="!bg-white !text-black shadow-lg font-semibold px-4 py-2"
+              >
+                <span className="text-sm">Glitchez</span>
+              </TooltipContent>
+            </Tooltip>
+            
             {/* Glitchbox Logo */}
             <Tooltip>
               <TooltipTrigger asChild>
