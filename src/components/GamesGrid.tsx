@@ -5,6 +5,13 @@ import { useIsMobile } from "@/hooks/use-mobile";
 const GamesGrid = () => {
   const isMobile = useIsMobile();
   
+  const javaOnly = (
+    <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+      <Box size={12} />
+      <span>JAVA</span>
+    </span>
+  );
+
   const javaBedrock = (
     <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
       <Box size={12} />
@@ -17,7 +24,7 @@ const GamesGrid = () => {
 
   const games = [
     {
-      badge: javaBedrock,
+      badge: javaOnly,
       title: "Multi-mode SMP",
       description: "Free-to-play multiplayer survival with minigames and PvP combat. No premium perks or paid advantages - everyone plays on equal ground.",
       color: "#9d4edd",
@@ -52,7 +59,7 @@ const GamesGrid = () => {
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844651/tile_skyblock_umw16u.png",
     },
     {
-      badge: javaBedrock,
+      badge: javaOnly,
       title: "Bendings",
       description: "Master elemental powers with progressive abilities and compete on leaderboards.",
       color: "#ff0044",
