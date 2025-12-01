@@ -36,7 +36,7 @@ const GamesGrid = () => {
         ? "https://res.cloudinary.com/dsbups4jj/image/upload/v1750251324/tile_multi_modes_2_copy_w7u8h6.webp"
         : "https://res.cloudinary.com/djxzpihss/image/upload/v1750427958/dddd_dczj3x_kcvcsm.webp",
       fullWidth: true,
-      serverIp: "play.glitchbox.net",
+      serverIp: "smp.glitchbox.net",
     },
     {
       badge: javaBedrock,
@@ -45,7 +45,7 @@ const GamesGrid = () => {
       color: "#00d4ff",
       variant: "swirl" as const,
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844650/Tile_survival_nh2lja.png",
-      serverIp: "play.glitchbox.net",
+      serverIp: "survival.glitchbox.net",
     },
     {
       badge: javaOnly,
@@ -54,7 +54,7 @@ const GamesGrid = () => {
       color: "#ff0044",
       variant: "hue" as const,
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1750251309/tile_bendings_copy_assks6.webp",
-      serverIp: "play.glitchbox.net",
+      serverIp: "bendings.glitchbox.net",
     },
     {
       badge: javaBedrock,
@@ -63,7 +63,7 @@ const GamesGrid = () => {
       color: "#00ff88",
       variant: "swirl" as const,
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844651/tile_skyblock_umw16u.png",
-      serverIp: "play.glitchbox.net",
+      serverIp: "skyblock.glitchbox.net",
     },
     {
       badge: javaBedrock,
@@ -72,7 +72,7 @@ const GamesGrid = () => {
       color: "#ff00ff",
       variant: "hue" as const,
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844649/tile_rpg_dh3gdr.png",
-      serverIp: "play.glitchbox.net",
+      serverIp: "rpg.glitchbox.net",
     },
   ];
 
