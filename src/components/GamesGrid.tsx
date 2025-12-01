@@ -43,12 +43,12 @@ const GamesGrid = () => {
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844650/Tile_survival_nh2lja.png",
     },
     {
-      badge: javaBedrock,
-      title: "RPG",
-      description: "Role-playing adventures with custom quests and character progression.",
-      color: "#ff00ff",
+      badge: javaOnly,
+      title: "Bendings",
+      description: "Master elemental powers with progressive abilities and compete on leaderboards.",
+      color: "#ff0044",
       variant: "hue" as const,
-      backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844649/tile_rpg_dh3gdr.png",
+      backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1750251309/tile_bendings_copy_assks6.webp",
     },
     {
       badge: javaBedrock,
@@ -59,12 +59,12 @@ const GamesGrid = () => {
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844651/tile_skyblock_umw16u.png",
     },
     {
-      badge: javaOnly,
-      title: "Bendings",
-      description: "Master elemental powers with progressive abilities and compete on leaderboards.",
-      color: "#ff0044",
+      badge: javaBedrock,
+      title: "RPG",
+      description: "Role-playing adventures with custom quests and character progression.",
+      color: "#ff00ff",
       variant: "hue" as const,
-      backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1750251309/tile_bendings_copy_assks6.webp",
+      backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844649/tile_rpg_dh3gdr.png",
     },
   ];
 
