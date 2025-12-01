@@ -1,9 +1,12 @@
 import { ElectricCard } from "@/components/ui/electric-card";
 import { Box, Hexagon } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useState } from "react";
+import GameModal from "@/components/GameModal";
 
 const GamesGrid = () => {
   const isMobile = useIsMobile();
+  const [selectedGame, setSelectedGame] = useState<{ title: string; ip: string } | null>(null);
   
   const javaOnly = (
     <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
@@ -33,6 +36,7 @@ const GamesGrid = () => {
         ? "https://res.cloudinary.com/dsbups4jj/image/upload/v1750251324/tile_multi_modes_2_copy_w7u8h6.webp"
         : "https://res.cloudinary.com/djxzpihss/image/upload/v1750427958/dddd_dczj3x_kcvcsm.webp",
       fullWidth: true,
+      serverIp: "play.glitchbox.net",
     },
     {
       badge: javaBedrock,
@@ -41,6 +45,7 @@ const GamesGrid = () => {
       color: "#00d4ff",
       variant: "swirl" as const,
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844650/Tile_survival_nh2lja.png",
+      serverIp: "play.glitchbox.net",
     },
     {
       badge: javaOnly,
@@ -49,6 +54,7 @@ const GamesGrid = () => {
       color: "#ff0044",
       variant: "hue" as const,
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1750251309/tile_bendings_copy_assks6.webp",
+      serverIp: "play.glitchbox.net",
     },
     {
       badge: javaBedrock,
@@ -57,6 +63,7 @@ const GamesGrid = () => {
       color: "#00ff88",
       variant: "swirl" as const,
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844651/tile_skyblock_umw16u.png",
+      serverIp: "play.glitchbox.net",
     },
     {
       badge: javaBedrock,
@@ -65,6 +72,7 @@ const GamesGrid = () => {
       color: "#ff00ff",
       variant: "hue" as const,
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844649/tile_rpg_dh3gdr.png",
+      serverIp: "play.glitchbox.net",
     },
   ];
 
@@ -82,7 +90,11 @@ const GamesGrid = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {games.map((game, index) => (
-            <div key={index} className={`w-full ${game.fullWidth ? 'md:col-span-2' : ''}`}>
+            <div 
+              key={index} 
+              className={`w-full cursor-pointer ${game.fullWidth ? 'md:col-span-2' : ''}`}
+              onClick={() => setSelectedGame({ title: game.title, ip: game.serverIp })}
+            >
               <ElectricCard
                 variant={game.variant}
                 color={game.color}
@@ -96,6 +108,13 @@ const GamesGrid = () => {
           ))}
         </div>
       </div>
+
+      <GameModal
+        isOpen={selectedGame !== null}
+        onClose={() => setSelectedGame(null)}
+        gameTitle={selectedGame?.title || ""}
+        serverIp={selectedGame?.ip || ""}
+      />
     </section>
   );
 };
