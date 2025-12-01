@@ -73,7 +73,36 @@ const GameModal = ({ isOpen, onClose, gameTitle, serverIp }: GameModalProps) => 
             </div>
           </div>
 
-          <div className="pt-2">
+          <div className="space-y-4 pt-4 border-t border-border/50">
+            <h4 className="text-sm font-semibold text-foreground flex items-center gap-2">
+              <span className="h-1 w-1 rounded-full bg-primary animate-pulse" />
+              How to Connect
+            </h4>
+            <ol className="space-y-2 text-sm text-muted-foreground">
+              <li className="flex gap-3">
+                <span className="flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-primary/10 text-primary text-xs font-semibold">1</span>
+                <span>Launch Minecraft Java or Bedrock Edition</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-primary/10 text-primary text-xs font-semibold">2</span>
+                <span>Navigate to <strong className="text-foreground">Multiplayer</strong></span>
+              </li>
+              <li className="flex gap-3">
+                <span className="flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-primary/10 text-primary text-xs font-semibold">3</span>
+                <span>Click <strong className="text-foreground">Add Server</strong> or <strong className="text-foreground">Direct Connect</strong></span>
+              </li>
+              <li className="flex gap-3">
+                <span className="flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-primary/10 text-primary text-xs font-semibold">4</span>
+                <span>Paste the server IP from above</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-primary/10 text-primary text-xs font-semibold">5</span>
+                <span>Click <strong className="text-foreground">Join Server</strong> and start playing!</span>
+              </li>
+            </ol>
+          </div>
+
+          <div className="pt-4">
             <Button
               onClick={onClose}
               className="w-full bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70"
