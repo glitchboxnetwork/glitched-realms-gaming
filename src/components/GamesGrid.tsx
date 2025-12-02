@@ -6,7 +6,7 @@ import GameModal from "@/components/GameModal";
 
 const GamesGrid = () => {
   const isMobile = useIsMobile();
-  const [selectedGame, setSelectedGame] = useState<{ title: string; ip: string } | null>(null);
+  const [selectedGame, setSelectedGame] = useState<{ title: string; ip: string; comingSoon?: boolean } | null>(null);
   
   const javaOnly = (
     <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
@@ -64,6 +64,7 @@ const GamesGrid = () => {
       variant: "swirl" as const,
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844651/tile_skyblock_umw16u.png",
       serverIp: "skyblock.glitchbox.net",
+      comingSoon: true,
     },
     {
       badge: javaBedrock,
@@ -73,6 +74,7 @@ const GamesGrid = () => {
       variant: "hue" as const,
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844649/tile_rpg_dh3gdr.png",
       serverIp: "rpg.glitchbox.net",
+      comingSoon: true,
     },
   ];
 
@@ -93,7 +95,7 @@ const GamesGrid = () => {
             <div 
               key={index} 
               className={`w-full cursor-pointer ${game.fullWidth ? 'md:col-span-2' : ''}`}
-              onClick={() => setSelectedGame({ title: game.title, ip: game.serverIp })}
+              onClick={() => setSelectedGame({ title: game.title, ip: game.serverIp, comingSoon: game.comingSoon })}
             >
               <ElectricCard
                 variant={game.variant}
@@ -114,6 +116,7 @@ const GamesGrid = () => {
         onClose={() => setSelectedGame(null)}
         gameTitle={selectedGame?.title || ""}
         serverIp={selectedGame?.ip || ""}
+        comingSoon={selectedGame?.comingSoon}
       />
     </section>
   );
