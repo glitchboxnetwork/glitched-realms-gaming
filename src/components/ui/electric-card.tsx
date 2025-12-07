@@ -2,6 +2,12 @@
 
 import React, { useMemo } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 type Variant = "swirl" | "hue";
 
@@ -17,7 +23,7 @@ export type ElectricCardProps = {
   /** Description text. */
   description?: string;
   /** Server info tags shown on hover */
-  serverInfo?: { icon: React.ReactNode; label: string }[];
+  serverInfo?: { icon: React.ReactNode; label: string; tooltip?: string }[];
 
   /** Fixed card width (e.g. "22rem", "360px"). Default is 22rem (matches your demo). */
   width?: string;
@@ -326,35 +332,50 @@ const ElectricCard = ({
               lineHeight: '1.4'
             }}>{description}</p>
             {serverInfo && serverInfo.length > 0 && (
-              <div style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '0.5em',
-                marginTop: '0.75em'
-              }}>
-                {serverInfo.map((info, index) => (
-                  <span
-                    key={index}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.35em',
-                      background: `${color}33`,
-                      border: `1px solid ${color}66`,
-                      borderRadius: '6px',
-                      padding: '0.25em 0.6em',
-                      fontSize: 'clamp(0.6em, 1.2vw, 0.8em)',
-                      fontWeight: 600,
-                      color: color,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.05em'
-                    }}
-                  >
-                    {info.icon}
-                    {info.label}
-                  </span>
-                ))}
-              </div>
+              <TooltipProvider delayDuration={200}>
+                <div style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '0.5em',
+                  marginTop: '0.75em',
+                  pointerEvents: 'auto'
+                }}>
+                  {serverInfo.map((info, index) => (
+                    <Tooltip key={index}>
+                      <TooltipTrigger asChild>
+                        <span
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '0.35em',
+                            background: `${color}33`,
+                            border: `1px solid ${color}66`,
+                            borderRadius: '6px',
+                            padding: '0.25em 0.6em',
+                            fontSize: 'clamp(0.6em, 1.2vw, 0.8em)',
+                            fontWeight: 600,
+                            color: color,
+                            textTransform: 'uppercase',
+                            letterSpacing: '0.05em',
+                            cursor: 'help'
+                          }}
+                        >
+                          {info.icon}
+                          {info.label}
+                        </span>
+                      </TooltipTrigger>
+                      {info.tooltip && (
+                        <TooltipContent 
+                          side="top" 
+                          className="max-w-[250px] text-center"
+                        >
+                          {info.tooltip}
+                        </TooltipContent>
+                      )}
+                    </Tooltip>
+                  ))}
+                </div>
+              </TooltipProvider>
             )}
           </div>
         </div>
