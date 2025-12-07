@@ -37,6 +37,7 @@ const GamesGrid = () => {
         : "https://res.cloudinary.com/djxzpihss/image/upload/v1750427958/dddd_dczj3x_kcvcsm.webp",
       fullWidth: true,
       serverIp: "smp.glitchbox.net",
+      serverInfo: ["PaperMC", "TLauncher", "Non-Premium"],
     },
     {
       badge: javaBedrock,
@@ -104,6 +105,7 @@ const GamesGrid = () => {
                 title={game.title}
                 description={game.description}
                 backgroundImage={game.backgroundImage}
+                serverInfo={game.serverInfo}
                 width="100%"
               />
             </div>

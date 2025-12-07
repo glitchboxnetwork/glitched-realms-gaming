@@ -16,6 +16,8 @@ export type ElectricCardProps = {
   title?: string;
   /** Description text. */
   description?: string;
+  /** Server info tags shown on hover */
+  serverInfo?: string[];
 
   /** Fixed card width (e.g. "22rem", "360px"). Default is 22rem (matches your demo). */
   width?: string;
@@ -41,6 +43,7 @@ const ElectricCard = ({
   badge = "Dramatic",
   title = "Original",
   description = "In case you'd like to emphasize something very dramatically.",
+  serverInfo,
   width = "22rem",
   aspectRatio = "7 / 10",
   backgroundImage,
@@ -322,6 +325,33 @@ const ElectricCard = ({
               fontSize: 'clamp(0.75em, 1.5vw, 1em)',
               lineHeight: '1.4'
             }}>{description}</p>
+            {serverInfo && serverInfo.length > 0 && (
+              <div style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '0.5em',
+                marginTop: '0.75em'
+              }}>
+                {serverInfo.map((info, index) => (
+                  <span
+                    key={index}
+                    style={{
+                      background: `${color}33`,
+                      border: `1px solid ${color}66`,
+                      borderRadius: '6px',
+                      padding: '0.25em 0.6em',
+                      fontSize: 'clamp(0.6em, 1.2vw, 0.8em)',
+                      fontWeight: 600,
+                      color: color,
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.05em'
+                    }}
+                  >
+                    {info}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>
