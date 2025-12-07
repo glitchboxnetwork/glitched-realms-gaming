@@ -38,9 +38,9 @@ const GamesGrid = () => {
       fullWidth: true,
       serverIp: "smp.glitchbox.net",
       serverInfo: [
-        { icon: <ScrollText size={12} />, label: "PaperMC" },
-        { icon: <Rocket size={12} />, label: "TLauncher" },
-        { icon: <Unlock size={12} />, label: "Non-Premium" },
+        { icon: <ScrollText size={12} />, label: "PaperMC", tooltip: "High-performance Minecraft server software with optimizations and plugin support" },
+        { icon: <Rocket size={12} />, label: "TLauncher", tooltip: "Compatible with TLauncher - a free Minecraft launcher for non-premium accounts" },
+        { icon: <Unlock size={12} />, label: "Non-Premium", tooltip: "No paid Minecraft account required - play for free without a premium license" },
       ],
     },
     {
