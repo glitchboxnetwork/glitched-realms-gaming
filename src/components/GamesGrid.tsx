@@ -80,6 +80,11 @@ const GamesGrid = () => {
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844651/tile_skyblock_umw16u.png",
       serverIp: "skyblock.glitchbox.net",
       comingSoon: true,
+      serverInfo: [
+        { icon: <ScrollText size={12} />, label: "PaperMC", tooltip: "High-performance Minecraft server software with optimizations and plugin support" },
+        { icon: <Gamepad2 size={12} />, label: "Official Launcher", tooltip: "Requires the official Minecraft launcher from Mojang" },
+        { icon: <Shield size={12} />, label: "Premium", tooltip: "Paid Minecraft account required to play on this server" },
+      ],
     },
     {
       badge: javaBedrock,
