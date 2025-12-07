@@ -1,5 +1,5 @@
 import { ElectricCard } from "@/components/ui/electric-card";
-import { Box, Hexagon, ScrollText, Rocket, Unlock } from "lucide-react";
+import { Box, Hexagon, ScrollText, Rocket, Unlock, Shield, Gamepad2 } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useState } from "react";
 import GameModal from "@/components/GameModal";
@@ -51,6 +51,11 @@ const GamesGrid = () => {
       variant: "swirl" as const,
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844650/Tile_survival_nh2lja.png",
       serverIp: "survival.glitchbox.net",
+      serverInfo: [
+        { icon: <ScrollText size={12} />, label: "PaperMC", tooltip: "High-performance Minecraft server software with optimizations and plugin support" },
+        { icon: <Gamepad2 size={12} />, label: "Official Launcher", tooltip: "Requires the official Minecraft launcher from Mojang" },
+        { icon: <Shield size={12} />, label: "Premium", tooltip: "Paid Minecraft account required to play on this server" },
+      ],
     },
     {
       badge: javaOnly,
@@ -60,6 +65,11 @@ const GamesGrid = () => {
       variant: "hue" as const,
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1750251309/tile_bendings_copy_assks6.webp",
       serverIp: "bendings.glitchbox.net",
+      serverInfo: [
+        { icon: <ScrollText size={12} />, label: "PaperMC", tooltip: "High-performance Minecraft server software with optimizations and plugin support" },
+        { icon: <Rocket size={12} />, label: "TLauncher", tooltip: "Compatible with TLauncher - a free Minecraft launcher for non-premium accounts" },
+        { icon: <Unlock size={12} />, label: "Non-Premium", tooltip: "No paid Minecraft account required - play for free without a premium license" },
+      ],
     },
     {
       badge: javaBedrock,
@@ -80,6 +90,11 @@ const GamesGrid = () => {
       backgroundImage: "https://res.cloudinary.com/dsbups4jj/image/upload/v1745844649/tile_rpg_dh3gdr.png",
       serverIp: "rpg.glitchbox.net",
       comingSoon: true,
+      serverInfo: [
+        { icon: <ScrollText size={12} />, label: "PaperMC", tooltip: "High-performance Minecraft server software with optimizations and plugin support" },
+        { icon: <Gamepad2 size={12} />, label: "Official Launcher", tooltip: "Requires the official Minecraft launcher from Mojang" },
+        { icon: <Shield size={12} />, label: "Premium", tooltip: "Paid Minecraft account required to play on this server" },
+      ],
     },
   ];
 
