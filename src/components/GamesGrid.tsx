@@ -1,5 +1,5 @@
 import { ElectricCard } from "@/components/ui/electric-card";
-import { Box, Hexagon } from "lucide-react";
+import { Box, Hexagon, ScrollText, Rocket, Unlock } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useState } from "react";
 import GameModal from "@/components/GameModal";
@@ -37,7 +37,11 @@ const GamesGrid = () => {
         : "https://res.cloudinary.com/djxzpihss/image/upload/v1750427958/dddd_dczj3x_kcvcsm.webp",
       fullWidth: true,
       serverIp: "smp.glitchbox.net",
-      serverInfo: ["PaperMC", "TLauncher", "Non-Premium"],
+      serverInfo: [
+        { icon: <ScrollText size={12} />, label: "PaperMC" },
+        { icon: <Rocket size={12} />, label: "TLauncher" },
+        { icon: <Unlock size={12} />, label: "Non-Premium" },
+      ],
     },
     {
       badge: javaBedrock,

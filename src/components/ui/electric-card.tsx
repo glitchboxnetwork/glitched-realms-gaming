@@ -17,7 +17,7 @@ export type ElectricCardProps = {
   /** Description text. */
   description?: string;
   /** Server info tags shown on hover */
-  serverInfo?: string[];
+  serverInfo?: { icon: React.ReactNode; label: string }[];
 
   /** Fixed card width (e.g. "22rem", "360px"). Default is 22rem (matches your demo). */
   width?: string;
@@ -336,6 +336,9 @@ const ElectricCard = ({
                   <span
                     key={index}
                     style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.35em',
                       background: `${color}33`,
                       border: `1px solid ${color}66`,
                       borderRadius: '6px',
@@ -347,7 +350,8 @@ const ElectricCard = ({
                       letterSpacing: '0.05em'
                     }}
                   >
-                    {info}
+                    {info.icon}
+                    {info.label}
                   </span>
                 ))}
               </div>
